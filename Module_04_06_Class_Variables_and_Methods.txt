@@ -1,0 +1,240 @@
+Module 04.06: Class Variables and Methods
+==========================================
+AP Computer Science A - Object-Oriented Programming
+
+STATIC vs NON-STATIC
+--------------------
+
+NON-STATIC (Instance Methods):
+- Belong to an OBJECT (instance)
+- Must create object first, then call method
+- Use dot notation with object name
+
+    Mystery theMystery = new Mystery();
+    theMystery.someMethod();
+
+STATIC (Class Methods):
+- Belong to the CLASS itself
+- Can be called WITHOUT creating an object
+- Use dot notation with CLASS name
+
+    Math.sqrt(x);
+    Math.random();
+
+
+WHY IS main() STATIC?
+---------------------
+Program execution BEGINS at main() method.
+
+Problem if main() were non-static:
+1. Nothing can happen BEFORE main() executes
+2. If nothing happens before main(), no object can be created
+3. If no object exists, instance method cannot be called
+4. Therefore, main() CANNOT be an instance method!
+
+Solution: main() is STATIC so it can run without an object.
+
+You will NEVER see: someObject.main()
+
+Try it: Remove "static" from main() and your program won't run!
+
+
+CLASS METHODS (Static Methods)
+------------------------------
+Definition: Methods that belong to the class, not to objects.
+
+Example - Math class methods (all static):
+    int x = 4;
+    double root = Math.sqrt(x);    // Correct! Uses class name
+    
+    // WRONG: int root = x.sqrt(); // Can't call method on primitive!
+
+Calling static methods:
+    ClassName.methodName()
+
+Examples:
+    Math.sqrt(16);
+    Math.random();
+    Math.pow(2, 3);
+    Math.abs(-5);
+
+
+STATIC METHOD RULES
+-------------------
+Two important rules:
+
+1. Static methods do NOT need an object to be created
+
+2. Static methods CANNOT call non-static methods directly
+   (unless passed an object as parameter)
+
+    public static void main(String[] args)
+    {
+        someMethod();  // ERROR if someMethod is not static!
+    }
+
+
+CLASS VARIABLES (Static Variables)
+----------------------------------
+Definition: Variables that belong to the CLASS, shared by ALL objects.
+
+- Declared with the "static" keyword
+- ALL objects share ONE copy of the variable
+- Changes affect ALL instances
+
+Syntax:
+    public static int count = 0;
+    private static double taxRate = 0.06;
+
+
+INSTANCE vs CLASS VARIABLES
+---------------------------
+| Feature        | Instance Variable      | Class Variable         |
+|----------------|------------------------|------------------------|
+| Keyword        | (none)                 | static                 |
+| Belongs to     | Each object            | The class itself       |
+| Copies         | One per object         | ONE shared by all      |
+| Access         | objectName.varName     | ClassName.varName      |
+
+Example:
+    private String myName;           // Instance - each object has own
+    private static int studentCount; // Class - shared by all students
+
+
+REAL-WORLD ANALOGIES
+--------------------
+
+1. STANDARDIZED TEST (AP Exam):
+   - Instance variables: Your name, ID, grade (unique to YOU)
+   - Class variables: Exam name, school code (same for EVERYONE)
+
+2. TICKET DISPENSER (DMV):
+   - Each person (object) takes a number
+   - The dispenser (class variable) is shared by everyone
+   - Ensures orderly process
+
+3. GROCERY STORE CHAIN:
+   - Class variable: Price of watermelons ($3.99)
+   - If one store changes price, ALL stores change
+   - Shared across all store objects
+
+
+CONSTANTS (final keyword)
+-------------------------
+Definition: A variable whose value CANNOT be changed.
+
+Syntax:
+    public static final double TAX = 0.06;
+
+Convention:
+- Use ALL CAPS for constant names
+- Use underscores for multiple words: MAX_VALUE, TAX_RATE
+
+Keywords explained:
+- public: Accessible from other classes
+- static: Belongs to the class (shared)
+- final: Value cannot be changed
+- double: Data type
+- TAX: Constant name (ALL CAPS)
+
+Note: ALL CAPS is convention, not required. The "final" keyword is what matters!
+
+
+SALES TAX EXAMPLE
+-----------------
+
+Implementation Class:
+    public class SalesTax
+    {
+        public static final double TAX = 0.06;
+        
+        public static double total(double amount)
+        {
+            return amount * (1 + TAX);
+        }
+    }
+
+Client Class:
+    import java.util.Scanner;
+    
+    public class SalesTaxTester
+    {
+        public static void main(String[] args)
+        {
+            Scanner in = new Scanner(System.in);
+            System.out.println("Enter the subtotal: ");
+            double subtotal = in.nextDouble();
+            
+            System.out.println("Tax rate: " + SalesTax.TAX * 100 + "%");
+            double tax = (int)(subtotal * SalesTax.TAX * 100) / 100.0;
+            double total = subtotal + tax;
+            System.out.println("Your total is: $" + total);
+        }
+    }
+
+Input: 123.67
+Output:
+    The sales tax rate is: 6.0%.
+    Your total is: $131.09.
+
+Accessing the constant from another class:
+    SalesTax.TAX    // Uses ClassName.constantName
+
+
+AP EXAM SUMMARY (3.7)
+---------------------
+(AP 3.7.A.1) Class methods CANNOT access instance variables or call 
+             instance methods (unless passed an object as parameter).
+
+(AP 3.7.A.2) Class methods CAN access class variables and call other 
+             class methods.
+
+(AP 3.7.B.1) Class variables belong to the class; all objects share 
+             ONE copy. Declared with "static" keyword.
+
+(AP 3.7.B.2) Public class variables are accessed using ClassName.varName
+
+(AP 3.7.B.3) Variables declared "final" cannot be modified (constants).
+
+
+KEY VOCABULARY
+--------------
+- static: Keyword that makes method/variable belong to class
+- Class Method: Static method belonging to the class
+- Instance Method: Non-static method belonging to objects
+- Class Variable: Static variable shared by all objects
+- Instance Variable: Non-static variable unique to each object
+- final: Keyword that makes a variable constant (unchangeable)
+- Constant: A variable whose value cannot change
+
+
+COMPARISON TABLE
+----------------
+| Feature           | Instance (Non-Static)  | Class (Static)        |
+|-------------------|------------------------|-----------------------|
+| Belongs to        | Object                 | Class                 |
+| Keyword           | (none)                 | static                |
+| Need object?      | Yes                    | No                    |
+| Call syntax       | objectName.method()    | ClassName.method()    |
+| Can access        | Instance & class vars  | Class vars only       |
+| Example           | str.length()           | Math.sqrt(x)          |
+
+
+COMMON MISTAKES
+---------------
+1. Forgetting "static" on main() - program won't run!
+
+2. Calling non-static method from static method:
+   WRONG:  public static void main() { doSomething(); }
+   RIGHT:  public static void main() { ClassName.doSomething(); }
+           OR make doSomething() static
+
+3. Trying to call method on primitive:
+   WRONG:  int x = 4; x.sqrt();
+   RIGHT:  int x = 4; Math.sqrt(x);
+
+4. Forgetting that static variables are SHARED:
+   If one object changes it, ALL objects see the change!
+
+
+

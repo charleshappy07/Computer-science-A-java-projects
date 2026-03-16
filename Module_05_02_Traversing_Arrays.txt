@@ -1,0 +1,569 @@
+COMPUTER SCIENCE A - MODULE 5.02: TRAVERSING ARRAYS
+Comprehensive Study Notes
+
+========================================
+OVERVIEW
+========================================
+
+Traversing = Visiting each element of an array in order
+
+This lesson covers:
+- Traditional for loops for arrays
+- Enhanced for-each loops
+- While loops for arrays
+- When to use each type
+- Common traversal errors
+- Advantages and limitations of each approach
+
+========================================
+PART 1: WHAT IS ARRAY TRAVERSAL?
+========================================
+
+DEFINITION:
+Traversing an array means visiting each element of the array, usually to:
+- Display all elements
+- Perform calculations on each element
+- Search for a specific value
+- Modify array values
+- Copy arrays
+
+KEY CONCEPT:
+"For each element in the array, do something"
+
+========================================
+PART 2: TRADITIONAL FOR LOOP
+========================================
+
+SYNTAX:
+    for(int i = 0; i < array.length; i++)
+    {
+        // Do something with array[i]
+    }
+
+BREAKDOWN:
+- int i = 0          → Start at first index (0)
+- i < array.length   → Continue while i is less than length
+- i++                → Increment by 1 each time
+- array[i]           → Access element at index i
+
+EXAMPLE 1: Print all elements
+    int[] scores = {95, 87, 92, 78, 88};
+    
+    for(int i = 0; i < scores.length; i++)
+    {
+        System.out.println(scores[i]);
+    }
+    
+    Output:
+    95
+    87
+    92
+    78
+    88
+
+EXAMPLE 2: Double each element
+    int[] numbers = {5, 10, 15, 20};
+    
+    for(int i = 0; i < numbers.length; i++)
+    {
+        numbers[i] = numbers[i] * 2;  // Modifies the array!
+    }
+    
+    Result: numbers = {10, 20, 30, 40}
+
+EXAMPLE 3: Sum all elements
+    int[] values = {10, 20, 30, 40, 50};
+    int sum = 0;
+    
+    for(int i = 0; i < values.length; i++)
+    {
+        sum += values[i];
+    }
+    
+    System.out.println("Sum: " + sum);  // Output: Sum: 150
+
+WHEN TO USE TRADITIONAL FOR LOOP:
+✓ When you need the index number
+✓ When modifying array elements
+✓ When traversing part of the array
+✓ When accessing elements in non-sequential order
+✓ When using array index in calculations
+
+========================================
+PART 3: ENHANCED FOR-EACH LOOP
+========================================
+
+SYNTAX:
+    for(Type variable : arrayName)
+    {
+        // Do something with variable
+    }
+
+READ AS: "For each variable in arrayName"
+
+EXAMPLE 1: Print all elements
+    int[] scores = {95, 87, 92, 78, 88};
+    
+    for(int score : scores)
+    {
+        System.out.println(score);
+    }
+    
+    Output:
+    95
+    87
+    92
+    78
+    88
+
+EXAMPLE 2: Sum all elements
+    int[] values = {10, 20, 30, 40, 50};
+    int sum = 0;
+    
+    for(int value : values)
+    {
+        sum += value;
+    }
+    
+    System.out.println("Sum: " + sum);  // Output: Sum: 150
+
+EXAMPLE 3: String array
+    String[] names = {"Alice", "Bob", "Charlie"};
+    
+    for(String name : names)
+    {
+        System.out.println("Hello, " + name);
+    }
+    
+    Output:
+    Hello, Alice
+    Hello, Bob
+    Hello, Charlie
+
+IMPORTANT LIMITATION:
+The loop variable is a COPY of the array element!
+Changing the loop variable does NOT change the array!
+
+EXAMPLE (Won't work as expected):
+    int[] numbers = {1, 2, 3, 4, 5};
+    
+    for(int num : numbers)
+    {
+        num = num * 2;  // Only changes num, NOT the array!
+    }
+    
+    Result: numbers is still {1, 2, 3, 4, 5} (unchanged!)
+
+ADVANTAGES OF FOR-EACH LOOP:
+✓ No index variable needed
+✓ No condition to write
+✓ No incrementing needed
+✓ Cleaner, simpler syntax
+✓ Can't get ArrayIndexOutOfBoundsException
+✓ Works with any size array
+
+LIMITATIONS OF FOR-EACH LOOP:
+✗ Can't modify array elements
+✗ Can't get the index number
+✗ Must traverse entire array (can't do partial)
+✗ Must go left to right (can't reverse)
+✗ Can't access multiple arrays simultaneously
+
+WHEN TO USE FOR-EACH LOOP:
+✓ Reading/displaying all array elements
+✓ Calculating sum, average, min, max
+✓ Searching for a value
+✓ Counting occurrences
+✓ When index is not needed
+
+========================================
+PART 4: WHILE LOOP FOR ARRAYS
+========================================
+
+SYNTAX:
+    int i = 0;
+    while(i < array.length)
+    {
+        // Do something with array[i]
+        i++;
+    }
+
+EXAMPLE: Print all elements
+    int[] scores = {95, 87, 92, 78, 88};
+    int i = 0;
+    
+    while(i < scores.length)
+    {
+        System.out.println(scores[i]);
+        i++;
+    }
+
+WHEN TO USE WHILE LOOP:
+✓ When condition is more complex than simple counter
+✓ When you need to exit loop early based on a condition
+✓ When increment pattern is not standard (i++)
+✓ Preference/style choice
+
+LESS COMMON for array traversal - for loops are preferred!
+
+========================================
+PART 5: COMPARING THE THREE LOOPS
+========================================
+
+PROBLEM: Print all elements in an array
+int[] grades = {89, 100, 92, 85, 95};
+
+SOLUTION 1: For Loop
+    for(int i = 0; i < grades.length; i++)
+    {
+        System.out.println(grades[i]);
+    }
+
+SOLUTION 2: For-Each Loop (Simplest!)
+    for(int grade : grades)
+    {
+        System.out.println(grade);
+    }
+
+SOLUTION 3: While Loop
+    int counter = 0;
+    while(counter < grades.length)
+    {
+        System.out.println(grades[counter]);
+        counter++;
+    }
+
+ALL THREE PRODUCE THE SAME OUTPUT:
+89
+100
+92
+85
+95
+
+========================================
+PART 6: TRAVERSING PART OF AN ARRAY
+========================================
+
+You can traverse only SOME elements using a traditional for loop.
+
+EXAMPLE 1: First 5 elements only
+    int[] numbers = {10, 20, 30, 40, 50, 60, 70, 80};
+    
+    for(int i = 0; i < 5 && i < numbers.length; i++)
+    {
+        System.out.println(numbers[i]);
+    }
+    
+    Output: 10, 20, 30, 40, 50
+
+EXAMPLE 2: Last 3 elements
+    int[] numbers = {10, 20, 30, 40, 50};
+    
+    for(int i = numbers.length - 3; i < numbers.length; i++)
+    {
+        System.out.println(numbers[i]);
+    }
+    
+    Output: 30, 40, 50
+
+EXAMPLE 3: Every other element
+    int[] numbers = {10, 20, 30, 40, 50, 60};
+    
+    for(int i = 0; i < numbers.length; i += 2)  // i += 2 (skip by 2)
+    {
+        System.out.println(numbers[i]);
+    }
+    
+    Output: 10, 30, 50
+
+EXAMPLE 4: Reverse order
+    int[] numbers = {10, 20, 30, 40, 50};
+    
+    for(int i = numbers.length - 1; i >= 0; i--)
+    {
+        System.out.println(numbers[i]);
+    }
+    
+    Output: 50, 40, 30, 20, 10
+
+NOTE: For-each loops CANNOT do partial traversals or reverse order!
+
+========================================
+PART 7: COMMON ERRORS & HOW TO AVOID THEM
+========================================
+
+ERROR 1: Off-by-One Error (Going Past End)
+
+WRONG:
+    for(int i = 0; i <= array.length; i++)  // ✗ Uses <=
+    {
+        System.out.println(array[i]);
+    }
+
+Problem: When i equals array.length, array[i] doesn't exist!
+Result: ArrayIndexOutOfBoundsException
+
+CORRECT:
+    for(int i = 0; i < array.length; i++)   // ✓ Uses <
+    {
+        System.out.println(array[i]);
+    }
+
+ERROR 2: Starting at 1 Instead of 0
+
+WRONG:
+    for(int i = 1; i < array.length; i++)   // ✗ Starts at 1
+    {
+        System.out.println(array[i]);
+    }
+
+Problem: Skips first element (index 0)!
+
+CORRECT:
+    for(int i = 0; i < array.length; i++)   // ✓ Starts at 0
+    {
+        System.out.println(array[i]);
+    }
+
+ERROR 3: Using array.length() with Parentheses
+
+WRONG:
+    for(int i = 0; i < array.length(); i++) // ✗ length is NOT a method!
+    {
+        System.out.println(array[i]);
+    }
+
+CORRECT:
+    for(int i = 0; i < array.length; i++)   // ✓ No parentheses!
+    {
+        System.out.println(array[i]);
+    }
+
+ERROR 4: Forgetting to Increment in While Loop
+
+WRONG:
+    int i = 0;
+    while(i < array.length)
+    {
+        System.out.println(array[i]);
+        // ✗ Forgot i++!
+    }
+
+Problem: Infinite loop!
+
+CORRECT:
+    int i = 0;
+    while(i < array.length)
+    {
+        System.out.println(array[i]);
+        i++;  // ✓ Don't forget this!
+    }
+
+ERROR 5: Trying to Modify Array with For-Each Loop
+
+WRONG:
+    int[] numbers = {1, 2, 3};
+    for(int num : numbers)
+    {
+        num = num * 2;  // ✗ Doesn't modify array!
+    }
+    // numbers is still {1, 2, 3}
+
+CORRECT: Use traditional for loop to modify
+    int[] numbers = {1, 2, 3};
+    for(int i = 0; i < numbers.length; i++)
+    {
+        numbers[i] = numbers[i] * 2;  // ✓ Modifies array!
+    }
+    // numbers is now {2, 4, 6}
+
+========================================
+PART 8: INDEX VARIABLES & ARITHMETIC EXPRESSIONS
+========================================
+
+You can use variables and expressions for array indices!
+
+EXAMPLE 1: Variable as index
+    int[] scores = {95, 87, 92, 78};
+    int index = 2;
+    System.out.println(scores[index]);      // Output: 92
+
+EXAMPLE 2: Arithmetic expression as index
+    int[] scores = {95, 87, 92, 78};
+    int index = 3;
+    System.out.println(scores[index - 1]);  // Output: 92
+
+EXAMPLE 3: Accessing neighboring elements
+    int[] numbers = {10, 20, 30, 40, 50};
+    
+    for(int i = 1; i < numbers.length; i++)
+    {
+        int current = numbers[i];
+        int previous = numbers[i - 1];
+        System.out.println(current + " - " + previous);
+    }
+    
+    Output:
+    20 - 10
+    30 - 20
+    40 - 30
+    50 - 40
+
+========================================
+PART 9: DECISION GUIDE - WHICH LOOP TO USE?
+========================================
+
+USE FOR-EACH LOOP WHEN:
+✓ Printing/displaying all elements
+✓ Finding sum, average, min, max
+✓ Searching for a value (and don't need index)
+✓ Counting occurrences
+✓ Just reading data (not modifying)
+
+USE TRADITIONAL FOR LOOP WHEN:
+✓ Modifying array elements
+✓ Need to know the index position
+✓ Traversing part of the array
+✓ Traversing in reverse
+✓ Accessing multiple arrays at once
+✓ Comparing adjacent elements
+
+USE WHILE LOOP WHEN:
+✓ Complex termination condition
+✓ Need to exit early based on value found
+✓ Searching with early exit
+✓ Personal preference for specific situations
+
+========================================
+PART 10: COMMON ARRAY TRAVERSAL PATTERNS
+========================================
+
+PATTERN 1: Sum all elements
+    int sum = 0;
+    for(int value : array)
+    {
+        sum += value;
+    }
+
+PATTERN 2: Find maximum value
+    int max = array[0];
+    for(int value : array)
+    {
+        if(value > max)
+            max = value;
+    }
+
+PATTERN 3: Count occurrences
+    int count = 0;
+    for(int value : array)
+    {
+        if(value == target)
+            count++;
+    }
+
+PATTERN 4: Search for value (return index)
+    int index = -1;
+    for(int i = 0; i < array.length; i++)
+    {
+        if(array[i] == target)
+        {
+            index = i;
+            break;
+        }
+    }
+
+PATTERN 5: Modify all elements
+    for(int i = 0; i < array.length; i++)
+    {
+        array[i] = array[i] * 2;  // Must use traditional for loop!
+    }
+
+PATTERN 6: Print with formatting
+    for(int i = 0; i < array.length; i++)
+    {
+        System.out.printf("Element %d: %d%n", i, array[i]);
+    }
+
+PATTERN 7: Compare adjacent elements
+    for(int i = 0; i < array.length - 1; i++)
+    {
+        if(array[i] > array[i + 1])
+        {
+            System.out.println("Found decrease!");
+        }
+    }
+
+========================================
+AP COMPUTER SCIENCE A EXAM NOTES
+========================================
+
+Key AP Exam Concepts (Module 5.02):
+
+(AP 4.4.A.1) Iteration statements can be used to traverse an array
+
+(AP 4.4.A.2) Standard algorithm: Traverse an array using a for loop
+             for(int i = 0; i < array.length; i++)
+
+(AP 4.4.A.3) Enhanced for loop syntax:
+             for(Type var : array)
+
+(AP 4.4.A.4) Enhanced for loop variable is a copy, not a reference
+
+(AP 4.4.A.5) ArrayIndexOutOfBoundsException occurs when:
+             - index < 0
+             - index >= array.length
+
+(AP 4.4.A.6) Off-by-one errors are common with loops
+
+========================================
+MEMORY AIDS
+========================================
+
+FOR LOOP TEMPLATE:
+    for(int i = 0; i < array.length; i++)
+         ↑        ↑                    ↑
+       Start    Use <              Increment
+       at 0    not <=
+
+FOR-EACH TEMPLATE:
+    for(Type variable : arrayName)
+             ↑            ↑
+          Same type    Array name
+          as array
+
+REMEMBER:
+- array.length is a PROPERTY (no parentheses!)
+- Arrays start at index 0
+- Last index is array.length - 1
+- For-each variable is a COPY (can't modify array)
+- Use < not <= in loop condition
+
+========================================
+PRACTICE PROBLEMS
+========================================
+
+Try these on your own:
+
+1. Write a for loop to print all elements in reverse order
+2. Write a for-each loop to find the sum of an array
+3. Write a for loop to count how many negative numbers are in an array
+4. Write a for loop to find the index of the smallest element
+5. Write code to double every other element (indices 0, 2, 4, ...)
+6. Write a for-each loop to count how many strings start with 'A'
+7. Write a for loop to swap first and last elements
+8. Write code to find if array contains any duplicates
+
+========================================
+SUMMARY
+========================================
+
+✓ Traversing = visiting each array element
+✓ Three ways: for loop, for-each loop, while loop
+✓ For-each is simplest but has limitations
+✓ Traditional for loop when you need index or to modify
+✓ Always start at 0, use < not <=
+✓ array.length has no parentheses!
+✓ Watch out for off-by-one errors
+✓ For-each loop variable is a copy
+
+========================================

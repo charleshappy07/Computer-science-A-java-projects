@@ -1,0 +1,752 @@
+Module 2.02 - String Objects
+============================
+
+STRINGS
+-------
+
+INTRODUCTION TO OBJECTS:
+"Object" is a computer term that may seem odd for beginner programmers. When you 
+look around, everything you see is an object of some kind: people, dogs, books, 
+cars, etc.
+
+KEY CONCEPT:
+As your grasp of Java grows, you will begin seeing that anything that is NOT a 
+primitive data type is an object. Our ultimate goal is to write Java programs 
+that "model" any object that exists or that you can imagine.
+
+Strings of characters are often essential because we use words to describe parts 
+of an object (e.g. name, color, size, shape, etc.). For now, just begin referring 
+to a series of characters as a String object.
+
+===================================================================================
+
+STRING CLASS
+------------
+
+The String class is one of Java's most useful classes and specifically deals with 
+strings of characters also known as String literals.
+
+PACKAGE:
+The String class is part of the java.lang package and is always available to you 
+in Java without needing to import it specifically.
+
+DECLARATION AND INITIALIZATION:
+If an identifier is declared as a String, then keyboard characters can be assigned 
+to it, as illustrated in the following code segment:
+
+String course = "AP Computer Science";
+String lastName = "Lovelace";
+String phoneNumber = "555-555-5555";
+String symbol = "a";
+
+This resembles the way ints and doubles have been declared and initialized 
+previously in that the "type" (i.e. String) precedes the name of the identifier 
+(e.g. course, lastName, phoneNumber, or symbol).
+
+IMPORTANT: String is a class, and therefore it begins with a CAPITAL LETTER.
+
+===================================================================================
+
+REFERENCE DATA TYPE
+-------------------
+
+String is NOT a primitive data type; therefore, it is a REFERENCE DATA TYPE, which 
+is also called an object.
+
+HOW REFERENCE DATA TYPES WORK:
+Reference data types don't contain actual values like primitive data types do. 
+Instead, a reference data type contains a reference to the computer memory location 
+of the data or object. The reference to a memory location allows for more complex 
+creation and manipulation of data structures and objects.
+
+EXAMPLE:
+
+String lastName = "Lovelace";
+System.out.println(lastName);
+
+In the first statement, "Lovelace" is assigned to the String reference variable 
+lastName, and then the string of characters assigned to the object is printed in 
+the second statement.
+
+THE POWER OF VARIABLES:
+Think back to the experiment you conducted to determine what variables are good 
+for. If you needed to change the last name from "Lovelace" to "Hopper," it would 
+be easy to simply assign a new name to the reference variable. Each time the 
+variable lastName is referenced, the new name will be used!
+
+IMPORTANCE:
+Think of all the alphanumeric data that programs process: names, passwords, URLs, 
+text, etc. After numbers, String literals are the most common type of information 
+that programmers deal with, so it is important to learn how to assign String 
+literals to variables and use variables in simple print statements.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 1.15: Strings
+
+===================================================================================
+
+1.1.5 SYNTAX ERRORS AND DEBUGGING
+----------------------------------
+
+SYNTAX ERRORS:
+Syntax errors are reported to you by the compiler if your Java code is not 
+correctly written. Examples of syntax errors:
+- A semicolon ; missing
+- Code has an open curly brace { or open quote ", but no close curly brace } or 
+  close quote "
+
+TERMINOLOGY:
+Informally, a syntax error is called a BUG, and the process of removing errors is 
+called DEBUGGING.
+
+Grace Hopper documented a real bug, a moth that flew into a computer in 1947!
+
+COMPILER ERROR MESSAGES:
+The compiler tries to run your code, but if your code has syntax errors, you will 
+see error messages displayed below the code. Compiler error messages will tell:
+- The line number where the compiler found the error
+- The type of error
+
+NOTE: The error messages are not always easy to understand and sometimes the 
+actual error is before the line that the compiler says is the problem.
+
+DEBUGGING TIPS:
+- Debugging is a normal part of coding
+- It can be frustrating at times, but you will get better at it with practice
+- Sometimes another pair of eyes really helps, so ask a friend if you get stuck
+- Try explaining your code line by line to someone or even a rubber duck
+- Rubber duck debugging is a lot of fun!
+
+===================================================================================
+
+STRINGS ARE IMMUTABLE
+----------------------
+
+Review the code below:
+
+String name = "Lovelace";
+name = "Hopper";
+
+QUESTION: What happens when this code is executed?
+
+You might be thinking that a String variable is declared and assigned the object 
+reference of Lovelace. Then, the variable's object reference is changed to Hopper.
+
+THE SURPRISE:
+Now ask yourself, did Java change the String object from Lovelace to Hopper?
+
+ANSWER: Java did NOT change the String object from Lovelace to Hopper; it actually 
+created a NEW object.
+
+HOW IT WORKS:
+1. First, Java created a Lovelace object in the computer's memory
+2. When the code assigns Hopper to the variable name, it creates a NEW object
+3. This new object contains the name Hopper in the computer's memory
+
+WHY?
+The reason Java creates a new object is because String objects are IMMUTABLE. 
+Immutable means that once an object is created, it CANNOT be changed.
+
+===================================================================================
+
+STRING OBJECTS AND CONCATENATION
+---------------------------------
+
+Now that you understand Strings are objects and any change to a String literal 
+creates a new object, review the code below:
+
+String fName = "Ada";
+String lName = "Lovelace";
+String info = fName + " " + lName;
+
+Output: Ada Lovelace
+
+QUESTION: How many objects are there now?
+
+ANSWER: After the code segment is executed, there are THREE String objects:
+1. One that contains Ada
+2. One that contains Lovelace
+3. One that contains Ada Lovelace
+
+ADDING MORE TO THE STRING:
+
+String fName = "Ada";
+String lName = "Lovelace";
+String info = fName + " " + lName;
+info += " was born in " + 1815 + ".";
+
+Output: Ada Lovelace was born in 1815.
+
+TWO INTERESTING THINGS HAPPEN:
+
+1. THE += OPERATOR:
+   The += sign will concatenate the old String literal with the new String literal, 
+   creating yet another new object. If you had just used = instead of +=, you 
+   would still create a new String object, but it would only contain the new 
+   String literal.
+
+2. PRIMITIVE TO STRING CONVERSION:
+   The 1815 integer is a primitive data type, not an object. When a primitive data 
+   type is concatenated with a String object, Java converts the primitive data 
+   type to a String object. In this case, the 1815 is no longer a primitive data 
+   type and is now part of the String object referenced by the variable info.
+
+===================================================================================
+
+STRINGS IN PRACTICE
+-------------------
+
+Although the results can be surprising, there is no mystery to assigning keyboard 
+characters to a String object. The identifier must be preceded by String (the name 
+of a Java class), and the String literal in quotes to the right of the equal sign 
+is assigned to the String object.
+
+YOUR TURN:
+
+1. Create a new project called "02.02 String Objects" in the Module 02 Lesson 
+   folder
+2. Download the SurpriseV1.java file to the newly created project
+3. Study the source code and review the explanation of the program line-by-line
+
+SURPRISEV1 PROGRAM:
+
+/**
+ * This program uses String objects to print an ASCII art 
+ * message...APCS ROCKS!
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+public class SurpriseV1
+{
+    public static void main(String[] args)
+    {
+        //local variables
+        String row01 = "  *     *****  *****  *****  ";
+        String row02 = "*   *   *   *  *      *      ";
+        String row03 = "*****   *****  *      *****  ";
+        String row04 = "*   *   *      *          *  ";
+        String row05 = "*   *   *      *****  *****  ";
+        
+        String row06 = "*****    *****  *****  *   *  *****  *";
+        String row07 = "*   *    *   *  *      *  *   *      *";
+        String row08 = "*****    *   *  *      * *    *****  *";
+        String row09 = "*    *   *   *  *      *  *       *   ";
+        String row10 = "*     *  *****  *****  *   *  *****  *";
+        
+        //print ASCII art
+        System.out.println(row01);
+        System.out.println(row02);
+        System.out.println(row03);
+        System.out.println(row04);
+        System.out.println(row05);
+        System.out.println();
+        System.out.println(row06);
+        System.out.println(row07);
+        System.out.println(row08);
+        System.out.println(row09);
+        System.out.println(row10);
+    }//end of main method
+}//end of class
+
+LINE-BY-LINE ANALYSIS:
+
+Line(s)  Purpose of Statement
+-------  -----------------------------------------------------------------
+1-7      Comments which are ignored by the computer
+8        Declares SurpriseV1 to be the name of the class
+9        Opening curly brace marking beginning of class (matches line 38)
+10       Header for main() method, where program execution begins
+11       Opening curly brace marking beginning of main() (matches line 37)
+12       Comment indicating variable declaration & initialization section
+13-23    Declares and initializes the string variables
+24       White space that improves readability
+25       Comment indicating section that will print output
+26-36    Prints the String literals assigned to the string variables for each row
+37       Closing curly brace marking end of main() method (matches line 11)
+38       Closing curly brace marking end of class (matches line 9)
+
+This is a very simple form of ASCII art, but it does illustrate how to assign 
+characters to String objects and print the results.
+
+EXPERIMENTATION:
+
+Any String literal can be assigned to a String object. Try the following:
+
+1. Declare three new String objects and initialize them with String literals of 
+   your choice (e.g. your name, phone number, favorite song title) and print
+2. Change the capital "S" to a lowercase "s" in the word String
+3. Delete the word String in any declaration statement
+4. Delete the quotation marks from around any String literal
+5. Put quotes around the identifier (e.g. "row01") name in any print statement
+6. Try concatenating any two (or more) String objects and print the results
+7. Delete everything in the parentheses around a String literal and print (e.g. "")
+8. Delete everything except a blank space and print the result (e.g. " ")
+
+IMPORTANT: Be sure you are comfortable with declaring, initializing, and printing 
+String objects; you will use them frequently.
+
+===================================================================================
+
+STRING METHODS: PART ONE
+-------------------------
+
+Java's String class consists of more than 100 methods for handling a wide range 
+of tasks related to alphanumeric data. Although you will only use a few String 
+methods on a regular basis, be sure to scan the complete list.
+
+COMMON STRING METHODS:
+
+The String class provides many useful methods for processing strings of characters:
+- Determine the length of a String object
+- Locate the position of a specific character in a String literal
+- Locate a specific string of characters within a larger string
+- Replace one character with another
+
+METHOD SUMMARY TABLE:
+
+Modifier/Type | Method and Description
+--------------|--------------------------------------------------------
+int           | length()
+              | Returns the length of this string.
+              |
+int           | indexOf(String str)
+              | Returns the index within this string of the first 
+              | occurrence of the specified substring.
+              |
+int           | indexOf(String str, int fromIndex)
+              | Returns the index within this string of the first 
+              | occurrence of the specified substring, starting at the 
+              | specified index.
+              |
+String        | replace(charSequence target, charSequence replacement)
+              | Replaces each substring of this string that matches the 
+              | literal target sequence with the specified literal 
+              | replacement sequence.
+              |
+String        | replaceAll(String regex, String replacement)
+              | Replaces each substring of this string that matches the 
+              | given regular expression with the given replacement.
+              |
+String        | substring(int beginIndex)
+              | Returns a string that is a substring of this string.
+              |
+String        | substring(int beginIndex, int endIndex)
+              | Returns a string that is a substring of this string.
+
+THE METHOD SUMMARY TABLE TELLS YOU FOUR THINGS:
+1. The name of the method
+2. A description of the method's purpose
+3. How many parameters the method takes and the type of each one
+4. The type of information the method returns after it completes its task
+
+IMPORTANT: Handling String literals is an important programming skill. Pay close 
+attention to parameters for the methods. Some numeric ones are inclusive, and 
+others are exclusive. Others may appear to be "1 off" until you realize that 
+programmers usually start counting from position 0, not 1 in a String.
+
+===================================================================================
+
+STRING METHODS: PART TWO
+-------------------------
+
+DOT NOTATION:
+In order to use a method, it has to be called (or invoked) using DOT NOTATION.
+
+EXAMPLE:
+
+String phrase = "Four score and seven years ago";
+int stringLength = phrase.length();
+System.out.println("Length of String: " + stringLength);
+System.out.println();
+
+Dot notation is used in the second line to separate the String object called 
+phrase from the length() method of the String class. Since phrase is declared to 
+be a String object, it can utilize the length() method of the String class.
+
+In this example, dot notation tells the phrase object to call or invoke the 
+length() method to determine how many characters it contains.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 1.15.4: String Methods
+- 1.15.5: String Methods: length, substring, indexOf
+
+===================================================================================
+
+1.15.4 STRING METHODS
+----------------------
+
+The String class includes many methods to process strings. For the AP CSA exam, 
+you only need to know how to use the following String methods. Their descriptions 
+are included in the AP CSA Java Quick Reference Sheet that you get during the exam 
+so you don't have to memorize these.
+
+AP EXAM STRING METHODS:
+
+1. int length()
+   - Returns the number of characters in the string
+   - Includes spaces and special characters like punctuation
+
+2. String substring(int from, int to)
+   - Returns a new string with the characters in the current string
+   - Starting with the character at the from index
+   - Ending at the character BEFORE the to index (if to index is specified)
+   - If not specified, it will contain the rest of the string
+
+3. int indexOf(String str)
+   - Searches for the string str in the current string
+   - Returns the index of the beginning of str in the current string
+   - Returns -1 if it isn't found
+
+4. int compareTo(String other)
+   - Returns a negative value if the current string is less than the other string 
+     alphabetically
+   - Returns 0 if they have the same characters in the same order
+   - Returns a positive value if the current string is greater than the other 
+     string alphabetically
+
+5. boolean equals(Object other)
+   - Returns true when the characters in the current string are the same as the 
+     ones in the other string
+   - This method is inherited from the Object class, but is overridden
+   - The String class has its own version of that method
+
+===================================================================================
+
+1.15.5 STRING METHODS: length, substring, indexOf
+--------------------------------------------------
+
+KEY BEHAVIORS:
+
+length() - Returns the number of characters in the string, NOT the last index 
+which is length - 1
+
+substring(from, to) - Returns the substring from the from index up to (but NOT 
+including) the to index
+
+indexOf(substring) - Searches for the substring and returns the index of where it 
+finds substring or -1 if it is not there
+
+===================================================================================
+
+STRING METHODS IN PRACTICE
+---------------------------
+
+String methods can be tricky at first, so let's put them to practical use in a 
+simple demo program.
+
+CODE REVIEW:
+
+Download the StringPractice.java file to the 02.02 String Objects project in the 
+Mod02 Lessons folder and run it.
+
+STRINGPRACTICE PROGRAM:
+
+/**
+ * The purpose of this program is to demonstrate the use of several 
+ * methods of the String class.
+ * 
+ * @author APCS Team
+ * @version 2025
+ */
+public class StringPractice
+{
+    public static void main(String[] args)
+    {
+        //determine the length of the String object called oldString
+        String oldString = "To be, or not to be: that is the question.";
+        System.out.println("Old string: " + oldString);
+        System.out.println();
+        int stringLength = oldString.length();
+        System.out.println("Number of characters: " + stringLength);
+        System.out.println();
+        
+        //find the location of characters within the String object
+        int indexOfComma = oldString.indexOf(",");
+        System.out.println("Index of the comma: " + indexOfComma);
+        int indexOfNot = oldString.indexOf("NOT");
+        System.out.println("Index of NOT: " + indexOfNot);
+        System.out.println();
+        
+        //split the String object and reassemble in reverse
+        int halfwayPoint = stringLength / 2;
+        String firstHalf = oldString.substring(0, halfwayPoint);
+        String secondHalf = oldString.substring(halfwayPoint);
+        String splitString = secondHalf + " - " + firstHalf;
+        System.out.println("Split string: " + splitString);
+        System.out.println();
+        
+        //replace characters within the String object
+        String replaceChars = oldString.replace("to", "2");
+        replaceChars = replaceChars.replace("be", "b");
+        System.out.println("Replacement characters: " + replaceChars);
+        System.out.println();
+        
+        //remove all the vowels from the String object.
+        String newString1 = oldString.replaceAll("[aeiou]", "");
+        System.out.println("New string: " + newString1);
+        System.out.println();
+        
+        //move first word to the end of the String object
+        int positionOfSpace = oldString.indexOf(' ');
+        String substring1 = oldString.substring(0, positionOfSpace);
+        String substring2 = oldString.substring(positionOfSpace + 1);
+        String newString2 = substring2 + " " + substring1;
+        System.out.println("New substring: " + newString2);
+        System.out.println();
+    }//end of main method
+}//end of class
+
+EXPECTED OUTPUT:
+
+Old string: To be, or not to be: that is the question.
+Number of characters: 42
+Index of the comma: 5
+Index of NOT: -1
+Split string: that is the question. - To be, or not to be:
+Replacement characters: To b, or not 2 b: that is the question.
+New string: T b, r nt t b: tht s th qstn.
+New substring: be, or not to be: that is the question. To
+
+===================================================================================
+
+DETAILED METHOD EXPLANATIONS
+-----------------------------
+
+1. length()
+-----------
+
+The length() method will return an integer value representing the number of 
+characters in a string. The method does not require any parameters (i.e. the 
+parentheses are empty).
+
+String oldString = "To be, or not to be: that is the question.";
+System.out.println("Old string: " + oldString);
+int stringLength = oldString.length();
+System.out.println("Number of characters: " + stringLength);
+
+HOW IT WORKS:
+- Declares a String object oldString and assigns a String literal to it
+- Concatenates a String literal with a String object and prints output
+- Declares an int variable stringLength, invokes length() method on oldString 
+  object, and assigns the value to stringLength variable
+- Concatenates a String literal with the value indicating length of String object
+
+2. indexOf(String str)
+----------------------
+
+The indexOf() method returns an integer value representing the index position in 
+the string where the substring was found. An index position refers to the 
+numerical position of each character in a string, starting at 0.
+
+CHARACTER INDEX EXAMPLE:
+
+Character:  H  e  l  l  o     W  o  r  l  d
+Index:      0  1  2  3  4  5  6  7  8  9  10
+
+This method takes a single String parameter representing the value to be matched. 
+If the string isn't found, a -1 is returned. The method is CASE SENSITIVE.
+
+int indexOfComma = oldString.indexOf(",");
+System.out.println("Index of the comma: " + indexOfComma);
+int indexOfNot = oldString.indexOf("NOT");
+System.out.println("Index of NOT: " + indexOfNot);
+
+HOW IT WORKS:
+- Declares integer variable indexOfComma
+- Invokes indexOf() method on oldString object to find position of first comma
+- Assigns that value to indexOfComma variable
+- Declares integer variable indexOfNot
+- Invokes indexOf() method on oldString to find position of "NOT"
+- Since "NOT" (uppercase) is not found, returns -1
+
+3. substring(int start) & substring(int start, int end)
+-------------------------------------------------------
+
+The substring() method takes either ONE or TWO int parameters. It returns a 
+substring value from the current String object.
+
+ONE PARAMETER VERSION:
+- Indicates the starting index position
+- Returns all characters from that index to the end of the string
+
+TWO PARAMETER VERSION:
+- Indicates the starting (INCLUSIVE) index position
+- And ending (EXCLUSIVE) index position
+
+int halfwayPoint = stringLength / 2;
+String firstHalf = oldString.substring(0, halfwayPoint);
+String secondHalf = oldString.substring(halfwayPoint);
+String splitString = secondHalf + " - " + firstHalf;
+System.out.println("Split string: " + splitString);
+
+HOW IT WORKS:
+- Declares halfwayPoint as int variable; stringLength divided by 2
+- Declares firstHalf as String object
+- Invokes substring() method with TWO parameters on oldString object
+- First half of oldString assigned to firstHalf
+- Declares secondHalf as String object
+- Invokes substring() method with ONE parameter on oldString object
+- Second half of oldString assigned to secondHalf
+- Declares splitString as String object
+- Concatenates secondHalf, hyphen, and firstHalf together
+- Prints the concatenated result
+
+IMPORTANT: A String object has index values from 0 to one less than the length 
+of the string. If you try to access an index outside that range, Java will give 
+you the runtime error IndexOutOfBoundsException.
+
+4. replace(String old, String new)
+-----------------------------------
+
+The replace() method returns a String with the old characters replaced by the new 
+characters. Takes two String parameters:
+- First indicates the old string value to replace
+- Second is the new string to use as the replacement
+
+This method is CASE SENSITIVE. All instances of the old string found within the 
+original string will be replaced. If the old string is not found, no changes occur.
+
+String replaceChars = oldString.replace("to", "2");
+replaceChars = replaceChars.replace("be", "b");
+System.out.println("Replacement characters: " + replaceChars);
+
+HOW IT WORKS:
+- Declares replaceChars as String object
+- Invokes replace() method on oldString to replace "to" with "2"
+- Modified String object assigned to replaceChars
+- Invokes replace() method on replaceChars object to replace "be" with "b"
+- Concatenates String literal with replaceChars object and prints output
+
+5. replaceAll(String old, String new)
+--------------------------------------
+
+The replaceAll() method returns a new String with the replacements. Takes two 
+String parameters and replaces each character listed with the first parameter with 
+new replacement string literal.
+
+String newString1 = oldString.replaceAll("[aeiou]", "");
+System.out.println("New string: " + newString1);
+
+HOW IT WORKS:
+- Declares newString1 as String object
+- Invokes replaceAll() method on oldString object
+- All vowels are removed by replacing them with nothing (empty quotation marks)
+- Concatenates String literal with newString1 object and prints output
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 1.15.7: Common Mistakes with Strings
+
+===================================================================================
+
+1.15.7 COMMON MISTAKES WITH STRINGS
+------------------------------------
+
+Here is a list of common mistakes made with Strings:
+
+1. Thinking that substrings include the character at the last index when they 
+   DON'T
+
+2. Thinking that strings can change when they CAN'T. They are immutable.
+
+3. Trying to access part of a string that is not between index 0 and length - 1. 
+   This will throw an IndexOutOfBoundsException.
+
+4. Trying to call a method like indexOf on a string reference that is null. You 
+   will get a null pointer exception.
+
+5. Using == to test if two strings are equal. This is actually a test to see if 
+   they refer to the same object. Usually you only want to know if they have the 
+   same characters in the same order. In that case you should use equals or 
+   compareTo instead.
+
+6. Treating upper and lower case characters the same in Java. If s1 = "Hi" and 
+   s2 = "hi" then s1.equals(s2) is FALSE.
+
+===================================================================================
+
+USING MULTIPLE STRING METHODS
+------------------------------
+
+It is common to use a combination of methods to achieve a particular goal. 
+Sometimes you need to manipulate a string literal by pulling it apart.
+
+EXAMPLE: Moving the first word in a string literal to the end
+
+String oldString = "open door";
+int positionOfSpace = oldString.indexOf(" ");
+String substring1 = oldString.substring(0, positionOfSpace);
+String substring2 = oldString.substring(positionOfSpace + 1);
+String newString2 = substring2 + " " + substring1;
+System.out.println("New substring: " + newString2);
+
+Output: door open
+
+LINE-BY-LINE EXPLANATION:
+
+Line 1: Declares String variable named oldString with initial value "open door"
+
+Line 2: Declares positionOfSpace as int, invokes indexOf() method on oldString to 
+        find position of first blank space, assigns value to positionOfSpace
+
+Line 3: Declares substring1 as String object, invokes substring() method on 
+        oldString to extract first word (beginning up to space but NOT including 
+        space), assigns characters to substring1
+
+Line 4: Declares substring2 as String object, invokes substring() method on 
+        oldString to extract portion from character after first blank space to end 
+        of string, assigns characters to substring2
+
+Line 5: Declares newString2 as String object, concatenates substring2, blank 
+        space, and substring1 together, assigns revised string to newString2
+
+Line 6: Concatenates String literal with newString2 object and prints output
+
+PRACTICE EXAMPLES:
+
+1. Input: 407-555-3326 → Output: (407) 555-3326
+
+String phone = "407-555-3326";
+int indexOfDash = phone.indexOf("-");
+String newPhone = "(" + phone.substring(0, indexOfDash) + ")" + 
+  phone.substring(indexOfDash + 1);
+System.out.println(newPhone);
+
+2. Input: 4075553326 → Output: 407.555.3326
+
+phone = "4075553326";
+newPhone = phone.substring(0,3) + "." + phone.substring(3,6)
+  + "." + phone.substring(6);
+System.out.println(newPhone);
+
+3. Input: 03/06/2017 → Output: 03-06-2017
+
+String date = "03/06/2017";
+date = date.replace("/", "-");
+System.out.println(date);
+
+4. Input: Tallahassee, Florida → Output: TAllAhAssee, FloridA
+
+String location = "Tallahassee, Florida";
+location = location.replace("a", "A");
+System.out.println(location);
+
+5. Input: Anna Wright → Output: Wright, Anna
+
+String name = "Anna Wright";
+int indexOfSpace = name.indexOf(" ");
+String firstName = name.substring(0, indexOfSpace);
+String lastName = name.substring(indexOfSpace + 1);
+String newName = lastName + ", " + firstName;
+System.out.println(newName);
+
+===================================================================================
+
+
+
+
+
+

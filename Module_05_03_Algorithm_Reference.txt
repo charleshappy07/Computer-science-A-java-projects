@@ -1,0 +1,374 @@
+════════════════════════════════════════════════════════════════════
+    MODULE 5.03: ARRAY ALGORITHMS - QUICK REFERENCE CARD
+════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 1. FIND MINIMUM VALUE                                           │
+└─────────────────────────────────────────────────────────────────┘
+
+int min = Integer.MAX_VALUE;
+for(int value : array)
+{
+    if(value < min)
+        min = value;
+}
+
+KEY: Start with Integer.MAX_VALUE
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 2. FIND MAXIMUM VALUE                                           │
+└─────────────────────────────────────────────────────────────────┘
+
+int max = Integer.MIN_VALUE;
+for(int value : array)
+{
+    if(value > max)
+        max = value;
+}
+
+KEY: Start with Integer.MIN_VALUE
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 3. CALCULATE SUM                                                │
+└─────────────────────────────────────────────────────────────────┘
+
+double sum = 0.0;
+for(double value : array)
+{
+    sum += value;
+}
+
+KEY: Initialize to 0, add each element
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 4. CALCULATE AVERAGE                                            │
+└─────────────────────────────────────────────────────────────────┘
+
+double sum = 0.0;
+for(double value : array)
+{
+    sum += value;
+}
+double average = sum / array.length;
+
+KEY: Sum all, then divide by length
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 5. CHECK IF AT LEAST ONE MATCHES                               │
+└─────────────────────────────────────────────────────────────────┘
+
+public static boolean hasMatch(int[] array, int target)
+{
+    for(int value : array)
+    {
+        if(value == target)
+            return true;     // Found one!
+    }
+    return false;            // Checked all, none found
+}
+
+KEY: Return true immediately if found, false after loop
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 6. COUNT MATCHING ELEMENTS                                      │
+└─────────────────────────────────────────────────────────────────┘
+
+public static int countMatches(int[] array, int target)
+{
+    int count = 0;
+    for(int value : array)
+    {
+        if(value == target)
+            count++;
+    }
+    return count;
+}
+
+KEY: Increment counter for each match
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 7. CHECK IF ALL ELEMENTS MATCH                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+METHOD 1: Count matches
+public static boolean allMatch(int[] array, int target)
+{
+    int count = 0;
+    for(int value : array)
+    {
+        if(value == target)
+            count++;
+    }
+    return (count == array.length);
+}
+
+METHOD 2: Check for non-match (more efficient)
+public static boolean allMatch(int[] array, int target)
+{
+    for(int value : array)
+    {
+        if(value != target)
+            return false;    // Found one that doesn't match
+    }
+    return true;             // All matched
+}
+
+KEY: Return false if one doesn't match, true after loop
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 8. FIND CONSECUTIVE PAIRS (Duplicates Next to Each Other)      │
+└─────────────────────────────────────────────────────────────────┘
+
+for(int i = 0; i < array.length - 1; i++)    // length - 1!
+{
+    if(array[i] == array[i + 1])
+    {
+        System.out.println("Pair at: " + i);
+    }
+}
+
+KEY: Loop to length-1 to avoid out of bounds
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 9. CHECK FOR DUPLICATES ANYWHERE                               │
+└─────────────────────────────────────────────────────────────────┘
+
+public static boolean hasDuplicates(int[] array)
+{
+    for(int i = 0; i < array.length; i++)
+    {
+        for(int j = i + 1; j < array.length; j++)  // j starts at i+1
+        {
+            if(array[i] == array[j])
+                return true;
+        }
+    }
+    return false;
+}
+
+KEY: Nested loop, inner starts at i+1
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 10. SHIFT ELEMENTS RIGHT (Rotate Right)                        │
+└─────────────────────────────────────────────────────────────────┘
+
+int first = array[0];                          // Save first
+
+for(int i = 0; i < array.length - 1; i++)
+{
+    array[i] = array[i + 1];                   // Shift left
+}
+
+array[array.length - 1] = first;               // First goes to end
+
+Before: {1, 2, 3, 4, 5}
+After:  {2, 3, 4, 5, 1}
+
+KEY: Save first, shift all left, put first at end
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 11. SHIFT ELEMENTS LEFT (Rotate Left)                          │
+└─────────────────────────────────────────────────────────────────┘
+
+int last = array[array.length - 1];            // Save last
+
+for(int i = array.length - 1; i > 0; i--)     // Start from back
+{
+    array[i] = array[i - 1];                   // Shift right
+}
+
+array[0] = last;                               // Last goes to front
+
+Before: {1, 2, 3, 4, 5}
+After:  {5, 1, 2, 3, 4}
+
+KEY: Save last, shift all right, put last at beginning
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 12. REVERSE ARRAY                                               │
+└─────────────────────────────────────────────────────────────────┘
+
+int left = 0;
+int right = array.length - 1;
+
+while(left < right)
+{
+    // Swap elements
+    int temp = array[left];
+    array[left] = array[right];
+    array[right] = temp;
+    
+    left++;
+    right--;
+}
+
+Before: {1, 2, 3, 4, 5}
+After:  {5, 4, 3, 2, 1}
+
+KEY: Two pointers, swap and move toward center
+
+┌─────────────────────────────────────────────────────────────────┐
+│ THE SWAP ALGORITHM (Used in Reversing)                         │
+└─────────────────────────────────────────────────────────────────┘
+
+To swap two values, you need a TEMP variable:
+
+WRONG:
+    a = b;
+    b = a;         // Both end up with b's value!
+
+CORRECT:
+    int temp = a;  // Save a
+    a = b;         // Put b in a
+    b = temp;      // Put old a in b
+
+Array Swap:
+    int temp = array[i];
+    array[i] = array[j];
+    array[j] = temp;
+
+ANALOGY: Two glasses of liquid
+- Can't pour one into the other without losing contents
+- Need a third glass (temp) to hold one while swapping
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ALGORITHM PATTERNS SUMMARY                                      │
+└─────────────────────────────────────────────────────────────────┘
+
+ACCUMULATOR PATTERN (Sum, Average, Count):
+1. Initialize variable before loop
+2. Loop through array
+3. Update variable in loop
+4. Use/return variable after loop
+
+MIN/MAX PATTERN:
+1. Initialize to extreme value
+2. Loop and compare
+3. Update if condition met
+
+SEARCH PATTERN:
+At least one:  Return true if found, false after
+All:           Return false if one fails, true after
+Count:         Count matches, return count
+
+NESTED LOOP PATTERN (All pairs):
+for(int i = 0; i < length; i++)
+    for(int j = i + 1; j < length; j++)
+        // Compare array[i] and array[j]
+
+SHIFT PATTERN:
+1. Save element that will be lost
+2. Loop and move elements
+3. Place saved element in new position
+
+REVERSE PATTERN:
+1. Two pointers: left, right
+2. While left < right: swap and move pointers
+
+┌─────────────────────────────────────────────────────────────────┐
+│ COMMON ERRORS & FIXES                                          │
+└─────────────────────────────────────────────────────────────────┘
+
+ERROR 1: Off by one in consecutive pairs
+WRONG: for(int i = 0; i < array.length; i++)
+       { ... array[i+1] ... }  // Goes out of bounds!
+RIGHT: for(int i = 0; i < array.length - 1; i++)
+
+ERROR 2: Wrong initialization for min/max
+WRONG: int min = 0;  // What if all values > 0?
+RIGHT: int min = Integer.MAX_VALUE;
+
+ERROR 3: Forgetting temp in swap
+WRONG: a = b; b = a;  // Loses original a!
+RIGHT: temp = a; a = b; b = temp;
+
+ERROR 4: Nested loop starting point
+WRONG: for(int j = 0; j < length; j++)  // Compares twice!
+RIGHT: for(int j = i + 1; j < length; j++)
+
+ERROR 5: Shifting without saving
+WRONG: for(i=0; i<len-1; i++) arr[i] = arr[i+1];
+       // Lost first element!
+RIGHT: Save first, then shift, then restore
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WHEN TO USE EACH ALGORITHM                                     │
+└─────────────────────────────────────────────────────────────────┘
+
+Min/Max:      Finding best score, worst case, extremes
+Sum:          Totaling sales, calculating points
+Average:      GPA, test scores, statistics
+At least one: Checking if item exists
+Count:        Frequency of occurrence
+All:          Validation (all passed, all valid)
+Consecutive:  Finding patterns, repeated values
+Duplicates:   Data validation, uniqueness check
+Shift:        Rotation, cryptography, animation
+Reverse:      Reversing order, palindromes
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ARRAYS OF OBJECTS - SPECIAL CONSIDERATIONS                     │
+└─────────────────────────────────────────────────────────────────┘
+
+CREATING:
+    Student[] students = {
+        new Student("Alice", 3.8),
+        new Student("Bob", 3.5)
+    };
+
+ACCESSING:
+    students[0].getName()
+    students[1].setGPA(4.0)
+    students[0].toString()
+
+FOR-EACH WITH OBJECTS (Can modify attributes!):
+    for(Student s : students)
+    {
+        s.setGPA(s.getGPA() + 0.1);  // WORKS for objects!
+    }
+
+WHY? For-each variable holds a COPY of the reference,
+     so it still points to the SAME object!
+
+FOR-EACH WITH PRIMITIVES (Cannot modify):
+    for(int num : numbers)
+    {
+        num = num * 2;  // DOESN'T work - num is a copy!
+    }
+
+┌─────────────────────────────────────────────────────────────────┐
+│ METHOD TYPES QUICK REFERENCE                                    │
+└─────────────────────────────────────────────────────────────────┘
+
+ACCESSOR: Performs task, returns value, doesn't modify
+    public double calcRadius(double d) { return d/2; }
+
+MUTATOR: Modifies object, often void return
+    public void calcRadius() { this.radius = diam/2; }
+
+GETTER: Simply returns instance variable
+    public String getName() { return name; }
+
+SETTER: Simply sets instance variable
+    public void setName(String n) { name = n; }
+
+┌─────────────────────────────────────────────────────────────────┐
+│ toString() METHOD                                               │
+└─────────────────────────────────────────────────────────────────┘
+
+PURPOSE: Return String representation of object
+
+SYNTAX:
+    public String toString()
+    {
+        return String.format("%-10s %5.2f", name, value);
+    }
+
+USAGE:
+    System.out.println(object);  // Automatically calls toString()
+
+RESULT: Instead of memory address, prints actual data!
+
+════════════════════════════════════════════════════════════════════
+Print this page and use it for assignments and exams!
+════════════════════════════════════════════════════════════════════

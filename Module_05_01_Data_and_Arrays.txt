@@ -1,0 +1,361 @@
+COMPUTER SCIENCE A - MODULE 5.01: DATA AND ARRAYS
+Comprehensive Study Notes
+
+========================================
+PART 1: DATA VS INFORMATION
+========================================
+
+Key Concept:
+- DATA = Raw facts with little meaning on their own
+- INFORMATION = Data with context that tells a story
+
+Example: Numbers like 30,451, 30,345, 30,349 are just data
+With context (MLB average ticket sales per game by year), they become information!
+
+========================================
+PART 2: TYPES OF DATA SETS
+========================================
+
+1. LISTS
+   - Organized way to present related data
+   - Store related data types
+   - Can be sorted ascending or descending
+   - Example: Storm names for 2028 hurricane season
+
+2. TABLES
+   - Organize data in rows and columns
+   - Multiple related lists together
+   - Can use cross-tabulation to summarize data
+
+========================================
+PART 3: ONE-DIMENSIONAL ARRAYS
+========================================
+
+What is an Array?
+- A data structure that stores multiple values of the SAME type
+- All items referred to by one name
+- Items stored at consecutive memory addresses
+- Like a row of lockers - each holds ONE value
+
+Key Array Properties:
+✓ Structured, organized, consecutively ordered
+✓ Items can be added, deleted, modified, reorganized
+✓ All items must be the same type (all int, all double, all String)
+✓ Indexing starts at 0 (first element is index 0, NOT 1!)
+✓ Length is STATIC - cannot change after creation
+✓ Access elements using square brackets []
+
+========================================
+PART 4: ARRAY DECLARATION & INITIALIZATION
+========================================
+
+STRING ARRAYS:
+
+Method 1 (Two statements):
+    String[] names;
+    names = new String[10];
+
+Method 2 (One statement):
+    String[] names = new String[10];
+
+Method 3 (With initial values):
+    String[] dwarfNames = {"Sleepy", "Sneezy", "Doc", "Dopey", "Happy", "Bashful", "Grumpy"};
+
+Initial Values:
+- String arrays initialize to null
+- Numeric arrays initialize to 0 (int) or 0.0 (double)
+
+NUMERIC ARRAYS:
+
+int[] nums = new int[10];        // Array of 10 integers
+double[] values = new double[5];  // Array of 5 doubles
+
+Direct initialization:
+    int[] numList = {10, 9, 8, 7, 6};
+    double[] grades = {95.5, 87.3, 92.1};
+
+========================================
+PART 5: ASSIGNING VALUES TO ARRAYS
+========================================
+
+1. DIRECT ASSIGNMENT IN SOURCE CODE:
+   dwarfNames[0] = "Sleepy";
+   dwarfNames[1] = "Sneezy";
+   // etc.
+
+2. DURING INITIALIZATION:
+   String[] dwarfNames = {"Sleepy", "Sneezy", "Doc", "Dopey", "Happy", "Bashful", "Grumpy"};
+
+3. USER INPUT FROM KEYBOARD:
+   Scanner in = new Scanner(System.in);
+   for(int n = 0; n < names.length; n++) {
+       System.out.print("Enter name " + (n + 1) + ": ");
+       names[n] = in.next();
+   }
+
+4. READ FROM FILE:
+   File fileName = new File("data.txt");
+   Scanner inFile = new Scanner(fileName);
+   int index = 0;
+   while (inFile.hasNext()) {
+       array[index] = inFile.next();
+       index++;
+   }
+   inFile.close();
+
+========================================
+PART 6: ACCESSING ARRAY ELEMENTS
+========================================
+
+Syntax: arrayName[index]
+
+Examples:
+    String firstDwarf = dwarfNames[0];     // "Sleepy"
+    int lastNum = numbers[numbers.length - 1];  // Last element
+    
+Traversing an Array (Looping through):
+    for(int i = 0; i < array.length; i++) {
+        System.out.println(array[i]);
+    }
+
+IMPORTANT: array.length is a PROPERTY (not a method - no parentheses!)
+
+========================================
+PART 7: COMMON ARRAY OPERATIONS
+========================================
+
+1. FINDING THE SUM:
+   int sum = 0;
+   for(int i = 0; i < array.length; i++) {
+       sum += array[i];
+   }
+
+2. FINDING MINIMUM VALUE:
+   int min = array[0];  // Start with first element
+   for(int i = 0; i < array.length; i++) {
+       if(array[i] < min) {
+           min = array[i];
+       }
+   }
+
+3. FINDING MAXIMUM VALUE:
+   int max = array[0];  // Start with first element
+   for(int i = 0; i < array.length; i++) {
+       if(array[i] > max) {
+           max = array[i];
+       }
+   }
+
+========================================
+PART 8: COMMON ARRAY ERRORS
+========================================
+
+1. ArrayIndexOutOfBoundsException
+   - Occurs when trying to access index < 0 or >= array.length
+   - Example: int[] arr = new int[5];
+              arr[5] = 10;  // ERROR! Valid indices are 0-4
+
+2. "Off by One" Error
+   - Forgetting arrays start at index 0
+   - Using <= instead of < in loops
+   - Example: for(int i = 0; i <= arr.length; i++)  // WRONG!
+              Should be: for(int i = 0; i < arr.length; i++)
+
+3. NullPointerException
+   - Trying to use an array that hasn't been initialized
+   - Example: String[] names;
+              names[0] = "Bob";  // ERROR! Array not created with new
+
+========================================
+PART 9: FORMATTING OUTPUT WITH printf()
+========================================
+
+Why Use printf()?
+- Control exact formatting of output
+- Align decimal points
+- Set field widths
+- Right/left justify text and numbers
+
+Basic Syntax:
+    System.out.printf("format string", arguments);
+
+Format Specifier Structure: %[flags][width][.precision]converter
+
+CONVERTERS:
+- %s = String (use %S for uppercase)
+- %d = decimal integer (int, byte, short, long)
+- %f = floating point (double, float)
+- %n = newline (platform independent)
+
+FLAGS:
+- minus sign (-) = left justify
+- plus sign (+) = show + for positive numbers
+- comma (,) = add commas to numbers
+
+EXAMPLES:
+
+1. String Formatting:
+   System.out.printf("%s%n", "Hello");           // Hello
+   System.out.printf("%15s%n", "Hello");         //          Hello (right justified)
+   System.out.printf("%-15s%n", "Hello");        // Hello          (left justified)
+
+2. Integer Formatting:
+   System.out.printf("%d%n", 42);                // 42
+   System.out.printf("%10d%n", 42);              //         42 (right justified in field of 10)
+   System.out.printf("%+10d%n", 42);             //        +42 (show + sign)
+   System.out.printf("%,10d%n", 16934);          //     16,934 (with comma)
+
+3. Double Formatting:
+   System.out.printf("%f%n", 3.14159);           // 3.141590 (6 decimals default)
+   System.out.printf("%10.2f%n", 3.14159);       //       3.14 (field width 10, 2 decimals)
+   System.out.printf("$%6.2f%n", 42.5);          // $ 42.50 (currency format)
+
+4. Multiple Arguments:
+   System.out.printf("%-15s%10d%n", "Score:", 95);
+   System.out.printf("City: %s, Pop: %,d%n", "Miami", 500000);
+
+========================================
+PART 10: THE split() METHOD
+========================================
+
+Purpose: Convert a delimited String into an array
+
+Delimiter = character(s) that separate data elements
+Common delimiters: comma, space, comma+space, tab
+
+Syntax: String[] array = stringVariable.split("delimiter");
+
+Example 1 (comma-space delimiter):
+    String data = "red, blue, green, yellow";
+    String[] colors = data.split(", ");
+    // colors[0] = "red"
+    // colors[1] = "blue"
+    // colors[2] = "green"
+    // colors[3] = "yellow"
+
+Example 2 (reading CSV file):
+    File file = new File("data.csv");
+    Scanner inFile = new Scanner(file);
+    
+    while(inFile.hasNext()) {
+        String line = inFile.nextLine();
+        String[] fields = line.split(",");
+        // Process each field
+        for(String field : fields) {
+            System.out.println(field);
+        }
+    }
+    inFile.close();
+
+Example 3 (space delimiter):
+    String sentence = "A quick brown fox jumps";
+    String[] words = sentence.split(" ");
+    // words = {"A", "quick", "brown", "fox", "jumps"}
+
+========================================
+AP COMPUTER SCIENCE A EXAM NOTES
+========================================
+
+Key AP Exam Concepts (Module 5.01):
+
+(AP 4.3.A.1) Arrays store multiple values of the same type
+
+(AP 4.3.A.2) Array length is established at creation and CANNOT change
+             Access length with: array.length (NOT array.length())
+
+(AP 4.3.A.3) Default values when using new:
+             - int: 0
+             - double: 0.0
+             - boolean: false
+             - Object references (like String): null
+
+(AP 4.3.A.4) Initializer lists create and initialize arrays:
+             int[] nums = {1, 2, 3, 4, 5};
+
+(AP 4.3.A.5) Square brackets [] access and modify elements:
+             array[index]
+
+(AP 4.3.A.6) Valid indices: 0 through (length - 1)
+             Invalid index → ArrayIndexOutOfBoundsException
+
+========================================
+IMPORTANT REMINDERS
+========================================
+
+✓ Arrays start at index 0, NOT 1!
+✓ Last valid index is array.length - 1
+✓ Use < (not <=) when looping: for(int i = 0; i < arr.length; i++)
+✓ array.length is a property, not a method (no parentheses!)
+✓ All elements in an array must be the same type
+✓ Array size cannot change after creation
+✓ Initialize min/max to array[0], not 0 or Integer.MAX_VALUE
+
+========================================
+PRACTICE FILES FOR THIS LESSON
+========================================
+
+String Array Programs:
+1. InitializingStringArrays.java - See default null values
+2. StringArrayDemoV1.java - Direct assignment
+3. StringArrayDemoV2.java - User input
+4. StringArrayDemoV3.java - Read from file (seven.txt)
+
+Numeric Array Programs:
+1. InitializingNumericArrays.java - See default 0 values
+2. NumericArrayDemoV1.java - Direct assignment
+3. NumericArrayDemoV2.java - User input
+4. NumericArrayDemoV3.java - Read from file (doubles.txt, ints.txt)
+5. NumericArrayDemoV4.java - Sum, min, max algorithms
+
+Formatting Programs:
+1. FormattingStrings.java - Practice printf() with Strings
+2. FormattingNumericValues.java - Practice printf() with numbers
+
+Data Files Needed:
+- seven.txt (dwarf names)
+- ints.txt (integer values)
+- doubles.txt (double values)
+- mycolors.txt (for split examples)
+- colors.txt (CSV format for split)
+
+========================================
+STUDY TIPS
+========================================
+
+1. Always draw the array on paper when solving problems
+2. Label each index position (0, 1, 2, 3...)
+3. Trace through loops by hand to understand traversal
+4. Practice the "fence post" problem: n elements need n-1 separators
+5. Remember: array.length gives you the SIZE, not the last index!
+6. Test your programs with edge cases (empty arrays, single element)
+
+========================================
+COMMON STUDENT MISTAKES TO AVOID
+========================================
+
+❌ for(int i = 1; i < arr.length; i++)     // Skips first element!
+✓ for(int i = 0; i < arr.length; i++)     // Correct
+
+❌ for(int i = 0; i <= arr.length; i++)    // Goes past end!
+✓ for(int i = 0; i < arr.length; i++)     // Correct
+
+❌ int lastValue = arr[arr.length];        // Out of bounds!
+✓ int lastValue = arr[arr.length - 1];    // Correct
+
+❌ if(arr.length() > 0)                    // length is not a method!
+✓ if(arr.length > 0)                      // Correct
+
+❌ int min = 0;                            // Wrong initialization!
+✓ int min = arr[0];                       // Correct
+
+========================================
+NEXT STEPS
+========================================
+
+After mastering 5.01, you'll move to:
+- 5.02: Traversing Arrays (enhanced for loops, algorithms)
+- 5.03: Arrays of Objects (storing custom objects in arrays)
+- 5.04: Wrapper Classes (Integer, Double, Boolean, etc.)
+- 5.05: Magpie Chatbot Lab Part Two (major project!)
+
+========================================

@@ -1,0 +1,306 @@
+Module 04.05: Object References
+=================================
+AP Computer Science A - Object-Oriented Programming
+
+CLASS HIERARCHIES
+-----------------
+Definition: A way to structure classes with parent-child relationships.
+- Child classes INHERIT attributes and behaviors from parent classes
+- Allows code reuse without duplication
+
+Example - Dog Hierarchy:
+                        Dog
+                         |
+            +------------+------------+
+            |                         |
+         Poodle                    Bulldog
+            |
+   +--------+--------+
+   |        |        |
+Standard  Mini    Toy
+Poodle   Poodle  Poodle
+
+Key Terms:
+- SUPERCLASS (Parent): The class being inherited FROM
+- SUBCLASS (Child): The class that INHERITS
+
+
+INHERITANCE - extends KEYWORD
+-----------------------------
+Use the "extends" keyword to inherit from a parent class:
+
+    public class Car extends Vehicle
+    public class Motorcycle extends Vehicle
+
+Rules:
+- A class can only extend ONE parent class
+- If no extends keyword, class inherits from Object class
+- All Java classes ultimately inherit from Object
+
+
+WHY USE INHERITANCE?
+--------------------
+
+1. GENERALIZATION:
+   - Pull common data/behavior into a parent class
+   - Example: Customer and Employee are both Person
+   
+   +------------------+
+   |      Person      |
+   |------------------|
+   |  name            |
+   |  address         |
+   +------------------+
+          /\
+         /  \
+   +--------+  +----------+
+   |Customer|  | Employee |
+   |--------|  |----------|
+   |creditCard| |    id    |
+   +--------+  +----------+
+
+2. SPECIALIZATION:
+   - Want most of parent's behavior but add/change something
+   - Employee IS-A Person but also HAS-A unique id
+
+
+COMPARING OBJECTS
+-----------------
+Two ways to compare objects:
+
+1. == OPERATOR:
+   - Compares OBJECT REFERENCES (memory locations)
+   - Returns true only if SAME object in memory
+
+2. equals() METHOD:
+   - Compares CONTENT of objects
+   - Must be overridden to compare your classes
+
+Example:
+    Dog dog1 = new Dog("Poodle", "Brown", 4);
+    Dog dog2 = new Dog("Poodle", "Brown", 4);
+    Dog dog3 = dog1;
+
+    dog1 == dog2        // FALSE (different objects in memory)
+    dog1 == dog3        // TRUE (same reference)
+    dog1.equals(dog2)   // TRUE (same content)
+    dog1.equals(dog3)   // TRUE (same content)
+
+
+OVERRIDING equals() METHOD
+--------------------------
+By default, equals() uses == operator (compares references).
+To compare CONTENT, you must OVERRIDE equals():
+
+    public boolean equals(Object b)
+    {
+        Dog test = (Dog)b;  // Cast to Dog type
+        return (test.getBreed().equals(getBreed()) && 
+                test.getColor().equals(getColor()) && 
+                test.getAge() == getAge());
+    }
+
+Note: Use equals() for String/Object comparisons, == for primitives.
+
+Important: You won't write equals() override on AP Exam, but understand how it works!
+
+
+OBJECT REFERENCES AND ARGUMENTS
+-------------------------------
+
+PASSING PRIMITIVES:
+- Java COPIES the value
+- Changes to parameter do NOT affect original
+
+    public static int addThese(int x, int y)
+    {
+        x = 50;  // Does NOT change original num1
+        return x + y;
+    }
+
+    int num1 = 5;
+    int num2 = 10;
+    int result = addThese(num1, num2);  // Returns 60
+    // num1 is still 5!
+
+
+PASSING OBJECTS:
+- Java passes the REFERENCE (not a copy)
+- Changes to object DO affect original!
+
+    Person personA = new Person("Jasmine", "Computer Science");
+    CourseExample courseA = new CourseExample(personA, "Intro to Java");
+    
+    personA.setName("Anthony");  // Changes personA
+    // courseA now shows "Anthony" too!
+
+
+PROTECTING OBJECTS FROM CHANGES
+-------------------------------
+Problem: Passing object reference means changes affect all users.
+Solution: Create a NEW copy of the object in constructor.
+
+BAD (shares reference):
+    public CourseExample(Person person, String onlineClass)
+    {
+        myPerson = person;  // Same reference!
+        myOnlineClass = onlineClass;
+    }
+
+GOOD (creates copy):
+    public Course(Person person, String onlineClass)
+    {
+        myPerson = new Person(person.getName(), person.getMajor());  // New copy!
+        myOnlineClass = onlineClass;
+    }
+
+Important: Cannot access private data from passed objects!
+           Must use getter methods.
+
+
+TYPES OF SCOPE
+--------------
+
+1. CLASS SCOPE:
+   - Variables/methods accessible by the WHOLE class
+   - Instance variables (private String myName)
+
+2. CONSTRUCTOR SCOPE:
+   - Variables limited to constructor's body
+   - Parameters only exist inside constructor
+
+3. BLOCK SCOPE:
+   - Variables limited to a block (if, for, while)
+   - Example: loop variable i in for loop
+
+Example showing all scopes:
+    public class Person
+    {
+        private String myName;      // CLASS SCOPE
+        private String myMajor;     // CLASS SCOPE
+
+        public Person(String name, String major)  // CONSTRUCTOR SCOPE
+        {
+            myName = name;
+            myMajor = major;
+        }
+
+        public void printAList(int listLength)
+        {
+            for(int i = 0; i < listLength; i++)  // BLOCK SCOPE (i)
+            {
+                System.out.println((i+1) + ". " + myName);
+            }
+        }
+    }
+
+
+VARIABLE NAME CONFLICTS
+-----------------------
+If local variable has SAME NAME as instance variable,
+the local variable takes precedence!
+
+PROBLEM:
+    private String name;
+    
+    public Person(String name)
+    {
+        name = name;  // Assigns parameter to itself! Bug!
+    }
+
+SOLUTIONS:
+
+1. Use different names (my- prefix):
+    private String myName;
+    
+    public Person(String name)
+    {
+        myName = name;  // Works correctly
+    }
+
+2. Use the "this" keyword:
+    private String name;
+    
+    public Person(String name)
+    {
+        this.name = name;  // "this" refers to instance variable
+    }
+
+
+THE this KEYWORD
+----------------
+Definition: A special variable that holds reference to the CURRENT object.
+
+Uses:
+1. Distinguish instance variable from parameter:
+       this.name = name;
+
+2. Pass current object as argument:
+       PrintOutput.print(this);
+
+Example:
+    public class Person
+    {
+        private String name;
+
+        public Person(String name)
+        {
+            this.name = name;  // this.name = instance variable
+        }
+
+        public String getName()
+        {
+            return this.name;
+        }
+
+        public void setName(String name)
+        {
+            this.name = name;
+        }
+
+        public void printPerson()
+        {
+            PrintOutput.print(this);  // Pass current object
+        }
+    }
+
+Important: Static (class) methods do NOT use "this" 
+           because they're not associated with objects!
+
+
+KEY VOCABULARY
+--------------
+- Inheritance: Child class receives attributes/behaviors from parent
+- Superclass: Parent class (being inherited from)
+- Subclass: Child class (inherits from parent)
+- extends: Keyword to inherit from a class
+- is-a relationship: Subclass IS-A type of superclass
+- == operator: Compares object references (memory location)
+- equals(): Method to compare object content
+- Override: Replace inherited method with new version
+- Reference: Memory address of an object
+- Scope: Where a variable can be accessed
+- this: Keyword referring to current object
+
+
+SUMMARY TABLE
+-------------
+| Concept               | Primitives        | Objects              |
+|-----------------------|-------------------|----------------------|
+| Passing to methods    | Copies value      | Passes reference     |
+| Comparing with ==     | Compares values   | Compares references  |
+| Comparing content     | Use ==            | Use equals()         |
+| Changes affect orig?  | No                | Yes (if mutable)     |
+
+
+AP EXAM TIPS
+------------
+- Know difference between == and equals()
+- Understand inheritance with extends keyword
+- Know that subclass inherits from superclass
+- Understand scope (class, method, block)
+- Know that "this" refers to current object
+- Remember: can only extend ONE class
+
+
+

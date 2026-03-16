@@ -1,0 +1,442 @@
+Module 1.04 - Integers and Variables
+====================================
+
+CONCATENATION
+-------------
+
+USER-FRIENDLINESS:
+Every year, companies spend millions of dollars on research and design to maximize 
+user-friendliness of their goods and services. In computer industry, this often 
+refers to the design of the human-computer interface (HCI).
+
+YOUR RESPONSIBILITY:
+Generate user-friendly output that is easily understood. You have control over two 
+important aspects of user-friendliness: input and output.
+
+IMPROVING OUTPUT WITH CONCATENATION:
+
+Original code from CalculationsV1:
+// Addition
+System.out.println("Addition");
+System.out.println(25 + 9);
+
+Problem: Output shows the correct result, but no indication about what the printed 
+answer represents.
+
+IMPROVED CODE:
+// Addition
+System.out.println("Addition");
+System.out.println("25 + 9 = " + (25 + 9));
+
+This statement:
+1. Takes the result of the addition (25 + 9)
+2. Converts it to a String
+3. Concatenates it to the String "25 + 9 = "
+
+PARTS OF THE STATEMENT:
+- "25 + 9 = "  →  String
+- +  →  Concatenation operator
+- (25 + 9)  →  Addition operation
+
+IMPORTANT: In this context within a print statement, the + symbol means 
+CONCATENATION, not addition. Concatenation allows two Strings to be combined into 
+one String literal.
+
+OUTPUT EXAMPLE:
+Addition
+25 + 9 = 34
+43.21 + 3.14 = 46.35
+
+===================================================================================
+
+CONCATENATION IN PRACTICE
+--------------------------
+
+YOUR TURN:
+
+1. Make sure you made the suggested modifications to the CalculationsV1.java class
+2. Create a new project called "01.04 Integers and Variables" in the Mod01 
+   Assignments folder
+3. Create a new class called CalculationsV2 in the newly created project
+4. Delete all the default template code
+5. Highlight and copy the source code for the CalculationsV1 class
+6. Paste the source code from CalculationsV1 class into CalculationsV2
+7. For the class statement, change the name from V1 to V2
+8. Compile and run the program to verify no errors were introduced
+9. Using the Addition example as a guide, modify the print statements in the 
+   subtraction, multiplication, division, and modulus sections to display the 
+   arithmetic expressions and their answers
+10. Don't forget to concatenate!
+11. Use white space to make the output easy to read (blank lines between sections)
+
+IMPORTANT: Save your program; you will be using it again.
+
+===================================================================================
+
+INTEGERS
+--------
+
+VARIABLES IN ALGEBRA VS. JAVA:
+In algebra, a variable is a symbol that represents a value. Your knowledge of 
+algebra will help when writing arithmetic expressions with variables in Java.
+
+WARNING: You will never look at the = operator the same way again!
+
+STRONGLY TYPED LANGUAGE:
+Java is referred to as a strongly typed language. The data type of every variable 
+must be declared before it can be used, or unexpected results can occur.
+
+PRIMITIVE DATA TYPES:
+Java provides several primitive data types to deal with simple values like integer 
+and decimal numbers. One of Java's three primitive data types devoted to integers 
+is: int
+
+TWO KINDS OF VARIABLES IN JAVA:
+1. Primitive data types
+2. Reference variables
+
+ARITHMETIC COMPARISON:
+
+Simple Arithmetic:
+   15
+   23
++ 45
+----
+
+Java Statement:
+int sum = 15 + 23 + 45;
+
+This statement indicates that the integers 15, 23, and 45 will be added and stored 
+in an integer variable called sum.
+
+SIMILARITIES:
+- Both use numbers in the calculation
+- Both use the + symbol operator
+
+DIFFERENCES:
+- int appears before the name of the variable called sum
+- The equal sign (=) is used in the Java statement, but is implied in arithmetic
+- The equal sign in Java is an ASSIGNMENT OPERATOR that assigns values to variables
+  (In arithmetic, equal sign denotes equality or equivalence)
+- The + symbol operator is only used once in arithmetic but is used between each 
+  operand in Java
+- There is a semicolon at the end of the Java statement
+
+IMPORTANT: In Java, everything must be precisely defined. Even a minor variation 
+could cause a syntax error.
+
+===================================================================================
+
+INTRODUCTION TO VARIABLES
+--------------------------
+
+Printing arithmetic expressions is useful, but actual values are rarely used in 
+print statements to do arithmetic in a program. Instead, values are assigned to 
+variables, and the variables are used in calculations.
+
+CODE EXAMPLE:
+//Addition
+System.out.println("Addition"); 
+System.out.println(iNum1 + " + " + iNum2 + " = " + (iNum1 + iNum2));
+
+YOUR TURN:
+
+1. You will need your CalculationsV2 class you created previously
+2. Create a new class called CalculationsV3.java in the 01.04 Integers and 
+   Variables project
+3. Copy the CalculationsV2 class code and paste it into the V3 version
+4. Don't forget to change the new class name from V2 to V3
+5. Compile and run the program to verify that there are no errors
+
+EXAMPLE CODE:
+
+public static void main(String[] args)
+{
+   // Declare integer variables
+   int iNum1 = 25;
+   int iNum2 = 9;
+   
+   // Addition
+   System.out.println("Addition");
+   System.out.println(iNum1 + " + " + iNum2 + " = " + (iNum1 + iNum2));
+   System.out.println();
+   
+   // Subtraction
+
+KEY POINTS:
+- Shows the assignment of values, or INITIALIZATION, to integer variables iNum1 
+  and iNum2
+- Variables iNum1 and iNum2 have been substituted wherever the integer values 25 
+  and 9 had been used previously
+- Concatenation is used in the print statement to display the values of the 
+  variables and the String literals as well as the result of the computation
+- Since the println() method is used, a carriage return is performed
+
+ALTERNATIVE APPROACH:
+The String literal and the arithmetic expression could have been printed using two 
+statements instead of one:
+
+System.out.println("Addition");
+System.out.print(iNum1 + " + " + iNum2 + " = ");
+System.out.println(iNum1 + iNum2);
+
+OUTPUT:
+Addition
+25 + 9 = 34
+
+From now on, you will use variables instead of values when it is appropriate.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 1.2.1: What is a Variable?
+- 1.2.3: Declaring Variables in Java
+- 1.2.4: Naming Variables
+
+===================================================================================
+
+1.2.1 WHAT IS A VARIABLE?
+--------------------------
+
+DEFINITION:
+A variable is a memory location in the computer that can store a value that can 
+change or vary while the program is running.
+
+EXAMPLE:
+When you play a game, it often has a score. Scores start at 0 and increase, so 
+they can change. A score can be stored in a variable.
+
+1.2.2 DATA TYPES
+----------------
+
+Every variable has a name and a data type that determines the kind of data it can 
+hold.
+
+TWO TYPES OF VARIABLES IN JAVA:
+1. Primitive variables - Hold values of primitive types like numbers
+2. Reference variables - Hold a reference to a more complex object (like a UPS 
+   tracking number helps you find your package)
+
+PRIMITIVE TYPES ON THE AP EXAM:
+
+1. int
+   - Represents integers (numbers with no fractional part)
+   - Examples: 3, 0, -76, 20393
+
+2. double
+   - Represents non-integer numbers
+   - Examples: 6.3, -0.9, 60293.93032
+   - Called "floating point" numbers because decimal point "floats"
+   - Name "double" comes from using 64 bits (double the 32 bits used for float)
+   - float is rarely used these days and is not part of AP curriculum
+
+3. boolean
+   - Represents only two values: true and false
+   - Named for George Boole, 19th century English mathematician who invented 
+     Boolean algebra
+
+STRING (Object Type):
+- One of the object types on the exam
+- Name of a class in Java
+- Written as a sequence of characters enclosed in double quotes: "Hello"
+
+DATA TYPE DEFINITION:
+A data type is a set of values (a domain) and a set of operations on them. For 
+example, you can do addition operations with ints and doubles but not with 
+booleans and Strings.
+
+PRACTICE QUESTIONS:
+Q: What type should you use to represent the average grade for a course?
+A: double
+
+Q: What type should you use to represent the number of people in a household?
+A: int
+
+Q: What type should you use to hold the first name of a person?
+A: String
+
+Q: What type should you use to record if it is raining or not?
+A: boolean
+
+===================================================================================
+
+1.2.3 DECLARING VARIABLES IN JAVA
+----------------------------------
+
+CREATING A VARIABLE:
+To create a variable, you must tell Java its data type and its name. Creating a 
+variable is also called DECLARING a variable.
+
+MEMORY ALLOCATION:
+Computers store all values using bits (binary digits). A bit can represent two 
+values (0 or 1). When you declare a variable, you tell Java the type so it knows 
+how many bits to use:
+- int: 32 bits of memory
+- double: 64 bits of memory
+- boolean: Could be represented by just 1 bit
+
+DECLARATION SYNTAX:
+To declare a variable, specify:
+1. The type
+2. At least one space
+3. The name for the variable
+4. End the line with a semicolon (;)
+
+EXAMPLE DECLARATION:
+int score;
+
+ASSIGNING A VALUE:
+After declaring, you can give it a value using an equals sign =:
+int score;
+score = 4;
+
+INITIALIZATION:
+Or you can set an initial value in the variable declaration (all in one statement):
+int score = 4;
+
+PRINTING VARIABLES:
+Use the string concatenation operator + to add variables to another string:
+System.out.print("Score: " + score);
+
+IMPORTANT: Variables are NEVER put inside quotes ("") in System.out.print 
+statements. This would print the variable name letter by letter instead of printing 
+its value!
+
+If you want spaces between words and variables, you must put the space in the 
+quotes. Without spaces, you'll get "HiJose" instead of "Hi Jose".
+
+===================================================================================
+
+1.2.4 NAMING VARIABLES
+----------------------
+
+RULES FOR VARIABLE NAMES:
+- Should start with an alphabetic character (a, b, c, etc.)
+- Can include letters, numbers, and underscores _
+- Must be all one word with no spaces
+- Cannot use keywords or reserved words (for, if, class, static, int, double, etc.)
+- Complete list: https://docs.oracle.com/javase/specs/jls/se22/html/jls-3.html#jls-3.9
+
+BEST PRACTICES:
+- Name should describe the data it holds
+- Example: score is a good name (gives clues about purpose)
+- Example: x is a bad name for a score (no clues about purpose)
+- Don't use names that are too long: theNumberThatHoldsTheScore
+- Choose names that make code easier to understand
+
+IMPORTANT NAMING CONVENTIONS:
+✓ Use meaningful variable names!
+✓ Start variable names with a lower case letter and use camelCase
+✓ Variable names are case-sensitive and spelling sensitive!
+✓ Each use of the variable must match the declaration exactly
+✓ Never put variables inside quotes ("")
+
+CAMEL CASE:
+The convention in Java is to start a variable name with a lower case letter and 
+then uppercase the first letter of each additional word.
+Example: gameScore
+
+This is called "camel case" because it looks like the humps of a camel.
+
+ALTERNATIVE:
+Another option is to use underscore _ to separate words (but you cannot have 
+spaces in a variable name).
+
+===================================================================================
+
+THE VALUE OF VARIABLES
+----------------------
+
+EXPERIMENT QUESTION: "What good are variables?"
+
+YOUR TURN:
+1. Choose a variable in the Calculations class (any variable will do)
+2. Change the value of the variable in the statement where it is initialized
+3. Can you predict what will happen?
+4. When you run the program, the output should be different. How hard was that?
+
+THE POWER OF VARIABLES:
+Using variables allows programmers to make rapid changes throughout a program 
+instead of having to find every occurrence of a value to update individual 
+statements.
+
+SCENARIO 1 (Without Variables):
+- Program is 100 lines long
+- Number 25 appears in 15 different arithmetic expressions
+- You want to change 25 to 50
+- How many lines to change? FIFTEEN!
+
+SCENARIO 2 (With Variables):
+- Assign 25 to a variable
+- Use the variable in the 15 arithmetic expressions
+- You want to change 25 to 50
+- How many lines to change? ONE!
+
+BEST PRACTICE: It is good programming practice to use variables instead of values.
+
+Using variables in expressions makes quick work of testing different values. By 
+simply assigning new values to a variable, the expression will perform the 
+calculations with the new values.
+
+===================================================================================
+
+HOW BIG CAN INTEGERS GET?
+--------------------------
+
+REAL-WORLD EXAMPLE:
+Scientists estimate that the Milky Way galaxy has at least 100 billion stars. 
+If you tried to create a variable and assign it the value of 100 billion, Java 
+wouldn't let you.
+
+INTEGER LIMITS:
+Java can only store four bytes in an integer variable, representing values between:
+- MINIMUM: -2,147,483,648
+- MAXIMUM:  2,147,483,647
+
+INTEGER CONSTANTS:
+Java has two constant values that automatically store the lowest and highest values:
+
+1. Integer.MIN_VALUE
+   - Holds the smallest integer value Java can store
+   - Value: -2,147,483,648
+
+2. Integer.MAX_VALUE
+   - Holds the largest integer value Java can store
+   - Value: 2,147,483,647
+
+CONSTANTS:
+Integer.MIN_VALUE and Integer.MAX_VALUE are called CONSTANTS because neither you 
+nor any Java program can change their value.
+
+USING CONSTANTS IN CALCULATIONS:
+
+Example 1:
+int x = Integer.MAX_VALUE - 2147400000;
+System.out.println(x);
+Output: 83647
+
+Example 2 (OVERFLOW):
+int x = Integer.MAX_VALUE + 2147400000;
+System.out.println(x);
+Output: -83646
+
+OVERFLOW BEHAVIOR:
+If you add even 1 to Integer.MAX_VALUE, Java will OVERFLOW the memory allocated 
+for the integer, wrapping around to the Integer.MIN_VALUE.
+
+This is because once Java hits its maximum largest value, it wraps around to its 
+smallest value.
+
+===================================================================================
+
+ASSESSMENT INFORMATION
+----------------------
+POINTS: 20 Points
+TIME: 90 Minutes
+
+===================================================================================
+
+
+
+
+
+

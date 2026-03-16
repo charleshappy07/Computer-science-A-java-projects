@@ -1,0 +1,72 @@
+COMPUTER SCIENCE A - MODULE 7: TWO-DIMENSIONAL ARRAYS AND RECURSION
+Checklist and Progress Tracker
+
+========================================
+MODULE OVERVIEW
+========================================
+Module 7 covers Two-Dimensional Arrays and Recursion - key topics for the AP CSA exam.
+
+Important: Complete the Two-Dimensional Arrays Guided Notes (.docx) as you read through
+each lesson. These notes help organize your learning and prepare for assessments.
+
+========================================
+LESSON CHECKLIST
+========================================
+
+☐ 07.00 Welcome to Two-Dimensional Arrays and Recursion   [0 Points]   [5 Minutes]
+   - Module introduction
+
+☐ 07.01 Two-Dimensional Arrays                             [10 Points]  [60 Minutes]
+   - Declare and initialize 2D arrays
+   - Access elements by row and column
+   - Traverse 2D arrays
+
+☐ 07.02 Common 2D Array Algorithms                          [20 Points]  [90 Minutes]
+   - Find sum, min, max in 2D arrays
+   - Row/column processing
+   - Common patterns and algorithms
+
+☐ 07.03 Introduction to Recursion                            [20 Points]  [90 Minutes]
+   - Base case and recursive case
+   - How recursion works
+   - Trace recursive calls
+
+☐ 07.04 Jumping Into Recursion                               [10 Points]  [60 Minutes]
+   - Write simple recursive methods
+   - Recursion vs iteration
+
+☐ 07.05 Recursion in Practice                                [20 Points]  [90 Minutes]
+   - More recursive problems
+   - Practice for AP exam
+
+☐ 07.06 Picture Lab                                          [100 Points] [120 Minutes]
+   - Major lab assignment
+   - 2D arrays and image manipulation
+
+☐ 07.07 Two-Dimensional Arrays and Recursion Exam            [100 Points] [60 Minutes]
+   - Final module exam
+   - Comprehensive assessment
+
+========================================
+TOTAL POINTS: 280 Points (excluding 07.00)
+ESTIMATED TIME: ~9 Hours
+
+========================================
+FOLDER STRUCTURE (use for your code)
+========================================
+Mod07 Lessons/
+  07.00 Welcome to Two-Dimensional Arrays and Recursion/
+  07.01 Two-Dimensional Arrays/
+  07.02 Common 2D Array Algorithms/
+  07.03 Introduction to Recursion/
+  07.04 Jumping Into Recursion/
+  07.05 Recursion in Practice/
+Mod07 Assignments/
+  07.06 Picture Lab/
+  07.07 Exam Prep/
+
+========================================
+NOTES
+========================================
+- Print or save this checklist to track completed assignments and points earned.
+- Keep your Guided Notes (.docx) updated as you complete each lesson.

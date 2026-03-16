@@ -1,0 +1,424 @@
+Module 1.03 - Order of Operations
+==================================
+
+COMMENTS
+--------
+
+Every language has its own syntax and style, including programming languages like 
+C++, Visual Basic, and Java. Programming involves three types of communication:
+
+1. COMMUNICATING WITH THE COMPUTER
+   - Must follow syntax rules of the language
+   - Computer cannot execute program if syntax rules are not followed
+   - Example of INCORRECT syntax:
+     system printl.out(Syntax Rules!]
+   - Example of CORRECT syntax:
+     System.out.println("Syntax Rules!");
+
+2. COMMUNICATING WITH OTHER PROGRAMMERS
+   - Code should be readable and understandable
+   - Follow specific standards of style adopted over the years
+   - The Elements of Java Style lists more than 100 stylistic conventions
+   - Write code that looks competent and professional, not confused and sloppy
+   - You never have a second chance to make a first impression!
+
+3. COMMUNICATING WITH USERS
+   - Design user-friendly programs with clear on-screen instructions
+   - Provide unambiguous instructions - don't make users guess
+   - Example of BAD prompt: "Name?"
+   - Example of GOOD prompt: "Please enter your name (Last, First):"
+   - If your goal is to have someone use your program, don't make them think too 
+     hard about what they have to do!
+
+===================================================================================
+
+TYPES OF COMMENTS IN JAVA
+--------------------------
+
+Programmers write comments in their code as notes about the code's purpose and 
+functionality. Comments help document thought process and logic. Programming 
+languages skip comments when executing a program since they are only for 
+documentation.
+
+1. SINGLE-LINE COMMENTS
+   - Start with double forward slashes: //
+   - Used for short notes about functionality or purpose of a code segment
+   
+   Example:
+   //This code is an example of a single-line comment.
+
+2. MULTILINE COMMENTS
+   - Used for longer descriptions that take up multiple lines
+   - Create a block of comments
+   - Start with /* and end with */
+   
+   Example:
+   /*
+   This code is an example of a 
+   multiline comment.
+   */
+
+3. JAVADOC COMMENTS
+   - Create documentation for Java programs
+   - Start with /** and end with */
+   - Used when creating a new class in BlueJ
+   - Provide information about programs and APIs
+   
+   Example:
+   /**
+    * Write a description of class Javadoc Example here.
+    *
+    * @author 
+    * @version 
+    */
+
+===================================================================================
+
+JAVA STYLE GUIDE
+-----------------
+
+NAMING CONVENTIONS:
+
+1. Use meaningful names
+   - Use descriptive names for all identifiers (classes, variables, methods)
+   - Avoid ambiguity and abbreviations
+   - Mutator methods: setSomething(...)
+   - Accessor methods: getSomething(...)
+   - Boolean accessor methods: isSomething(...), e.g., isEmpty()
+
+2. Class names start with a capital letter
+   - Class names are singular nouns
+
+3. Method and variable names start with lowercase letters
+   - Use capital letters in the middle for readability
+   - Example: numberOfItems
+
+4. Constants are written in UPPERCASE
+   - Occasionally use underscores for compound identifiers
+   - Example: MAXIMUM_SIZE
+
+FORMATTING CONVENTIONS:
+
+1. One level of indentation is four spaces
+
+2. All statements within a block are indented one level
+
+3. Braces for classes and methods are alone on one line
+   Example:
+   public int getAge()
+   {
+     statements
+   }
+
+4. For all other blocks, braces open at the end of a line
+   Example:
+   while(condition) {
+     statements
+   }
+
+5. Always use braces in control structures
+   - Even if the body is only a single statement
+
+6. Use a space before the opening brace of a control structure's block
+
+7. Use a space around operators
+
+8. Use a blank line between methods (and constructors)
+   - Use blank lines to separate logical blocks of code
+
+DOCUMENTATION CONVENTIONS:
+
+1. Every class has a class comment at the top
+   - General description of the class
+   - Author's name(s)
+   - Version number
+
+2. Every method has a method comment
+
+3. Comments are Javadoc-readable
+   - Class and method comments must start with /**
+
+4. Code comments only where necessary
+   - Include comments where code is not obvious or difficult to understand
+   - Do not comment obvious statements
+
+CODE ORGANIZATION:
+
+1. Order of declarations: fields, constructors, methods
+   - Package statement
+   - Import statements
+   - Class comment
+   - Class header
+   - Field definitions
+   - Constructors
+   - Methods
+
+2. Fields may not be public (except for final fields)
+
+3. Always use an access modifier
+   - Specify all fields and methods as private, public, or protected
+   - Never use default (package private) access
+
+4. Import classes separately
+   - Preferred:
+     import java.util.ArrayList;
+     import java.util.HashSet;
+   - Not preferred:
+     import java.util.*;
+
+5. Always include a constructor (even if the body is empty)
+
+6. Always include superclass constructor call
+   - Include the super(...) call explicitly
+
+7. Initialize all fields in the constructor
+
+OTHER CONVENTIONS:
+
+1. Use iterators with collections
+   - Use a for-each loop to iterate over a collection
+   - When collection must be changed during iteration, use an Iterator
+
+IMPORTANT: Java is very picky about syntax rules, but somewhat lax with style 
+issues. However, you should always follow style guidelines!
+
+===================================================================================
+
+PRACTICE EXERCISE
+-----------------
+
+1. Create a new project called "01.03 Order of Operations" in the Mod01 lessons 
+   folder
+2. Save the AppearancesMatter.java file to the newly created project
+3. Examine the code and see if there are parts you can recognize
+4. Run the program and observe the output on the screen
+5. Spend no more than 10 minutes trying to clean up the appearance of the code
+
+Since this program runs, it is obvious that Java does not enforce many of the 
+rules in the Style Guide; however, that doesn't mean you should ignore them. 
+Write clear programs that tell the world you're a confident, professional 
+programmer.
+
+===================================================================================
+
+HABITS OF SUCCESSFUL COMPUTER PROGRAMMERS
+------------------------------------------
+
+One of the best ways to gain programming skill is to learn by example. Practice 
+these habits and your assignments will be easier and more enjoyable to complete.
+
+Develop good programming habits right from the start!
+
+1. ANALYZE PROBLEM
+   - Take time to analyze the requirements of the task
+   - Take notes
+   - Ask yourself questions
+   - Know what is expected
+   - Stay on task
+
+2. MAKE PLAN
+   - Think of your plan to write a program as a to-do list
+   - Create a list of instructions
+   - Take time to write down the steps
+   - Plan ahead
+
+3. TEST OFTEN
+   - The sooner you can find your errors, the better
+   - Fix compiler errors right away
+   - Test your program often
+   - Fix runtime errors before adding new code
+   - Repeat
+
+4. EMBRACE MISTAKES
+   - Bugs aren't failures; they help programmers gain experience
+   - Take a break when you feel frustrated
+   - Ask for assistance if you are truly stuck
+   - Learn from your mistakes
+
+===================================================================================
+
+ORDER OF OPERATIONS
+-------------------
+
+Programming languages like Java know how to solve arithmetic expressions and use 
+the same order of operations as you do.
+
+ARITHMETIC EXPRESSION:
+A sequence of operands and operators that perform a calculation. Operands are 
+values, and the operators are the symbols. Together, these tell the type of 
+calculation to be performed.
+
+PRECEDENCE TABLE:
+
+Precedence | Operator      | Operation                              | Direction
+-----------|---------------|----------------------------------------|-------------
+    1      | +, -          | unary plus, unary minus               | right to left
+    2      | *, /, %       | multiplication, division, modulus     | left to right
+    3      | +, -, +       | addition, subtraction, concatenation  | left to right
+    4      | =             | assignment                            | right to left
+
+KEY POINTS:
+
+1. UNARY OPERATOR (Highest Precedence)
+   - Leading + (plus) or - (minus) symbol
+   - Negative numbers indicated with unary minus operator (e.g., -23)
+   - Unary plus rarely applied to positive numbers (e.g., +15)
+
+2. MULTIPLICATION, DIVISION, MODULUS (Second Highest Precedence)
+   - Evaluated from left to right
+
+3. ADDITION, SUBTRACTION, CONCATENATION (Third Level Precedence)
+   - Evaluated from left to right
+
+4. ASSIGNMENT OPERATOR (Lowest Precedence)
+   - The = symbol
+
+IMPORTANT: Without these rules, two people might evaluate the same arithmetic 
+expression in different ways. If you write programs that do not comply with the 
+order of operations, you can get misleading or erroneous results!
+
+===================================================================================
+
+MODULUS OPERATOR
+----------------
+
+The modulus operator (%) may be new to you because it is not used in typical 
+algebraic equations, but it has the same precedence as multiplication and division 
+in the order of operations.
+
+WHAT IS MODULUS?
+A percent sign between two operands indicates that after division, the remainder 
+should be kept, not the quotient.
+
+EXAMPLE:
+17 % 3 = 2
+Why? Because when you divide 17 by 3, you get 5 with a remainder of 2.
+The modulus (%) finds the REMAINDER.
+
+If you wanted the QUOTIENT instead of the remainder:
+17 / 3 = 5
+
+PRACTICE:
+10 % 2 = 0    (10 divided by 2 has no remainder)
+16 % 3 = 1    (16 divided by 3 has a remainder of 1)
+25 % 7 = 4    (25 divided by 7 has a remainder of 4)
+
+===================================================================================
+
+ORDER OF OPERATIONS PRACTICE
+----------------------------
+
+The order of operations is an Algebra I skill. You may have learned the PEMDAS 
+mnemonic (Please Excuse My Dear Aunt Sally):
+- Parentheses
+- Exponents
+- Multiplication
+- Division
+- Addition
+- Subtraction
+
+Remember that parentheses and exponents must be evaluated first.
+
+PRACTICE PROBLEMS:
+
+1. 6 + 15/3 + 23 + 7 + 3 = 29
+
+2. 52 + (42 + 32)² + 14/2 - 6/3 = 655
+
+3. (18/2/3²) + (14 - 10/2 - 8/2) = 6
+
+4. 100/5² + 3³ * (4 - 2) = 58
+
+5. 5 * 2³ - 4.8/2 + (1.5²) = 39.85
+
+===================================================================================
+
+ARITHMETIC IN ACTION
+--------------------
+
+Printing calculations is a useful way to verify that arithmetic expressions comply 
+with the order of operations and produce the expected output.
+
+YOUR TURN:
+
+1. Download the CalculationsV1.java file to the 01.03 Order of Operations project
+2. Print a copy of the source code if you'd like
+3. Compile and run the program
+4. Observe the output on the screen
+
+SAMPLE CODE STRUCTURE:
+
+/**
+ * The Calculations class performs addition, subtraction,
+ * multiplication, division, and modulus operations on integers and
+ * decimals.
+ *  
+ * @author APCS Team
+ * @version 2025
+ */
+public class CalculationsV1
+{
+    public static void main(String[] args)
+    {
+        // Addition
+        System.out.println("Addition");
+        System.out.println( 25 + 9 );
+        
+        // Subtraction
+        System.out.println("Subtraction");
+        System.out.println( 11 - 9 - 25 );
+        
+        // Multiplication
+        System.out.println("Multiplication");
+        System.out.println( 25 * 9 ); 
+        
+        // Division
+        System.out.println("Division");
+        System.out.println( 9 / 25 );
+         
+        // Modulus operator
+        System.out.println("Modulus");
+        System.out.println( 11 % 9 );
+        
+    } // end of main method
+} // end of class
+
+KEY OBSERVATIONS:
+
+1. What is the purpose of this program?
+   - Performs addition, subtraction, multiplication, division, and modulus
+   - The modulus operator (%) returns the remainder instead of the quotient
+
+2. Which statements print String literals?
+   - Statements with text in quotation marks
+
+3. Which statements perform the calculations?
+   - println() statements with arithmetic expressions
+
+4. What symbols are used for different types of arithmetic?
+   - + (addition)
+   - - (subtraction)
+   - * (multiplication)
+   - / (division)
+   - % (modulus/remainder)
+
+5. What is the purpose of empty println() statements?
+   - Print a blank line for white space, making output easier to read
+
+IMPORTANT: The computer screen is the primary interface between your code and the 
+user, so be sure your instructions and output are clear!
+
+===================================================================================
+
+ASSESSMENT INFORMATION
+----------------------
+POINTS: 10 Points
+TIME: 60 Minutes
+
+===================================================================================
+
+
+
+
+
+

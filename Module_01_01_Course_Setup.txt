@@ -1,0 +1,206 @@
+Module 1.01 - Course Setup
+==========================
+
+LET'S GET STARTED!
+------------------
+
+Welcome to AP Computer Science A! This course is comparable to a first segment, 
+college-level computer programming course. 
+
+COURSE OBJECTIVES
+When you complete the AP Computer Science A course you will be able to:
+- Design and implement computer-based solutions to problems in a variety of areas
+- Apply and implement commonly used algorithms and data structures
+- Develop and select appropriate algorithms and data structures to solve problems
+- Code fluently in the Java programming language
+- Recognize the ethical and social implications of computer use
+- Read and understand the AP Computer Science A Labs
+
+SOFTWARE EXAMPLES
+From the Hubble Telescope to the microchip in smartphones, any time a computer's 
+involved, it is running a computer program called software. Examples:
+- Word processing: Microsoft Word™ or Google Docs™
+- Music: Spotify™, Apple Music™, or YouTube Music™
+- Web browsing: Safari®, Firefox™, or Chrome™
+- Programming: Java®, Python™, or JavaScript™
+
+===================================================================================
+
+COURSE FOLDER MANAGEMENT
+------------------------
+
+You will be using and creating many files in this course, so you need a place on 
+your hard drive to store your work.
+
+FOLDER STRUCTURE:
+1. Create a folder named "APCS Course Files" off the root directory (C:)
+2. Within the APCS Course Files folder create a subfolder called "Module 01"
+3. Within the Module 01 folder, create three additional subfolders:
+   - Mod01 Documents: Documents you download or create
+   - Mod01 Lessons: Java programs downloaded for practice purposes
+   - Mod01 Assignments: Java programs you write for submission
+
+IMPORTANT: At the beginning of each module, always create a new folder that 
+includes these three subfolders.
+
+NOTE: Keep a backup copy of all your work in the cloud (Google Drive, Microsoft 
+OneDrive, or iCloud Drive) in case your original files are lost, deleted, or 
+corrupted.
+
+===================================================================================
+
+INSTALLING JAVA
+---------------
+
+A computer program is a set of instructions written in a language a computer can 
+understand. When the computer runs a program, it executes instructions and performs 
+a task.
+
+ABOUT JAVA:
+Java is one of the world's most popular programming languages because it is 
+versatile and secure. Companies like Google, Amazon, Spotify, Netflix, and Uber 
+use Java on their servers because of its reliability in keeping data secure and 
+integrating with other systems.
+
+INSTALLATION NOTES:
+- Java is updated frequently
+- Instructions may vary slightly from those on the Oracle website
+- Every computer is unique; adapt the procedure to match your system's configuration
+- Always choose the latest official release
+
+Refer to: Java Installation and Setup for Windows document
+
+===================================================================================
+
+INSTALLING BLUEJ
+----------------
+
+WHAT IS AN IDE?
+An Integrated Development Environment (IDE) is specialized software where you 
+enter and run Java commands. IDEs help you create, edit, compile, execute, and 
+debug your programs.
+
+COMMON IDEs:
+- BlueJ (recommended for this course)
+- Dr. Java
+- JGrasp
+- Eclipse
+
+ABOUT BLUEJ:
+BlueJ was developed specifically to teach introductory computer programming at 
+Monash University (Australia). BlueJ is easy to learn and use.
+
+INSTALLATION NOTES:
+- Download the latest version available
+- Always choose the latest official release, never the preview or beta version
+- Refer to: BlueJ Installation and Setup Instructions for Windows (.docx)
+- Refer to: BlueJ Installation and Setup Instructions for Mac (.docx)
+
+===================================================================================
+
+GETTING TO KNOW BLUEJ
+---------------------
+
+JAVA PROGRAM STRUCTURE:
+Java programs are composed of classes. A class contains the source code of a 
+program; BlueJ is used to write and edit the source code of a class.
+
+IMPORTANT BLUEJ FEATURES:
+- Create a new project
+- Open a project
+- Create a class
+- Compile a class
+- Edit the source code of a class
+- Run a program
+
+INTERFACE:
+The BlueJ interface has a familiar look and feel with:
+- Main window
+- Menu bar
+- Task selection buttons
+
+===================================================================================
+
+USING BLUEJ
+-----------
+
+REFERENCE DOCUMENTS:
+- BlueJ Quick Start Guide (.docx) - save to Mod01 Documents folder
+- Overview of BlueJ's Features (.docx) - save to Mod01 Documents folder
+
+SELF-CHECK QUESTIONS & ANSWERS:
+--------------------------------
+
+Q: In BlueJ, a program is referred to as a ________.
+A: project
+
+Q: A program consists of one or more ________.
+A: classes
+
+Q: To create a class, ________-click on the New Class button.
+A: left
+
+Q: To remove a class, ________-click on the class icon.
+A: right
+
+Q: BlueJ is also called a program ________.
+A: editor
+
+Q: A class contains the ________ code of a program.
+A: source
+
+Q: [Light brown solid rectangle] - This class is ________.
+A: uncompiled
+
+Q: [Striped rectangle] - This class is ________.
+A: compiled
+
+===================================================================================
+
+eTEXTBOOK SET UP
+----------------
+
+RUNESTONE ACADEMY - AP CSA JAVA COURSE
+
+SETUP STEPS:
+1. Visit the CSAwesome website
+2. Your instructor will provide you with a class name or course code and 
+   instructions on how to set up your account
+3. Log into the eTextbook
+4. Send an email message to your instructor letting them know that you have 
+   successfully logged into the eTextbook
+5. Contact your instructor with any questions
+
+ETEXTBOOK ALERT!
+Throughout the course, whenever you see eTextbook Alert!, you will be assigned 
+additional reading and practice in your eTextbook.
+
+===================================================================================
+
+IMPLEMENTING KNOWLEDGE - ASSESSMENT
+-----------------------------------
+
+TASKS TO COMPLETE:
+☐ Complete the reading and activities in this lesson
+☐ Download and install Java
+☐ Download and install BlueJ
+☐ Create APCS Course File folders
+☐ Sign into your eTextbook
+☐ Download the AP Computer Science A course description (.pdf) from the 
+  College Board website to your Mod01 Documents folder
+
+POINTS: 0 Points
+TIME: 60 Minutes
+
+NOTE: There is no assessment to submit for this lesson.
+
+REFERENCE LINK:
+https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf
+
+===================================================================================
+
+
+
+
+
+

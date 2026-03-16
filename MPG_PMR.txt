@@ -1,0 +1,35 @@
+PROJECT: 03.03 Condition Statements: IF-ELSE-IF Project
+PROGRAM: MPG.java
+AUTHOR: Charles Goncharov-Pitts
+DATE: November 19, 2025
+
+=============================================
+POST MORTEM REVIEW
+=============================================
+
+WHAT WENT WELL:
+
+Successfully implemented if-else-if chains for categorizing mpg ranges.
+Nested if statement worked perfectly for the hybrid special case.
+Arithmetic rounding formula correctly rounded mpg to one decimal place.
+Scanner handled multiple input types (String, double, int) without issues.
+Output formatting matched the expected sample output exactly.
+
+WHAT I STRUGGLED WITH:
+
+Cannot use logical operators (&&, ||, !) so had to use nested if statements instead of combining conditions.
+Initial confusion about when to calculate mpg (electric vehicles need 0, not division by zero).
+Determining the correct order of if-else-if statements for proper category assignment.
+Understanding that the "Good" category (31-40) for hybrids needs special handling.
+Remembering the rounding formula: (int)(value * 10.0 + 0.5) / 10.0
+
+WHAT I WOULD DO DIFFERENTLY:
+
+Add input validation to prevent division by zero for traditional/hybrid vehicles with 0 gallons.
+Use more descriptive variable names for clarity.
+Add more comments to explain the nested if logic.
+Test with edge cases (exactly 15, 21, 31, 41 mpg values) to ensure boundaries are correct.
+Consider creating a method to handle the categorization logic separately from main.
+
+
+

@@ -1,0 +1,298 @@
+Module 2.04 - Parsing
+=====================
+
+PARSING OVERVIEW
+----------------
+
+INTRODUCTION:
+Computers are number-crunching, information-processing, analytical machines 
+controlled by programmers just like you. However, sometimes data is not initially 
+in the correct format to be crunched, processed, or analyzed and must be converted 
+into a useable type.
+
+Java provides several useful techniques to convert back and forth between numeric 
+and alphanumeric data types, which will make your programming tasks much easier 
+to complete.
+
+THE PROBLEM:
+Review the following code:
+
+String sentence = "The number is 12.";
+
+This statement assigns a String literal to the variable, sentence. In this case, 
+the String literal is made up of letters and numbers. However, what if you wanted 
+to perform arithmetic on the "12" part of the String?
+
+ATTEMPTING A SOLUTION:
+You might think using the substring() method might work like this to extract 12 
+from the String:
+
+String num = sentence.substring(14,16);
+
+While this statement above extracts 12 from the String, it also creates a new 
+String literal with the value 12. Because this object is still a String, you would 
+not be able to perform arithmetic with it.
+
+THE ERROR:
+Additionally, because Java is a strongly typed programming language, it won't let 
+you assign the variable num to a new variable of type int. If you tried this kind 
+of assignment, you'd get an "incompatible types" error from Java.
+
+THE SOLUTION:
+Fortunately, Java provides a way to convert a String into another data type. Java 
+does this conversion by using PARSING.
+
+===================================================================================
+
+PARSING
+-------
+
+ETYMOLOGY:
+Parsing comes from the Latin word "pars," which means "part." You can use parsing 
+to break something down into smaller parts.
+
+ENGLISH CLASS EXAMPLE:
+In English class, you might have learned how to parse a sentence. For example, 
+the sentence "The person walked the dog." can be parsed into:
+- Subject
+- Verb
+- Object
+
+COMPUTER SCIENCE DEFINITION:
+In computer science, parsing is used to break data or code down into smaller parts.
+
+PARSING WITH SCANNER:
+When assigning words to different variables using the next() method, like in the 
+following code, you are actually parsing the input stream of tokens into smaller 
+parts. Each word is parsed and assigned to its own variable.
+
+Scanner in = new Scanner(System.in);
+System.out.println("Enter your first and last name: ");
+String firstName = in.next();
+String lastName = in.next();
+
+PARSING FOR TYPE CONVERSION:
+In computer science, parsing can also be used to break apart a String object to 
+extract the details and assign it to a new type of variable. This process will 
+allow you to change the 12 in the num variable from a String to an integer.
+
+===================================================================================
+
+PARSING INTEGERS
+----------------
+
+Converting a String to an integer uses the parseInt() method from the Integer 
+class. You may recall using the Integer class when you learned about 
+Integer.MAX_VALUE and Integer.MIN_VALUE, which were the constants that hold the 
+largest and smallest integer values in Java.
+
+THE INTEGER CLASS:
+The Integer class also has the parseInt() method that you can see from the Java 
+API.
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and description
+------------------|------------------------------------------
+static int        | parseInt(String s)
+                  | Parses the string argument as a signed decimal integer.
+
+IMPORTANT: When you used the Scanner class, you needed to create a new object to 
+use the class's methods. However, with the Integer class, there are some methods 
+you can use WITHOUT creating an object, such as the parseInt() method. You can 
+invoke these types of methods by using the ClassName.methodName() syntax.
+
+Methods that are useful for performing utility functions, like general operations, 
+often don't require an object to be created in order to invoke the class's methods.
+
+HOW IT WORKS:
+From the Java API, you can see that the parseInt() method takes a String as an 
+argument and returns an integer.
+
+EXAMPLE:
+Let's take another look at the code where you used the substring() method to 
+extract the 12 from a String:
+
+String sentence = "The number is 12.";
+String num = sentence.substring(14,16);
+int number = Integer.parseInt(num);
+
+EXPLANATION:
+Notice the code adds a line that uses the Integer.parseInt() method. This line 
+converts the substring in the variable named num to an integer and assigns it to 
+a new variable named number. The new variable is of data type int, which you can 
+use in calculations.
+
+TESTING IT:
+If you add the following statement, it will output 144, which is the result of 
+12 * 12:
+
+System.out.println(number * number);
+
+===================================================================================
+
+PARSING DOUBLES
+---------------
+
+The method parseDouble() is similar to the parseInt() method, but instead of 
+converting a String to an integer, it converts it to a double.
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and description
+------------------|--------------------------------------------------
+static double     | parseDouble(String s)
+                  | Returns a new double initialized to the value 
+                  | represented by the specified String, as performed by 
+                  | the valueOf method of class Double.
+
+EXAMPLE WITH USER INPUT:
+Let's look at an example that parses user input into doubles. Review the code 
+segment below:
+
+Scanner in = new Scanner(System.in); 
+System.out.println("Enter the costs of three items: ");
+double firstItem = Double.parseDouble(in.next());
+double secondItem = Double.parseDouble(in.next());
+double thirdItem = Double.parseDouble(in.next());
+double total = firstItem + secondItem + thirdItem;
+System.out.println("The total cost is: " + total);
+
+EXPLANATION:
+This code parses the input stream from the Scanner object in into different 
+variables. It also parses the String tokens into the data type double. Once the 
+input String has been parsed into doubles, the code can calculate a total and 
+output that value to the screen.
+
+===================================================================================
+
+YOUR TURN
+---------
+
+It's your turn to see how parsing works in action.
+
+1. Create a new project called "02.04 Parsing" in the Mod02 Lessons folder
+2. Download the ParsePractice.java file to the newly created project
+3. Open the program and study the source code and its comments
+4. Run the program and observe its output
+
+PARSEPRACTICE PROGRAM:
+
+/**
+ * This program demonstrates how to accept user input as a String
+ * with the next() method, then convert the String into a double value
+ * or an int value
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;           //import methods of the Scanner class
+
+public class ParsePractice
+{
+    public static void main(String[] args)
+    {
+        //declare local variables
+        String userInput;           //user input as String
+        double doubleValue;         //String converted to double
+        int intValue;               //String converted to int
+        
+        //construct a Scanner object called in
+        Scanner in = new Scanner(System.in);
+        
+        //parse a String to a double
+        System.out.println("Enter a decimal value: ");
+        userInput = in.next();
+        System.out.println("Try to add the userInput variable: " + (userInput + userInput));
+        doubleValue = Double.parseDouble(userInput);
+        System.out.println("Try to add the parsed input: " + (doubleValue + doubleValue));
+        System.out.println();
+        
+        //parse a String to an int
+        System.out.println("Enter an integer value: ");
+        userInput = in.next();
+        System.out.println("Try to add the userInput variable: " + (userInput + userInput));
+        intValue = Integer.parseInt(userInput);
+        System.out.println("Try to add the parsed input: " + (intValue + intValue));
+        
+    }//end of main method
+}//end of class
+
+===================================================================================
+
+CODE BREAKDOWN - PARSING A STRING TO A DOUBLE
+----------------------------------------------
+
+Line: System.out.println("Enter a decimal value: ");
+Purpose: Request user to enter a decimal number
+
+Line: userInput = in.next();
+Purpose: Input accepted as a String
+
+Line: System.out.println("Try to add the userInput variable: " + (userInput + userInput));
+Purpose: Try to add the userInput variable (will concatenate instead of adding)
+
+Line: doubleValue = Double.parseDouble(userInput);
+Purpose: String parsed to a double
+
+Line: System.out.println("Try to add the parsed input: " + (doubleValue + doubleValue));
+Purpose: Try to add the parsed input data (will actually add numerically)
+
+===================================================================================
+
+CODE BREAKDOWN - PARSING A STRING TO AN INT
+--------------------------------------------
+
+Line: System.out.println("Enter an integer value: ");
+Purpose: Request user to enter an integer number
+
+Line: userInput = in.next();
+Purpose: Input accepted as a String
+
+Line: System.out.println("Try to add the userInput variable: " + (userInput + userInput));
+Purpose: Try to add the userInput variable (will concatenate instead of adding)
+
+Line: intValue = Integer.parseInt(userInput);
+Purpose: String parsed to an integer
+
+Line: System.out.println("Try to add the parsed input: " + (intValue + intValue));
+Purpose: Try to add the parsed input data (will actually add numerically)
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. PARSING DEFINITION
+   - Breaking data or code down into smaller parts
+   - Converting String data to numeric types
+
+2. INTEGER.parseInt()
+   - Converts a String to an int
+   - Syntax: Integer.parseInt(stringVariable)
+   - Does NOT require creating an Integer object
+   - Static method - use ClassName.methodName()
+
+3. DOUBLE.parseDouble()
+   - Converts a String to a double
+   - Syntax: Double.parseDouble(stringVariable)
+   - Does NOT require creating a Double object
+   - Static method - use ClassName.methodName()
+
+4. PRACTICAL USE
+   - Accept user input as String
+   - Parse to appropriate numeric type
+   - Perform arithmetic operations
+
+5. CONCATENATION VS. ADDITION
+   - String + String = Concatenation
+   - Number + Number = Addition
+   - Parsing allows you to convert from String to Number
+
+===================================================================================
+
+
+
+
+
+

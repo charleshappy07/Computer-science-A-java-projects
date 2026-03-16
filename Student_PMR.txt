@@ -1,0 +1,72 @@
+PROGRAM MODIFICATION REPORT (PMR)
+05.03 Arrays of Objects Project - Student Quiz Tracker
+
+Student Name: Charles Goncharov-Pitts
+Date: January 13, 2026
+Course: AP Computer Science A
+
+========================================
+
+WHAT WENT WELL:
+
+Creating the array of Student objects with quiz data
+
+Implementing calcDifference() and calcAverage() methods
+
+Using toString() method for clean formatted output
+
+Getter and setter methods working correctly
+
+For-each loop traversing the array smoothly
+
+Finding the student with highest average using comparison algorithm
+
+printf() formatting aligned all the columns nicely
+
+Constructor initializing all three instance variables properly
+
+Additional statistics (most improved, class average, count) calculated accurately
+
+
+WHAT I STRUGGLED WITH:
+
+Understanding how to access object methods through array indices (students[i].method())
+
+Remembering that calcDifference() and calcAverage() needed to return double not int
+
+Getting the printf() format specifiers right for proper column alignment
+
+Deciding whether to use traditional for loop or for-each loop for different tasks
+
+Understanding that I could call methods on objects stored in the array
+
+Figuring out the logic for finding the student with most improvement
+
+Making sure the difference calculation was quiz2 - quiz1 (not the other way around)
+
+Remembering to use .length (not .length()) for arrays
+
+
+WHAT I WOULD DO DIFFERENTLY:
+
+Add more validation to ensure quiz scores are between 0 and 100
+
+Create a method to calculate letter grades based on average
+
+Add a feature to find the student with the lowest average
+
+Implement a method to sort students by average score
+
+Add input validation for negative quiz scores
+
+Create a method to determine if all students passed (average >= 60)
+
+Read student data from a file instead of hardcoding
+
+Add more detailed statistics like median and mode
+
+Create a method to display only students who improved
+
+Test with a larger array of students to ensure scalability
+
+========================================

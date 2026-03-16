@@ -1,0 +1,414 @@
+Module 1.06 - Casting
+=====================
+
+CASTING
+-------
+
+MEMORY STORAGE:
+It's sometimes puzzling that a small number like -32 uses the same storage space 
+as a big number like 2,147,483,647, but it is easier to have a few constant units 
+of storage than one for every possible value! Two bytes of storage is sufficient 
+to hold any int, big or small.
+
+KEY POINT:
+Java reserves enough memory storage for each variable's declared type. Consequently, 
+the type of a variable must be declared before it can be used.
+
+EXAMPLES:
+
+✗ INVALID:
+int anIntegerValue = 1.6180339887;
+
+✓ VALID:
+double aDoubleValue = 365;
+
+THE NEED FOR CONVERSION:
+Sometimes a programmer needs to use a double value as an int, or an int as a 
+double. Java provides several simple ways to handle these situations and avoid 
+two common types of errors:
+
+1. Syntax error: The program violates a rule of the language
+2. Design error: The program compiles and runs, but the output is incorrect 
+   (Also known as a run-time error)
+
+===================================================================================
+
+THREE CONVERSION TECHNIQUES
+----------------------------
+
+Java provides three conversion techniques to avoid syntax errors in mixed data 
+type arithmetic expressions:
+
+1. ASSIGNMENT CONVERSION (Automatic Widening)
+----------------------------------------------
+
+Assignment conversion occurs when a value with less precision is assigned to a 
+variable with greater precision.
+
+Example:
+double x = 100;
+
+In this case, assigning an integer value to a double variable is a WIDENING 
+CONVERSION that causes 100 to be automatically converted to 100.0.
+
+NARROWING CONVERSION (Not Allowed):
+However, attempting to assign a double to an int (a narrowing conversion) is NOT 
+possible:
+
+int z = 100.0;  // ERROR!
+
+The compiler will issue a "possible loss of precision" error in this situation.
+
+2. ARITHMETIC PROMOTION (Automatic)
+------------------------------------
+
+Arithmetic promotion also happens automatically in an expression of mixed types.
+
+Example:
+double x = 3.14 * 10 * 10;
+
+The 10s in this expression are ints, but 3.14 is a double. In order to calculate 
+the answer, a widening conversion occurs, automatically promoting the 10s to 
+doubles. The data type of the result of the expression is a double.
+
+After this statement is executed, x contains a value of 314.0, a decimal number.
+
+3. CASTING (Explicit Conversion)
+---------------------------------
+
+Casting allows promotion and demotion of types, but it must be done explicitly.
+
+Example:
+int x = (int)3.14 * 10 * 10;
+
+Placing the int type in parentheses in front of 3.14 (a double) causes the 
+compiler to treat 3.14 as if it were just 3 (an int). This cast is a NARROWING 
+CONVERSION, so after this statement is executed, x contains a value of 300, an 
+integer.
+
+IMPORTANT: Casting does NOT actually change the number 3.14 in any way; it simply 
+causes the program to treat the value as if it were actually a 3 for the purposes 
+of this calculation only.
+
+BEST PRACTICE:
+Generally, there is no problem with a widening conversion (e.g., an int to a 
+double), but narrowing conversions (e.g. a double to an int) cause a loss of 
+information and should be avoided unless it is intentionally done.
+
+REFERENCE:
+1.5 Casting and Ranges of Values
+
+===================================================================================
+
+CASTING IN PRACTICE
+-------------------
+
+Errors in mixed type calculations are easily solved with implicit or explicit 
+type conversions. Arithmetic conversion and promotion automatically take place, 
+but casting must be specifically implemented.
+
+IMPLICIT VS. EXPLICIT CONVERSIONS:
+- Implicit: Arithmetic conversion and arithmetic promotion (automatic)
+- Explicit: Casting (must be specifically implemented)
+
+YOUR TURN:
+
+1. Create a new project called "01.06 Casting" in the Mod01 Lessons folder
+2. Download the MixedTypes.java file to the newly created project
+3. Open the MixedTypes class and study the code
+4. Some sections are initially commented out. As you go through the program, 
+   uncomment each section and run the program again to see the results
+5. Try writing some of your own mixed type arithmetic expressions and print the 
+   output
+
+===================================================================================
+
+1.6 COMPOUND ASSIGNMENT OPERATORS
+----------------------------------
+
+TIME: 45 minutes
+
+DEFINITION:
+Compound assignment operators +=, -=, *=, /=, and %= are shortcuts that do a math 
+operation and assignment in one step.
+
+EXAMPLE:
+x += 1
+
+This adds 1 to the current value of x and assigns the result back to x. It is the 
+same as:
+x = x + 1
+
+This pattern is possible with any operator put in front of the = sign.
+
+REMEMBERING THE ORDER:
+If you need a way to remember the order of the two characters in the compound 
+operators, think about the order things happen:
+1. First we use the math operator, such as +, to get the new value
+2. Then the value is assigned back to the variable with =
+So it's operator then equals sign: +=
+
+INCREMENT AND DECREMENT OPERATORS:
+Since changing the value of a variable by one is especially common, there are two 
+extra concise operators ++ and --, also called:
+- ++ : plus-plus or increment operator
+- -- : minus-minus or decrement operator
+
+These set a variable to one greater or less than its current value.
+
+EXAMPLES:
+x++ is an even more concise way to write x = x + 1 than the compound operator x += 1
+y-- is a more concise way to write y = y - 1
+
+NOTE: You'll see this shortcut used a lot in loops. These shortcuts only exist for 
++ and - as they don't really make sense for other operators.
+
+===================================================================================
+
+COMPOUND ASSIGNMENTS
+--------------------
+
+Are any of the following algebraically valid?
+- x = x + 1
+- n = n + 1
+- total = total + 5
+
+Substitute numbers for each of the variables and see if the quantities on either 
+side of the equal sign are the same. For example, is 2 = 2 + 1 valid?
+
+THE SURPRISE:
+What may be surprising is that these arithmetic expressions are perfectly valid in 
+Java because here, = is NOT the same equal sign you know from math class! It is 
+used for ASSIGNMENT.
+
+IMPORTANT: Always verify your answers. Even if a program produces results, it may 
+not be correct. There can be unexpected surprises.
+
+THE ASSIGNMENT OPERATOR:
+In programming, the equal sign (=) is referred to as the assignment operator, and 
+it is interpreted differently than in math. When the computer encounters a line of 
+Java code containing an assignment operator (=), execution proceeds from RIGHT TO 
+LEFT in a two-step process:
+
+STEP 1: 
+First, the answer to the expression on the RIGHT side of the equal sign is 
+calculated using the values assigned to the variables.
+
+STEP 2:
+After the answer is computed, it is assigned to the variable on the LEFT of the 
+equal sign.
+
+In other words, the answer calculated on the right side of the assignment operator 
+REPLACES the value assigned to the variable on the left side of the equal sign.
+
+EXAMPLE: n = n + 1
+If the current value of n is 9, then:
+1. Expression n + 1 is solved first: 9 + 1 = 10
+2. The resulting value 10 is assigned to n
+3. The variable n now has a value of 10
+
+KEY POINT: While such arithmetic expressions may seem odd at first, they are the 
+key to the processing power of computers.
+
+===================================================================================
+
+1.4.3 ADDING 1 TO A VARIABLE
+-----------------------------
+
+If you use a variable to keep score, you would probably INCREMENT it (add one to 
+the current value) whenever score should go up.
+
+You can do this by setting the variable to the current value of the variable plus 
+one:
+score = score + 1
+
+The formula would look strange in math class, but it makes sense in coding because 
+it is assigning a new value to the variable on the left that comes from evaluating 
+the arithmetic expression on the right.
+
+So, the score variable is set to the previous value of score plus 1.
+
+===================================================================================
+
+INCREMENTING AND DECREMENTING
+------------------------------
+
+Computer programming is a very exacting discipline. The compiler will not ignore 
+syntax violations or runtime errors, so it seems a little strange that memory 
+doesn't always represent decimal numbers accurately! Discover some of the pitfalls 
+and surprises related to Java arithmetic along with some programming shortcuts.
+
+CODE REVIEW:
+
+Download the AdmissionsV1.java file and save to the 01.06 Casting project in the 
+Mod01 Lessons folder.
+
+ADMISSIONSV1 PROGRAM:
+
+/**
+ * The purpose of this program is to count the number of
+ * tickets sold and the amount of money received.
+ *  
+ * @author APCS Team  
+ * @version 2025
+ */
+public class AdmissionsV1
+{
+   public static void main(String[] args)
+   {
+      //local variables  
+      int counter = 0;            //total tickets sold
+      double ticketPrice = 0.0;   //cost of student ticket
+      double totalSales = 0.0;    //total sales
+ 
+      System.out.print("Number of tickets\tTotal Sales: $\n");
+ 
+      //calculate total ticket sales at the game
+      ticketPrice = 5.50;         //ticket price
+      counter++;
+      totalSales += ticketPrice;
+      System.out.println("\t\t" + counter + "\t\t" + totalSales);
+ 
+      //calculate total ticket sales at the game
+      ticketPrice = 5.50;         //ticket price
+      counter++;
+      totalSales += ticketPrice;
+      System.out.println("\t\t" + counter + "\t\t" + totalSales);
+ 
+      //calculate total ticket sales at the game
+      ticketPrice = 5.50;         //ticket price
+      counter++;
+      totalSales += ticketPrice;
+      System.out.println("\t\t" + counter + "\t\t" + totalSales);
+   }//end of main method
+}//end of class
+
+OUTPUT:
+
+Number of tickets           Total Sales: $
+              1                    5.5
+              2                    11.0
+              3                    16.5
+
+===================================================================================
+
+LINE-BY-LINE ANALYSIS
+----------------------
+
+Line(s)  Purpose of Statement
+-------  -----------------------------------------------------------------
+1-8      Comments that are ignored by the compiler
+9        Declares AdmissionsV1 to be the name of the class
+10       Opening curly brace marking beginning of class (matches line 38)
+11       Header for main() method, where program execution begins
+12       Opening curly brace marking beginning of main method (matches line 37)
+13       Comment indicating section where local variables are declared/initialized
+14       Declares counter as local variable of type int, assigns initial value 0
+15       Declares ticketPrice as local variable of type double, assigns value 0.0
+16       Declares totalSales as local variable of type double, assigns value 0.0
+17       White space to improve readability
+18       Prints header for the data table
+         NOTE: "\t" prints a TAB and "\n" prints a line return
+19       White space to improve readability
+20       Comment indicating purpose of next section of code
+21       Assigns a value to the ticketPrice variable
+22       Increments the current value of the counter variable by 1
+23       Adds current value of totalSales to ticketPrice, assigns result to totalSales
+24       Concatenation used to print number of tickets sold and total sales
+         NOTE: "\t" prints a TAB
+25       White space to improve readability
+26       Comment indicating purpose of next section of code
+27       Assigns a value to the ticketPrice variable
+28       Increments the current value of the counter variable by 1
+29       Adds current value of totalSales to ticketPrice, assigns result to totalSales
+30       Uses concatenation to print number of tickets sold and total sales
+         NOTE: "\t" prints a TAB
+31       White space to improve readability
+32       Comment indicating purpose of next section of code
+33       Assigns a value to the ticketPrice variable
+34       Increments the current value of the counter variable by 1
+35       Adds current value of totalSales to ticketPrice, assigns result to totalSales
+36       Uses concatenation to print number of tickets sold and total sales
+         NOTE: "\t" prints a TAB
+37       Closing curly brace marking end of main() method (matches line 12)
+38       Closing curly brace marking end of class (matches line 10)
+39       White space to improve readability
+
+===================================================================================
+
+ESCAPE CHARACTER REFERENCE GUIDE
+---------------------------------
+
+You can use this guide as a reminder of how to use escape characters when you 
+output results to your screen.
+
+Escape Key    Effect
+----------    --------------------------------------------------
+\\            Prints the backslash character
+\t            "prints" a TAB
+\n            "prints" a line return
+\"            Prints a double quotation mark
+
+===================================================================================
+
+INCREMENTING AND DECREMENTING IN PRACTICE
+------------------------------------------
+
+As usual, the best way to extend your knowledge of programming is to play with 
+code by making modifications and observing the results. However, be sure that when 
+you make a modification, you understand the reasons for any changes you observe.
+
+YOUR TURN:
+
+Use your AdmissionsV1.java file to try these changes:
+
+1. Which segment of code would you need to copy and paste into the program in 
+   order to simulate selling 10 tickets?
+
+2. What happens if you change the increment operator to the decrement operator (--)?
+
+3. What happens if you replace += with any of the other arithmetic/assignment 
+   operators (-=, *=, /=)?
+
+4. Change the initial values of the variables and observe the results. Is there 
+   any reason you would not want to start these values at 0?
+
+5. Are tickets to a game the same price for everyone? Change the price of a ticket 
+   for some sales to represent different prices for students, children, adults, 
+   and senior citizens using 5.50, 4.00, 6.50, and 5.00, respectively.
+
+===================================================================================
+
+INCREMENT OPERATORS REFERENCE GUIDE
+------------------------------------
+
+You can use this guide as a reminder of how to increment and decrement values.
+
+Operator  Effect                              Syntax/Example (start with n = 5)
+--------  ----------------------------------  ---------------------------------
+++        Increments a value by 1             n++;      // n is now 6
+
+--        Decrements a value by 1             n--;      // n is now 5
+
++=        Increases a variable by given amt   n += 3;   // n is now 8
+
+-=        Decreases a variable by given amt   n -= 2;   // n is now 6
+
+*=        Multiplies a variable by given amt  n *= 3;   // n is now 18
+
+%=        Modulus of variable and given int   n %= 4;   // n is now 2
+
+===================================================================================
+
+ASSESSMENT INFORMATION
+----------------------
+POINTS: 20 Points
+TIME: 90 Minutes
+
+===================================================================================
+
+
+
+
+
+

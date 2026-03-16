@@ -1,0 +1,80 @@
+PROGRAM MODIFICATION REPORT (PMR)
+05.05 Magpie Chatbot Lab—Part Two
+
+Student Name: Charles Goncharov-Pitts
+Date: January 13, 2026
+Course: AP Computer Science A
+
+========================================
+
+WHAT WENT WELL:
+
+Implementing the transformIDislikeStatement() method using the same pattern as transformIWantStatement()
+
+Creating the array of random responses in getRandomResponse() - much cleaner than nested if statements
+
+Using the split() method to convert the comma-separated class string into an array
+
+The findPhrase() method from Part 1 worked perfectly for all the new keywords
+
+Creating the custom homework phrase transformation - it felt natural and relevant to school life
+
+Adding the removePunctuation() helper method made handling user input much cleaner
+
+Testing different conversation scenarios and seeing Magpie respond intelligently
+
+Understanding how arrays make code more scalable - adding more responses is now super easy
+
+Getting random responses from the array working correctly
+
+The transformHighSchoolStatement() combining split() and random selection elegantly
+
+
+WHAT I STRUGGLED WITH:
+
+Remembering the correct substring() positions after finding "I dislike" (10 characters, not 9!)
+
+Understanding why we needed to remove punctuation before processing some statements
+
+Figuring out how to structure the transformHomeworkStatement() to handle different tones
+
+Getting the split() method syntax right - needed the delimiter in quotes
+
+Deciding whether to use findPhrase() or simple contains() for keyword detection
+
+Understanding how Math.random() * array.length gives a random index
+
+Making sure all the new methods were called in the correct order in getResponse()
+
+Testing edge cases like "I dislike" at the end of a sentence with punctuation
+
+Remembering that array indices start at 0 when accessing random elements
+
+
+WHAT I WOULD DO DIFFERENTLY:
+
+Add more variety to the transformIDislikeStatement() responses - maybe have multiple response options
+
+Create a more sophisticated homework response that detects specific subjects
+
+Add error handling for cases where split() might return an empty array
+
+Implement a "you want" statement transformer in addition to "I want"
+
+Create an array of school-related phrases instead of just hardcoding "homework"
+
+Add a method to track conversation history so Magpie doesn't repeat responses
+
+Test with a wider variety of punctuation marks (semicolons, exclamation points, etc.)
+
+Create a separate array for positive vs negative random responses
+
+Add more classes to the high school array - maybe pull from a file
+
+Implement a smarter algorithm to avoid repeating the same random response twice in a row
+
+Add comments explaining why substring indices are specific numbers (pos + 10, etc.)
+
+Create unit tests for each transformation method to verify edge cases
+
+========================================

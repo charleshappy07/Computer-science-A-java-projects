@@ -1,0 +1,747 @@
+Module 3.09 - The PrintWriter Class (Writing Text Files)
+========================================================
+
+INTRODUCTION TO WRITING TEXT FILES
+-----------------------------------
+
+DIFFERENT APPROACHES:
+There are several different approaches to writing text files in Java, but the 
+simplest approach is to use the PrintWriter class, which contains methods with 
+familiar names like print() and println().
+
+THE DIFFERENCE:
+As you probably suspect, these methods stream output to a file instead of the 
+monitor.
+
+REFLECTION QUESTION:
+As you work through this lesson, think about all of the information you write on a 
+daily basis. Can you list any that are analogous to writing files to the hard 
+drive?
+
+===================================================================================
+
+THE BEAD NECKLACE ANALOGY (WRITING)
+------------------------------------
+
+VISUAL REPRESENTATION:
+String of multi-colored, multi-sized beads in the following order:
+
+[small red] [spacer] [medium yellow] [spacer] [large green] [spacer] 
+[small red] [spacer] [larger purple] [spacer] [medium turquoise] [spacer] 
+[largest blue] [spacer] [small tan] [spacer] [medium yellow] [spacer] 
+[large green] [spacer] [EOF]
+
+THE CONCEPT:
+Based on your experience reading files, you probably suspect that information can 
+be printed to a file as tokens using a loop. The for loop is often used to write 
+files, although a while loop works just as well. When the last token is printed to 
+the file, an EOF marker is created so the file can be re-read at another time.
+
+===================================================================================
+
+TESTING STRATEGY FOR FILE WRITING
+----------------------------------
+
+GOOD PROGRAMMING PRACTICE:
+It is good programming practice while you are writing code to test frequently in 
+order to avoid an accumulation of errors.
+
+THE CHALLENGE:
+When you write to text files, it is hard to tell if the program is executing 
+properly because nothing shows up on the screen.
+
+THE SOLUTION:
+It is a good strategy to use temporary print statements to display the information 
+on the screen. This tells you that the program is actually doing something, even 
+if it is not what you intended. Once your program works, you can comment out the 
+statement that prints to the screen or delete it.
+
+===================================================================================
+
+USING THE PRINTWRITER CLASS
+----------------------------
+
+IMPORTANT NOTE:
+Reading and writing files require great attention to detail, so Java requires 
+extra coding to ensure output streams are correctly handled.
+
+INITIAL CONFUSION:
+The code may appear somewhat unclear at first, but as long as you follow the 
+templates provided, there won't be any problems.
+
+FUTURE CLARITY:
+The details of file handling will become less obscure as you progress further into 
+the course.
+
+YOUR TURN:
+
+STEP 1:
+Create a project folder called "03.09 Writing Text Files" in the Mod03 Lessons 
+folder.
+
+STEP 2:
+Create a class called PrintWriterDemoV1.java in the newly created project.
+
+STEP 3:
+Read and follow the instructions.
+
+===================================================================================
+
+PRINTWRITERDEMOV1 PROGRAM
+--------------------------
+
+/**
+ * The purpose of this program is to demonstrate the PrintWriter 
+ * class and its methods for writing to text files.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.File;
+
+class PrintWriterDemoV1
+{
+    public static void main (String [ ] args) throws IOException
+    {
+        
+       PrintWriter outFile = new PrintWriter(new File("hello.txt"));
+       
+       for (int loop = 1; loop <= 5; loop++)
+       {
+           outFile.println(loop + " Hello, World!");
+       }//end for loop
+       
+       outFile.close( );    //close the file when finished
+       
+    }//end of main method
+}//end of class
+
+===================================================================================
+
+UNDERSTANDING OUTPUT STREAMS
+-----------------------------
+
+PREVIOUS PROGRAMS:
+The output stream of all your previous programs has been directed to the monitor 
+for display, but output can also be directed to the printer and to secondary 
+storage devices like files.
+
+THE KEY CONCEPT:
+The important concept to envision is that a stream of tokens is being printed with 
+a loop that continues to iterate as long as there are more tokens to print to the 
+file.
+
+LOOP CHOICE:
+Whether you use a while loop or a for loop will depend on the context of the 
+program.
+
+===================================================================================
+
+SIMPLE PROGRAM TO PRINT STRING TOKENS
+--------------------------------------
+
+A simple program to print a series of String tokens is shown:
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.File;
+
+class PrintWriterDemoV1
+{
+   public static void main (String [ ] args) throws IOException
+   {
+
+      PrintWriter outFile = new PrintWriter(new File("hello.txt"));
+
+      for (int loop = 1; loop <= 5; loop++)
+      {
+         outFile.println(loop + " Hello, World!");
+      }//end for loop
+
+      outFile.close( );    //close the file when finished
+      
+   }//end of main method
+}//end of class
+
+===================================================================================
+
+LINE-BY-LINE EXPLANATION
+-------------------------
+
+Line(s) | Purpose of Statement
+--------|----------------------------------------------------------------
+   1    | Imports the IOException class from the java.io library to 
+        | handle errors reading files
+--------|----------------------------------------------------------------
+   2    | Imports the PrintWriter class from the java.io library, which 
+        | allows the outFile object to be created in line 9
+--------|----------------------------------------------------------------
+   3    | Imports the File class from the java.io library, which allows 
+        | a File object to be created in line 9 (within the parentheses)
+--------|----------------------------------------------------------------
+   4    | Declares a class named PrintWriterDemoV1
+--------|----------------------------------------------------------------
+   5    | Opening curly brace marking the beginning of the class 
+        | (matches up with line 18)
+--------|----------------------------------------------------------------
+   6    | main() method where program execution begins
+        | NOTE: Additional code has been added to the method header 
+        | (this will be covered in future lessons).
+--------|----------------------------------------------------------------
+   7    | Opening curly brace to start the main() method (matches up 
+        | with line 17)
+--------|----------------------------------------------------------------
+   8    | White space to improve program readability
+--------|----------------------------------------------------------------
+   9    | Creates a PrintWriter object called outFile, which represents 
+        | the text file (hello.txt) to be written by the for loop
+--------|----------------------------------------------------------------
+  10    | White space to improve program readability
+--------|----------------------------------------------------------------
+  11    | for loop condition counts from 1 to 5 and when condition is 
+        | no longer true, execution jumps to line 15
+--------|----------------------------------------------------------------
+  12    | Curly brace marking the beginning of the for loop (matches up 
+        | with line 14)
+--------|----------------------------------------------------------------
+  13    | println() method of the PrintWriter class prints the String 
+        | literal to the file represented by the outFile object
+        | - value of the loop variable and the text within quotation 
+        |   marks are concatenated to form the String literal
+--------|----------------------------------------------------------------
+  14    | Closing curly brace marking the end of the for loop (matches 
+        | up with line 12)
+--------|----------------------------------------------------------------
+  15    | White space to improve program readability
+--------|----------------------------------------------------------------
+  16    | close() method of the PrintWriter class closes the output 
+        | stream once writing to the file is complete
+        | NOTE: If the file is not closed, the file will be blank.
+--------|----------------------------------------------------------------
+  17    | Closing curly brace marking the end of the main() method 
+        | (matches up with line 7)
+--------|----------------------------------------------------------------
+  18    | Closing curly brace marking the end of the class (matches up 
+        | with line 5)
+
+===================================================================================
+
+IMPORTANT DEMONSTRATION PROGRAM
+--------------------------------
+
+This is an important demonstration program with many subtle features, so it is 
+worth playing with for a while. Run the PrintWriterDemoV1 program and observe how 
+it works.
+
+THE BLANK TERMINAL WINDOW:
+The terminal window was blank! That makes it hard to observe the output. This is 
+because the print statement in line 13 streams output to a file on you computer's 
+disk drive, not the screen.
+
+TO RETRIEVE THE OUTPUT:
+To retrieve the output of this program, open the hello.txt file with a text 
+editor.
+
+RELATIVE VS. ABSOLUTE PATH:
+In line 9, hello.txt is a relative path name, so the file is created in the same 
+folder as the PrintWriterDemoV1 file. If you want to store a file somewhere else, 
+use an absolute path name (e.g., Java Projects\AnyOtherFolder\hello.txt).
+
+FOR YOUR COURSEWORK:
+For the purpose of your coursework, always use the relative path.
+
+AFTER RUNNING THE PROGRAM:
+After running the program and observing the contents of the file saved to the 
+disk, analyze the code line by line. You can use this code over and over again 
+with only minor variations any time you need to store information in a file.
+
+REVIEW THE JAVA API:
+Be sure to review the Java API for the PrintWriter class. There are many more 
+methods than the ones shown in the following abbreviated Method Summary Table.
+
+===================================================================================
+
+PRINTWRITER CLASS METHOD SUMMARY
+---------------------------------
+
+All the print methods should look familiar to you from printing output to the 
+screen; however, in this context, the print() and println() methods are streaming 
+output to a file on the hard drive. You will discover many more examples of 
+different classes using the same method name to perform similar tasks.
+
+Modifier and Type | Method and Description
+------------------|--------------------------------------------------------
+void              | print(double d)
+                  | Prints a double-precision floating-point number.
+------------------|--------------------------------------------------------
+void              | print(int i)
+                  | Prints an integer.
+------------------|--------------------------------------------------------
+void              | print(String s)
+                  | Prints a String.
+------------------|--------------------------------------------------------
+void              | println( )
+                  | Terminates the current line by writing the line 
+                  | separator string.
+------------------|--------------------------------------------------------
+void              | println(double x)
+                  | Prints a double-precision floating-point number and then 
+                  | terminates the line.
+------------------|--------------------------------------------------------
+void              | println(int i)
+                  | Prints an integer and then terminates the line.
+------------------|--------------------------------------------------------
+void              | println(String x)
+                  | Prints a String and then terminates the line.
+------------------|--------------------------------------------------------
+void              | close( )
+                  | Closes the stream and releases any system resources 
+                  | associated with it.
+
+===================================================================================
+
+THE IMPORTANCE OF close()
+--------------------------
+
+The close() method is very important and must always be included after you finish 
+writing to a file. You close the door to your house when everyone streams out to 
+get in the car for a family outing, don't you? Well, close your files when you 
+finish writing to them, too.
+
+CRITICAL REMINDER:
+
+When a file is opened, always remember to close it. This is especially important 
+when writing files. The physical act of writing the file to disk occurs when the 
+close() method is called.
+
+===================================================================================
+
+EXPERIMENTS WITH WRITING FILES
+-------------------------------
+
+STEP 2:
+It's time to experiment with writing files. Use the following suggestions to 
+explore some of the possibilities and try out things you think of, as well. To 
+verify that the changes you make work, open the file in a text editor.
+
+EXPERIMENT 1:
+Add a print statement to stream the output to the screen as well as the disk file.
+
+EXPERIMENT 2:
+What happens if you delete throws IOException on line 6?
+
+EXPERIMENT 3:
+Change the file name in line 9.
+
+EXPERIMENT 4:
+Increase the number of loop iterations in line 11.
+
+EXPERIMENT 5:
+Print something other than Hello, World! to the file.
+
+EXPERIMENT 6:
+Use the print() method instead of the println() method in line 13.
+
+EXPERIMENT 7:
+Add code to make the program pick random numbers between 0 and 99. Change the name 
+of the file. Print the random numbers to the file with each number on a different 
+line. Print the numbers to the file with all numbers on one line. Which methods 
+print integers to a file?
+
+EXPERIMENT 8:
+Modify the code to pick decimal numbers greater than 0.0 and less than or equal to 
+1000.0. Change the name of the output file. Print the random numbers to the file 
+with each number on a different line. Print the numbers to the file with all 
+numbers on one line. Which methods print doubles to a file?
+
+EXPERIMENT 9:
+Delete the text file. What happens if you comment out line 16 and then run the 
+program?
+
+EXPERIMENT 10:
+Continue to experiment on your own with how simple it is to write information to 
+files.
+
+===================================================================================
+
+THE CRITICAL SKILL OF CODE READING
+-----------------------------------
+
+THE OVERLOOKED SKILL:
+The programs you are writing during this introductory phase of the course are 
+still fairly simple, and you are developing the foundation skills necessary for 
+more advanced topics coming soon. An often overlooked skill is the ability to read 
+and understand code; it is also a critical debugging technique.
+
+===================================================================================
+
+MYSTERYPRINTWRITER EXERCISE
+----------------------------
+
+YOUR TURN:
+
+STEP 1:
+Download MysteryPrintWriter.java to the 03.09 Writing Text Files project in the 
+Mod03 Lessons folder.
+
+STEP 2:
+Examine the code and see if you can predict the outcome.
+
+STEP 3:
+Compile and run the program. Open the bah.txt file and observe its contents. Do 
+you understand how casting was used in the print statement to create the output?
+
+STEP 4:
+Change the terminal value in the for loop to a larger value and run the program 
+again. How did the output change?
+
+STEP 5:
+Change the name of the text file from bah.txt to anything else.
+
+STEP 6:
+Modify the print statement to print a String literal of your choice to the text 
+file.
+
+STEP 7:
+Perform a Desk Check of this code. Analyze the program line by line. Model your 
+analysis after similar examples you have seen in the course.
+
+===================================================================================
+
+MYSTERYPRINTWRITER PROGRAM
+---------------------------
+
+/**
+ * The purpose of this program is to demonstrate how to write information to
+ * a text file on the hard disk.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.File;
+
+class MysteryPrintWriter
+{
+   public static void main (String [ ] args) throws IOException
+   {
+      //construct an object called outFile to allow access to output methods of the PrintWriter class
+      PrintWriter outFile = new PrintWriter(new File("bah.txt"));
+      
+      for (int loop = 1; loop <= 10; loop++)
+      {
+          outFile.println(loop + " " + (char)(83) + (char)(104) + (char)(101) + (char)(101) + (char)(112));
+      }//end of for loop
+      
+      outFile.close ( );    //close the file when finished
+      
+   }//end of main method
+}//end of class
+
+OUTPUT IN bah.txt:
+1 Sheep
+2 Sheep
+3 Sheep
+4 Sheep
+5 Sheep
+6 Sheep
+7 Sheep
+8 Sheep
+9 Sheep
+10 Sheep
+
+EXPLANATION:
+The program uses casting to convert Unicode values to characters:
+- (char)(83) = 'S'
+- (char)(104) = 'h'
+- (char)(101) = 'e'
+- (char)(101) = 'e'
+- (char)(112) = 'p'
+Together they spell "Sheep"
+
+===================================================================================
+
+CASTING TO CHAR TO ENCODE A NUMBER
+-----------------------------------
+
+THE CHAR DATATYPE:
+You can use the char datatype to cast a number to a Unicode character.
+
+WHAT IS UNICODE?
+Unicode is a universal character encoding standard that assigns a unique code to 
+every character and symbol in almost all written languages, as well as many 
+symbols and special characters. Unicode allows for consistent representation and 
+manipulation of text across different platforms and languages.
+
+EXAMPLE:
+For example, the decimal number 33 translates to the Unicode character !. Let's 
+see how this works in code.
+
+===================================================================================
+
+UNICODEEXAMPLE PROGRAM
+-----------------------
+
+import java.util.Scanner;
+
+public class UnicodeExample
+{
+  public static void main(String [] args)
+  {
+    Scanner in = new Scanner(System.in);
+    int num = 0;
+    char symbol = ' ';
+       
+    System.out.print("Please enter a positive number: ");
+    num = in.nextInt();
+    symbol = (char)num;
+       
+    System.out.println("The number " + num + " converts to the Unicode symbol " + symbol + ".");
+  }
+}
+
+SAMPLE OUTPUT:
+
+INPUT:
+Please enter a positive number: 33
+
+OUTPUT:
+The number 33 converts to the Unicode symbol !.
+
+EXPLANATION:
+This code accepts user input and assigns it to the variable num. Then it casts the 
+variable to the char, which converts it into a Unicode character. Notice that when 
+the variable symbol is declared, it is initialized to ' ' with single quotes. 
+Strings use double quotes, and the char data type uses single quotes.
+
+===================================================================================
+
+YOUR TURN: UNICODE EXPERIMENT
+------------------------------
+
+STEP 1:
+Create a new class in BlueJ named UnicodeExample.java in the 03.09 Writing Text 
+Files project in the Mod03 Lessons folder.
+
+STEP 2:
+Copy and paste the code above, and try out some different numbers.
+
+IMPORTANT NOTE:
+You might notice some numbers, like the number 1, don't have any output. This 
+result is because some Unicode characters are not printable.
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. PRINTWRITER CLASS BASICS
+   - Used to write data to text files
+   - Methods: print(), println(), close()
+   - Similar to System.out.print() but writes to files
+   - Requires imports: IOException, PrintWriter, File
+
+2. REQUIRED IMPORTS
+   import java.io.IOException;
+   import java.io.PrintWriter;
+   import java.io.File;
+
+3. THROWS IOEXCEPTION
+   - Add to main() method header
+   - Handles file writing errors
+   - Required for file operations
+
+4. CREATING A PRINTWRITER OBJECT
+   PrintWriter outFile = new PrintWriter(new File("filename.txt"));
+   
+   - outFile is the object name
+   - "filename.txt" is the file to create
+   - Use relative path (same folder) or absolute path
+
+5. WRITING TO FILES
+   
+   PRINT METHOD:
+   outFile.print("text");       // No newline
+   outFile.print(42);           // Write integer
+   outFile.print(3.14);         // Write double
+   
+   PRINTLN METHOD:
+   outFile.println("text");     // With newline
+   outFile.println(42);         // Write integer + newline
+   outFile.println(3.14);       // Write double + newline
+
+6. CLOSING FILES (CRITICAL!)
+   outFile.close();
+   
+   - ALWAYS close files after writing
+   - File won't be saved to disk without close()
+   - Like closing a door when leaving
+   - Data is written to disk when close() is called
+
+7. OUTPUT DESTINATIONS
+   - System.out.println() → Screen (monitor)
+   - outFile.println() → File (disk)
+   - Can use both in same program
+
+8. RELATIVE VS. ABSOLUTE PATHS
+   
+   RELATIVE PATH:
+   "hello.txt"                     // Same folder as .java file
+   
+   ABSOLUTE PATH:
+   "C:\\Users\\Name\\hello.txt"    // Specific location
+   
+   FOR COURSEWORK:
+   Always use relative paths
+
+9. TESTING STRATEGY
+   - Print to screen AND file during development
+   - Verify output by opening file in text editor
+   - Test frequently to catch errors early
+   - Comment out screen prints when done
+
+10. LOOPS FOR WRITING
+    
+    FOR LOOP:
+    for (int i = 0; i < 10; i++)
+    {
+        outFile.println(i);
+    }
+    
+    WHILE LOOP:
+    while (condition)
+    {
+        outFile.println(data);
+    }
+
+11. CHAR DATATYPE
+    - Single quotes: 'a', 'Z', '!'
+    - Can cast int to char: (char)65 → 'A'
+    - Unicode values: numbers represent characters
+    - Some Unicode characters not printable
+
+12. UNICODE
+    - Universal character encoding standard
+    - Assigns unique code to every character
+    - Example: 33 = '!', 65 = 'A', 97 = 'a'
+    - Supports all written languages
+    - Enables consistent text representation
+
+13. COMMON MISTAKES
+    - Forgetting to close file (file will be blank!)
+    - Missing throws IOException
+    - Missing imports
+    - Wrong file path
+    - Expecting screen output (goes to file instead)
+
+14. PRINTWRITER METHOD SUMMARY
+    - print(int i)
+    - print(double d)
+    - print(String s)
+    - println()
+    - println(int i)
+    - println(double d)
+    - println(String s)
+    - close()
+
+15. FILE WRITING PATTERN
+    
+    // Import classes
+    import java.io.IOException;
+    import java.io.PrintWriter;
+    import java.io.File;
+    
+    public class ClassName
+    {
+        public static void main(String[] args) throws IOException
+        {
+            // Create PrintWriter object
+            PrintWriter outFile = new PrintWriter(new File("output.txt"));
+            
+            // Write data
+            outFile.println("data");
+            
+            // ALWAYS close file
+            outFile.close();
+        }
+    }
+
+16. DEBUGGING TECHNIQUES
+    - Read and understand code
+    - Predict outcome before running
+    - Desk check: analyze line by line
+    - Open output file to verify
+    - Use System.out.println() for debugging
+
+17. EOF MARKER
+    - Automatically created when file is closed
+    - Marks end of file
+    - Allows file to be read later
+    - Like tying knot at end of bead string
+
+18. PRACTICAL APPLICATIONS
+    - Saving program results
+    - Creating log files
+    - Exporting data
+    - Generating reports
+    - Storing user information
+    - Creating configuration files
+
+19. COMPARISON TO READING
+    
+    READING:
+    Scanner inFile = new Scanner(new File("input.txt"));
+    while (inFile.hasNext())
+    {
+        String data = inFile.next();
+    }
+    inFile.close();
+    
+    WRITING:
+    PrintWriter outFile = new PrintWriter(new File("output.txt"));
+    for (int i = 0; i < 10; i++)
+    {
+        outFile.println(i);
+    }
+    outFile.close();
+
+20. BEST PRACTICES
+    - Always close files
+    - Use meaningful file names
+    - Test with small data first
+    - Verify output in text editor
+    - Use relative paths for coursework
+    - Comment your code
+    - Handle exceptions properly
+    - Print to screen while debugging
+
+===================================================================================
+
+CRITICAL REMINDERS
+------------------
+
+1. ALWAYS CLOSE THE FILE!
+   If you don't call close(), the file will be blank or incomplete.
+
+2. USE throws IOException
+   Required in method header for file operations.
+
+3. IMPORT REQUIRED CLASSES
+   IOException, PrintWriter, File
+
+4. VERIFY OUTPUT
+   Open file in text editor to confirm it worked.
+
+5. OUTPUT GOES TO FILE, NOT SCREEN
+   Don't expect to see output in terminal window.
+
+===================================================================================
+
+
+
+
+
+

@@ -1,0 +1,196 @@
+════════════════════════════════════════════════════════════════════
+    05.05 MAGPIE CHATBOT LAB PART TWO - SUBMISSION CHECKLIST
+════════════════════════════════════════════════════════════════════
+
+ASSIGNMENT: Magpie Chatbot Lab—Part Two
+DUE: [Check your course calendar]
+POINTS: 100 Points (MAJOR PROJECT!)
+
+════════════════════════════════════════════════════════════════════
+FILES TO SUBMIT (Check each one!)
+════════════════════════════════════════════════════════════════════
+
+☑ Magpie_Part2_Worksheet.txt    - Completed worksheet with Activity 4 & 5 code
+☑ Magpie_Part2.java              - The updated Magpie chatbot Java file
+☑ Magpie_Part2_Code.txt          - Text file with complete program code
+☑ Magpie_Part2_PMR.txt           - Program Modification Report
+
+NOTE: Also keep MagpieRunner.java in your project folder for testing!
+
+════════════════════════════════════════════════════════════════════
+RUBRIC VERIFICATION (100 Points Total)
+════════════════════════════════════════════════════════════════════
+
+☑ Comments include name, date, and purpose (2 pts)
+   - Header comment in Magpie_Part2.java complete
+
+☑ Activity 4: getResponse() responds to "I dislike" (15 pts)
+   - transformIDislikeStatement() method implemented
+   - Responds: "You said 'I dislike X'? What do you dislike about it?"
+   - Called from getResponse() when "i dislike" detected
+
+☑ Activity 4: getResponse() responds to "You dislike" (15 pts)
+   - transformYouDislikeStatement() method implemented
+   - Responds: "I don't dislike X! Why do you think I do?"
+   - Called from getResponse() when "you dislike" detected
+
+☑ Activity 4: Worksheet questions completed (15 pts)
+   - transformIDislikeStatement() code pasted in worksheet
+   - Custom school phrase method (homework) code pasted
+   - Explanations provided
+
+☑ Activity 5: getRandomResponse() uses array (15 pts)
+   - Array of 6 responses created
+   - Random index selection implemented
+   - Refactored from nested if statements
+
+☑ Activity 5: transformHighSchoolStatement() uses split() (15 pts)
+   - String of classes split into array
+   - Random class selected from array
+   - Response: "That's a great school! Are you in [class]?"
+
+☑ Activity 5: Worksheet questions completed (15 pts)
+   - getRandomResponse() code pasted in worksheet
+   - transformHighSchoolStatement() code pasted showing split()
+
+☑ All code runs properly and provides correct output (4 pts)
+   - Program compiles without errors
+   - All transformations work correctly
+   - Random selection works
+
+☑ Thoughtful PMR included (4 pts)
+   - What went well section
+   - What I struggled with section
+   - What I would do differently section
+
+════════════════════════════════════════════════════════════════════
+ACTIVITY 4 REQUIREMENTS CHECKLIST
+════════════════════════════════════════════════════════════════════
+
+☑ transformIDislikeStatement() method created
+   - Uses findPhrase() to locate "i dislike"
+   - Uses substring() to extract what they dislike
+   - Removes punctuation with removePunctuation()
+   - Returns appropriate response
+
+☑ transformYouDislikeStatement() method created
+   - Handles "you dislike" statements
+   - Similar structure to transformIDislikeStatement()
+   - Returns defensive response
+
+☑ Custom school phrase method created (homework)
+   - Takes statement parameter
+   - Removes punctuation
+   - Uses findPhrase() to check context
+   - Returns appropriate response based on sentiment
+
+☑ getResponse() updated
+   - Checks for "i dislike" before other conditions
+   - Checks for "you dislike"
+   - Checks for "homework"
+   - Calls appropriate transformation methods
+
+☑ removePunctuation() helper method
+   - Checks last character
+   - Removes . ! ? , from end
+   - Returns cleaned string
+
+════════════════════════════════════════════════════════════════════
+ACTIVITY 5 REQUIREMENTS CHECKLIST
+════════════════════════════════════════════════════════════════════
+
+☑ getRandomResponse() refactored
+   - Creates String array with 6 responses:
+     • "Interesting"
+     • "Okay"
+     • "I haven't heard that one before"
+     • "What else could you tell me about that?"
+     • "Where did you hear that?"
+     • "Please, go on."
+   - Uses Math.random() * array.length
+   - Returns responses[randomIndex]
+
+☑ transformHighSchoolStatement() created
+   - Creates comma-separated String of classes
+   - Uses split(",") to create array
+   - Generates random index
+   - Returns "That's a great school! Are you in [randomClass]?"
+
+☑ getResponse() updated
+   - Checks for "high school"
+   - Calls transformHighSchoolStatement()
+
+════════════════════════════════════════════════════════════════════
+CODE FEATURES IMPLEMENTED
+════════════════════════════════════════════════════════════════════
+
+NEW METHODS IN ACTIVITY 4:
+1. transformIDislikeStatement()
+2. transformYouDislikeStatement()
+3. transformHomeworkStatement() (custom)
+4. removePunctuation() (helper)
+
+NEW METHODS IN ACTIVITY 5:
+1. transformHighSchoolStatement()
+
+REFACTORED METHODS:
+1. getRandomResponse() - now uses array instead of nested if
+2. getResponse() - updated with new conditions
+
+ARRAY USAGE:
+1. String[] responses - for random responses
+2. String[] classArray - from split() method
+
+════════════════════════════════════════════════════════════════════
+TESTING SCENARIOS
+════════════════════════════════════════════════════════════════════
+
+Test these conversations:
+
+1. "I dislike apples"
+   Expected: "You said 'I dislike apples'? What do you dislike about it?"
+
+2. "You dislike math"
+   Expected: "I don't dislike math! Why do you think I do?"
+
+3. "I have too much homework"
+   Expected: "I hear you about homework! It can be challenging. What subject is it for?"
+
+4. "I go to Best High School"
+   Expected: "That's a great school! Are you in [random class]?"
+
+5. "Tell me something"
+   Expected: One of the 6 random responses
+
+6. "I want a pizza"
+   Expected: "I would like a pizza, too!" (from Part 1)
+
+════════════════════════════════════════════════════════════════════
+FINAL STEPS BEFORE SUBMISSION
+════════════════════════════════════════════════════════════════════
+
+1. ☑ Update author name to YOUR name in Magpie_Part2.java
+2. ☑ Update name in Magpie_Part2_Worksheet.txt
+3. ☑ Update name in Magpie_Part2_PMR.txt
+4. ☑ Test program with all scenarios above
+5. ☑ Verify all 4 files are ready
+6. ☑ Check that code compiles and runs
+7. ☑ Review rubric one final time
+8. ☑ Submit to 05.05 Magpie Chatbot Lab—Part Two dropbox
+
+════════════════════════════════════════════════════════════════════
+EXPECTED GRADE: 100/100 Points
+════════════════════════════════════════════════════════════════════
+
+All requirements met:
+✓ Proper header comments
+✓ Activity 4 complete (3 transformation methods)
+✓ Activity 5 complete (array refactoring + split)
+✓ Worksheet completed with all code
+✓ Program compiles and runs correctly
+✓ Complete thoughtful PMR
+✓ Custom school phrase goes beyond requirements
+
+════════════════════════════════════════════════════════════════════
+READY TO SUBMIT! 🎉
+════════════════════════════════════════════════════════════════════

@@ -1,0 +1,342 @@
+Module 04.03: Constructing Objects
+===================================
+AP Computer Science A - Object-Oriented Programming
+
+CONSTRUCTING OBJECTS
+--------------------
+Objects have:
+- ATTRIBUTES (nouns) - features of an object ("has a" relationship)
+  Example: a dog HAS A name, a car HAS A color
+- BEHAVIORS (verbs) - actions objects can perform
+
+The "new" Keyword:
+- Invokes a CONSTRUCTOR to create a new object
+- Examples you've already used:
+    Scanner in = new Scanner(System.in);
+    Scanner inFile = new Scanner(new File("data.txt"));
+    PrintWriter outFile = new PrintWriter("hello.txt");
+
+
+DEFAULT CONSTRUCTORS
+--------------------
+- Every class has at least ONE constructor
+- If you don't write one, Java provides a DEFAULT constructor
+- Default constructor: no parameters, usually empty body
+
+Example - HelloWorldV3 with default constructor:
+
+    public class HelloWorldV3
+    {
+        // Default constructor
+        public HelloWorldV3()
+        {
+        }
+
+        public void printTwoLines()
+        {
+            System.out.println("Hello, Virtual World!");
+            System.out.println("Today is a great day for programming.");
+        }
+    }
+
+    public class HelloWorldV3Tester
+    {
+        public static void main(String[] args)
+        {
+            HelloWorldV3 message = new HelloWorldV3();  // Calls constructor
+            message.printTwoLines();                     // Calls method
+        }
+    }
+
+
+PROGRAM STRUCTURE - OOP Design
+------------------------------
+
+IMPLEMENTATION CLASS (Object Class):
+- Contains the blueprint for objects
+- Has constructors and methods
+- Defines attributes (instance variables)
+
+CLIENT CLASS (Tester Class):
+- Contains the main() method
+- Creates objects using "new"
+- Calls methods on objects
+
+
+CONSTRUCTOR EXECUTION FLOW
+--------------------------
+When an object is created:
+1. Program calls the constructor
+2. Execution temporarily leaves main()
+3. Constructor code runs
+4. Returns to the point after constructor was called
+
+Important: Constructor name MUST match the class name exactly!
+          Constructors have NO return type (not even void)!
+
+
+CLASS DIAGRAMS (UML)
+--------------------
+A graphic organizer showing key properties of a class.
+
+Format:
++---------------------------+
+|       Class Name          |
++---------------------------+
+|   Variables (Attributes)  |
+|   - private               |
+|   + public                |
++---------------------------+
+|   Methods (Behaviors)     |
+|   - private               |
+|   + public                |
+|   # protected             |
++---------------------------+
+
+Symbols:
+- (minus) = private
++ (plus) = public
+# (hash) = protected
+
+Example - PlanetV3 Class Diagrams:
+
++----------------------------------------+
+|              PlanetV3                  |
++----------------------------------------+
+|                                        |
++----------------------------------------+
+| PlanetV3()                             |
+| + double calcRadius(double diameter)   |
++----------------------------------------+
+
++----------------------------------------+
+|          PlanetTesterV3                |
++----------------------------------------+
+| + String name                          |
+| + int diam                             |
+| + double radius                        |
++----------------------------------------+
+| + static void printPlanet(String n,    |
+|                          double rad)   |
++----------------------------------------+
+
+
+INSTANCE VARIABLES
+------------------
+- Also called: attributes, fields, or properties
+- Hold the data for an object
+- Each object has its OWN COPY of instance variables
+- Should be declared PRIVATE (encapsulation)
+
+Declaration format:
+    private type variableName;
+
+Example:
+    private String myFilling;
+    private String name;
+    private String email;
+    private int age;
+
+ENCAPSULATION:
+- Data (instance variables) and code (methods) wrapped together
+- Private variables can ONLY be accessed within the class
+- Keeps data secure
+- Other classes interact through PUBLIC methods only
+
+
+CONSTRUCTOR WITH PARAMETERS
+---------------------------
+Constructors can take parameters to initialize instance variables.
+
+Example - Enchilada class:
+
+    public class Enchilada
+    {
+        private String myFilling;      // Instance variable
+
+        public Enchilada(String filling)   // Constructor with parameter
+        {
+            myFilling = filling;       // Initialize instance variable
+        }
+
+        // methods below this point
+    }
+
+Creating objects with arguments:
+    Enchilada numero1 = new Enchilada("queso");
+    Enchilada numero2 = new Enchilada("carne");
+    Enchilada numero3 = new Enchilada("pollo");
+
+Each object has its OWN copy of myFilling!
+- numero1.myFilling = "queso"
+- numero2.myFilling = "carne"
+- numero3.myFilling = "pollo"
+
+
+CONSTRUCTOR SIGNATURE
+---------------------
+    public ClassName(parameters)
+    {
+        // initialization code
+    }
+
+Rules:
+- Name MUST match class name exactly
+- NO return type (not even void)
+- Usually marked public
+- Parameters in parentheses
+
+Example:
+    public class ClassName
+    {
+        /* Instance variables go here, BEFORE constructors */
+
+        /* Constructor */
+        public ClassName()
+        {
+            /* Implementation */
+        }
+
+        /* Methods go here, AFTER constructors */
+    }
+
+
+DEFAULT VALUES FOR INSTANCE VARIABLES
+-------------------------------------
+If using default constructor (no parameters), Java sets defaults:
+
+| Type            | Default Value |
+|-----------------|---------------|
+| int             | 0             |
+| double          | 0.0           |
+| boolean         | false         |
+| Reference types | null          |
+
+
+OBJECT STATE
+------------
+Definition: The current values of an object's instance variables.
+
+- State is set when constructor initializes instance variables
+- State can change over time as variables change
+- Constructor's job: put object in a VALID state
+
+Example - LightSwitch class:
+
+    public class LightSwitch
+    {
+        private boolean myStatus;
+
+        // Default constructor
+        public LightSwitch()
+        {
+        }
+
+        // Constructor with parameter
+        public LightSwitch(boolean status)
+        {
+            myStatus = status;
+        }
+
+        public void message()
+        {
+            System.out.println("The light is on: " + myStatus);
+        }
+    }
+
+Using default constructor:
+    LightSwitch light1 = new LightSwitch();
+    light1.message();  // Output: The light is on: false
+
+Using parameterized constructor:
+    LightSwitch light2 = new LightSwitch(true);
+    light2.message();  // Output: The light is on: true
+
+
+MULTIPLE CONSTRUCTORS (Overloading)
+-----------------------------------
+A class can have MORE than one constructor!
+Java chooses which to use based on arguments provided.
+
+Example - Person class:
+
+    public class Person
+    {
+        private String name;
+        private String email;
+        private String phoneNumber;
+
+        // Default constructor
+        public Person()
+        {
+            name = "Anonymous";
+            email = "unknown";
+            phoneNumber = "unknown";
+        }
+
+        // Parameterized constructor
+        public Person(String initName, String initEmail, String initPhone)
+        {
+            name = initName;
+            email = initEmail;
+            phoneNumber = initPhone;
+        }
+    }
+
+Creating objects:
+    Person p1 = new Person();  // Uses default constructor
+    Person p2 = new Person("Sana", "sana@gmail.com", "123-456-7890");
+
+Important: If you write ANY constructor, Java will NOT create a default one for you!
+
+
+KEY VOCABULARY
+--------------
+- Constructor: Special method that initializes a new object
+- Default Constructor: No-parameter constructor (auto-generated if none provided)
+- Instance Variable: Private variable belonging to each object
+- Encapsulation: Hiding data inside a class (using private)
+- Object State: Current values of an object's instance variables
+- UML: Unified Modeling Language (class diagrams)
+- Overloading: Multiple constructors with different parameters
+- has-a relationship: Object HAS attributes (dog has a name)
+
+
+IMPLEMENTATION vs CLIENT CLASS
+------------------------------
+
+IMPLEMENTATION CLASS:              CLIENT CLASS (Tester):
+- Blueprint for objects            - Contains main() method
+- Private instance variables       - Creates objects with "new"
+- Constructor(s)                   - Calls methods on objects
+- Methods (behaviors)              - Tests the implementation
+
+Example Structure:
+    // Implementation Class
+    public class Dog
+    {
+        private String myBreed;
+        private int myAge;
+
+        public Dog(String breed, int age)
+        {
+            myBreed = breed;
+            myAge = age;
+        }
+
+        public void bark() { }
+    }
+
+    // Client Class
+    public class DogTester
+    {
+        public static void main(String[] args)
+        {
+            Dog buddy = new Dog("Golden Retriever", 3);
+            buddy.bark();
+        }
+    }
+
+
+
+

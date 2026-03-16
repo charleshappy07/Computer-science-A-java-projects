@@ -1,0 +1,41 @@
+================================================================================
+RECURSION IN PRACTICE PROJECT - POST-MORTEM REVIEW (PMR)
+07.05 Fibonacci
+================================================================================
+
+What went well with my program:
+--------------------------------------------------------------------------------
+- The recursive fib method was straightforward once the two base cases (n==0
+  return 0, n==1 return 1) and the recursive step (fib(n-1) + fib(n-2)) were
+  in place. Using the S-S-S strategy (simplify to base case, then solve on the
+  way back) made tracing and coding easier.
+- Separating the program into FibonacciCalculator (implementation) and
+  FibonacciRunner (client with main) kept the design clear and matched the
+  OOP requirement.
+- Input validation (checking for negative numbers and values over 30) prevented
+  stack overflow and kept the program from crashing on bad input. Using
+  hasNextInt() also handled non-integer input.
+- The do-while loop with "Would you like to continue? (Y or N):" allowed the
+  user to run multiple calculations and then exit with "Thank you for playing."
+
+
+What I struggled with in my program:
+--------------------------------------------------------------------------------
+- Deciding the allowable range (e.g., 0 to 30) required testing: very large n
+  causes many recursive calls (slow or stack overflow) and very large Fibonacci
+  values can exceed int range. Finding a clear prompt that matched the
+  assignment's expected output took a little care.
+- Making sure the prompt text matched the actual allowed range so users would
+  only enter valid values and the error message for invalid input was clear.
+
+
+What I would do differently in the future:
+--------------------------------------------------------------------------------
+- I would test the upper limit (e.g., try n = 40, 45) with the debugger or
+  print statements to see where it gets slow or overflows, and then set
+  MAX_N and the prompt from that.
+- I might add a short note in the prompt like "(0 through 30)" so "less than
+  30" is unambiguous (whether 30 is allowed or not).
+- For even larger n, I could consider an iterative solution or memoization to
+  avoid the exponential number of recursive calls, though for this assignment
+  the recursive solution was the goal.

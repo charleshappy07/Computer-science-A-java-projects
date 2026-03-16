@@ -1,0 +1,68 @@
+PROGRAM MODIFICATION REPORT (PMR)
+05.01 Data and Arrays Project - City Weather
+
+Student Name: Charles Goncharov-Pitts
+Date: January 12, 2026
+Course: AP Computer Science A
+
+========================================
+
+WHAT WENT WELL:
+
+Array initialization with 12 months of data
+
+Constructor accepting three array parameters
+
+Temperature and precipitation conversion formulas working correctly
+
+printf() formatting for aligned columns
+
+calcAverageTemperature() and calcTotalPrecipitation() methods
+
+User input handling with Scanner
+
+Good use of getter and setter methods for encapsulation
+
+Loop-based array traversal for conversions
+
+
+WHAT I STRUGGLED WITH:
+
+Understanding when to use array.length vs array.length()
+
+Remembering arrays start at index 0, not 1
+
+Getting printf() format specifiers correct (%-10s vs %10.2f)
+
+Deciding whether to modify arrays in-place or create new ones
+
+Understanding why conversions must happen BEFORE calculations
+
+Order of operations - converting then calculating vs calculating then converting
+
+Figuring out the right field widths for proper column alignment
+
+
+WHAT I WOULD DO DIFFERENTLY:
+
+Test conversion methods with single values first before loops
+
+Add input validation to reject invalid scale choices (not just F/C or i/c)
+
+Create a menu to let user choose from multiple cities
+
+Read weather data from a file instead of hardcoding arrays
+
+Use more descriptive method names (e.g., convertTemperatureArrayToCelsius)
+
+Add a method to find the hottest and coldest months
+
+Display a simple text-based graph of temperature trends
+
+Add comments explaining the conversion formulas
+
+Allocate more time for testing all four input combinations (F+i, C+c, F+c, C+i)
+
+Create a separate method to handle array conversions instead of doing it in main
+
+========================================

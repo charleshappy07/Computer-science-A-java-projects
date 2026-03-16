@@ -1,0 +1,119 @@
+/**
+ * This program calculates a vehicle's fuel efficiency based on 
+ * miles per gallon (mpg) and categorizes the efficiency.
+ *
+ * @author Charles Goncharov-Pitts
+ * @date November 19, 2025
+ * @version 2025
+ */
+
+import java.util.Scanner;
+
+public class MPG
+{
+    public static void main(String[] args)
+    {
+        // Create Scanner for user input
+        Scanner in = new Scanner(System.in);
+        
+        // Declare variables
+        String tripName = "";
+        double milesDriven = 0.0;
+        double gallonsUsed = 0.0;
+        int vehicleType = 0;
+        double mpg = 0.0;
+        String category = "";
+        String vehicleTypeName = "";
+        
+        // Prompt user for trip name
+        System.out.print("Enter a name for the trip: ");
+        tripName = in.nextLine();
+        
+        // Prompt user for miles driven
+        System.out.print("Enter the miles driven on the trip: ");
+        milesDriven = in.nextDouble();
+        
+        // Prompt user for gallons used
+        System.out.print("Enter the gallons used on the trip: ");
+        gallonsUsed = in.nextDouble();
+        
+        // Prompt user for vehicle type
+        System.out.print("Enter the type of car: 0 for traditional, 1 for hybrid, 2 for electric): ");
+        vehicleType = in.nextInt();
+        
+        // Calculate mpg for traditional and hybrid vehicles
+        // Electric vehicles get 0 mpg
+        if (vehicleType == 2)
+        {
+            mpg = 0.0;
+        }
+        else
+        {
+            mpg = milesDriven / gallonsUsed;
+        }
+        
+        // Determine vehicle type name
+        if (vehicleType == 0)
+        {
+            vehicleTypeName = "Traditional";
+        }
+        else if (vehicleType == 1)
+        {
+            vehicleTypeName = "Hybrid";
+        }
+        else if (vehicleType == 2)
+        {
+            vehicleTypeName = "Electric";
+        }
+        
+        // Categorize fuel efficiency for electric vehicles
+        if (vehicleType == 2)
+        {
+            category = "Electric Efficiency";
+        }
+        else if (mpg < 15)
+        {
+            category = "Poor";
+        }
+        else if (mpg < 21)
+        {
+            category = "Fair";
+        }
+        else if (mpg < 31)
+        {
+            category = "Average";
+        }
+        else if (mpg < 41)
+        {
+            category = "Good";
+            
+            // Nested if for hybrid special case
+            if (vehicleType == 1)
+            {
+                category = "Hybrid Efficiency";
+            }
+        }
+        else
+        {
+            category = "Excellent";
+        }
+        
+        // Round mpg to one decimal place using arithmetic
+        mpg = (int)(mpg * 10.0 + 0.5) / 10.0;
+        
+        // Display output
+        System.out.println();
+        System.out.println("\t\tTrip Summary");
+        System.out.println("******************************************");
+        System.out.println("Trip Name: " + tripName);
+        System.out.println("Vehicle Type: " + vehicleTypeName);
+        System.out.println("Miles Driven: " + milesDriven);
+        System.out.println("Gallons of gas used: " + gallonsUsed);
+        System.out.println("Trip MPG: " + mpg);
+        System.out.println("Your trip's fuel efficiency: " + category);
+        
+    }//end main
+}//end class
+
+
+

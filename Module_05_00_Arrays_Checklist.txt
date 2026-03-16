@@ -1,0 +1,82 @@
+COMPUTER SCIENCE A - MODULE 5: ARRAYS
+Checklist and Progress Tracker
+
+========================================
+MODULE OVERVIEW
+========================================
+Module 5 focuses on Arrays - one of the most important data structures in Java!
+
+========================================
+LESSON CHECKLIST
+========================================
+
+☐ 05.00 Welcome to Arrays                    [1 Point]    [15 Minutes]
+   - Complete pretest
+
+☑ 05.01 Data and Arrays                      [20 Points]  [90 Minutes]  ✓ COMPLETE
+   - Learn about array declaration and initialization
+   - Understand array indexing
+   - Work with array elements
+   ** PROJECT COMPLETED - CityWeather program **
+
+☑ 05.02 Traversing Arrays                    [10 Points]  [60 Minutes]  ✓ COMPLETE
+   - Learn to iterate through arrays
+   - Practice with for loops and arrays
+   - Understand array algorithms
+   ** Quiz Completed **
+
+☑ 05.03 Arrays of Objects                    [20 Points]  [90 Minutes]  ✓ COMPLETE
+   - Create arrays that hold objects
+   - Work with reference types in arrays
+   - Practice object array manipulation
+   ** Student Project Completed **
+
+☐ 05.04 Wrapper Classes                      [10 Points]  [60 Minutes]  ← YOU ARE HERE
+   - Learn about Integer, Double, Boolean, etc.
+   - Understand autoboxing and unboxing
+   - Use wrapper classes with arrays
+   ** STUDY MATERIALS READY - See Module_05_04 files **
+
+☐ 05.05 Magpie Chatbot Lab—Part Two         [100 Points] [90 Minutes]
+   - Continue Magpie chatbot project
+   - Implement array-based features
+   - Major lab assignment!
+
+☐ 05.06 Arrays Discussion-Based Assessment  [50 Points]  [30 Minutes]
+   - Verbal assessment with instructor
+   - Prepare to explain array concepts
+
+☐ 05.07 Arrays Exam                         [100 Points] [60 Minutes]
+   - Final module exam
+   - Comprehensive array assessment
+
+========================================
+TOTAL POINTS: 311 Points
+ESTIMATED TIME: 7.5 Hours
+========================================
+
+IMPORTANT NOTES:
+- Complete the Arrays Guided Notes as you work through each lesson
+- Arrays are fundamental to AP CSA Exam - practice thoroughly!
+- The Magpie Lab Part Two builds on Part One from Module 4
+- DBA (05.06) requires understanding of all array concepts
+
+========================================
+KEY CONCEPTS TO MASTER
+========================================
+1. Array declaration and initialization
+2. Accessing array elements with indices
+3. Array length property
+4. Traversing arrays (for loops, enhanced for loops)
+5. Array algorithms (search, sort, sum, max/min)
+6. Arrays of objects
+7. Wrapper classes (Integer, Double, Boolean, etc.)
+8. Common array errors (ArrayIndexOutOfBoundsException)
+
+========================================
+PROGRESS LOG
+========================================
+Started: [Date]
+Completed: [Date]
+
+Notes:

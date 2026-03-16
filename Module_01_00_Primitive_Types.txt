@@ -1,0 +1,36 @@
+Module 1.00 - Welcome to Primitive Types
+==========================================
+
+CHECKLIST
+---------
+
+As you work through this module, use this checklist to help keep track of your progress and the points you receive for each assessment you complete.
+
+Print and use this module checklist to keep track of completed assignments and points earned.
+
+Lesson                                  Points Possible    Time
+------------------------------------------------------------------------
+01.00 Welcome to Primitive Types        1 Point            15 Minutes
+01.01 Course Setup                      0 Points           60 Minutes
+01.02 Getting Started with Programming  20 Points          90 Minutes
+01.03 Order of Operations               10 Points          60 Minutes
+01.04 Integers and Variables            20 Points          90 Minutes
+01.05 Programming Expressions           10 Points          60 Minutes
+01.06 Casting                           20 Points          90 Minutes
+01.07 Primitive Types Project           100 Points         90 Minutes
+01.08 Primitive Types Exam              100 Points         60 Minutes
+
+TOTAL POINTS: 281 Points
+TOTAL TIME: ~9 hours 45 minutes
+
+IMPORTANT
+---------
+Be sure to complete the Primitive Types Guided Notes (.docx) as you read through each lesson. 
+These notes will help you organize your learning and prepare for your assessments. 
+You may print and/or save the file to your computer.
+
+
+
+
+
+

@@ -1,0 +1,671 @@
+Module 3.02 - IF-ELSE Statements
+=================================
+
+CHOOSING YOUR PATH
+------------------
+
+CONSIDER THE DIFFERENCE:
+Consider the difference between the following two sentences:
+
+SENTENCE 1:
+"If the hours are greater than 40, then the rate of pay is time-and-a-half."
+
+SENTENCE 2:
+"If the hours are greater than 40, then the rate of pay is time-and-a-half; 
+otherwise the rate of pay is normal."
+
+ANALYSIS:
+- The first sentence indicates overtime will be paid for more than 40 hours of 
+  work, but only IMPLIES that normal pay applies for working 40 hours or less
+- The second sentence EXPLICITLY states what the rate of pay will be when someone 
+  works more than 40 hours AND when they work 40 hours or less
+
+THE IMPORTANCE:
+This subtle distinction would probably not make much difference in a conversation 
+between two people, but such differences can be the source of great confusion in 
+a computer program.
+
+THE NEED FOR IF-ELSE:
+Frequently, you will want to execute a specific block of code if a condition is 
+true and execute a DIFFERENT block if the condition is false. A simple if 
+statement won't always work well in that situation.
+
+TWO-WAY SELECTION:
+When there are two possible alternatives based on whether a condition is true or 
+false, the if-else version of the condition statement is used as illustrated in 
+the accompanying flowchart.
+
+HOW IT WORKS:
+- If the condition is TRUE, execution branches to Code Block A
+- If the condition is FALSE, execution branches to Code Block B
+- Blocks of code consist of one or more Java statements
+
+ERROR TYPES:
+The Java compiler will notify you immediately if a condition statement contains a 
+SYNTAX ERROR; however, you will not be so lucky when LOGIC ERRORS exist. Logic 
+errors will either not be caught at all or show up somewhere else in the program. 
+Consequently, logic errors are often difficult to track down and may take time-
+consuming detective work.
+
+===================================================================================
+
+FLOWCHART STRUCTURE
+-------------------
+
+GENERIC FLOWCHART WITH IF-ELSE:
+
+Step 1: Start
+Step 2: Declare and assign variables
+Step 3: Prompt for user input
+Step 4: User provides input
+Step 5: Condition?
+Step 6: Code block
+        - If true, go to code block A
+        - If false, go to code block B
+Step 7: Print results
+Step 8: End
+
+FLOWCHART DETAIL (Step 5-6):
+Step 5: Condition?
+Step 6: Code block
+        - If true, go to code block A
+        - If false, go to code block B
+
+===================================================================================
+
+IF-ELSE STATEMENT STRUCTURE
+----------------------------
+
+The structure of a generic if-else statement is shown below:
+
+…
+if(booleanCondition)
+{
+   execute Code Block A;
+}
+else
+{
+   execute Code Block B;
+}
+…
+
+SYNTAX REQUIREMENTS:
+
+Syntactically, it is important to note that:
+- The condition must be BOOLEAN
+- It must be written inside of a pair of PARENTHESES
+- Each line in an executable block must end with a SEMICOLON
+
+IMPORTANT: Notice, however, that the actual if and else statements do NOT end 
+with a semicolon. The start and stop of each block of code is indicated with a 
+pair of curly braces.
+
+STYLE:
+In terms of style, it is good programming practice to INDENT statements within 
+each block of code.
+
+LEARNING PROGRESSION:
+Learning to write computer programs involves constantly assessing alternative 
+coding strategies as you learn new techniques. More advanced techniques build 
+upon understanding simpler ways of doing things, and this is the case with 
+learning to use the three variations of the condition statement.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 2.3.3: Two-way selection
+- 2.3.4: Common Errors with If Statements
+
+===================================================================================
+
+2.3.3 TWO-WAY SELECTION
+-----------------------
+
+THE CONCEPT:
+What if you want to pick between two possibilities? If you are trying to decide 
+between a couple of things to do, you might flip a coin and do one thing if it 
+lands as heads and another if it is tails. In programming, you can use the if 
+keyword followed by a statement or block of statements and then the else keyword 
+also followed by a statement or block of statements.
+
+SYNTAX OPTIONS:
+
+BLOCK IF/ELSE STATEMENT:
+// A block if/else statement
+if (boolean expression)
+{
+   statement1;
+   statement2;
+}
+else
+{
+   do other statement;
+   and another one;
+}
+
+SINGLE IF/ELSE STATEMENT:
+// A single if/else statement
+if (boolean expression)
+    Do statement;
+else
+    Do other statement;
+
+DEFINITION:
+A two-way selection (if-else statement) is used when there are two segments of 
+code:
+- One to be executed when the Boolean expression is TRUE
+- Another segment for when the Boolean expression is FALSE
+
+In this case:
+- The body of the IF is executed when the Boolean expression is true
+- The body of the ELSE is executed when the Boolean expression is false
+
+FLOWCHART VISUALIZATION:
+The following flowchart demonstrates that if the condition (the boolean expression) 
+is true, one block of statements is executed, but if the condition is false, a 
+different block of statements inside the else clause is executed.
+
+===================================================================================
+
+2.3.4 COMMON ERRORS WITH IF STATEMENTS
+---------------------------------------
+
+Here are some rules to follow with if statements to avoid some common errors:
+
+ERROR 1: MISSING CURLY BRACES
+Always use curly braces ({ and }) to enclose the block of statements under the if 
+condition. Java doesn't care if you indent the code—it goes by the { }.
+
+ERROR 2: SEMICOLON AFTER IF
+Don't put in a semicolon ; after the first line of the if statement, if (test);. 
+The if statement is a multiline block of code that starts with the if condition 
+and then { the body of the if statement }.
+
+ERROR 3: USING = INSTEAD OF ==
+Always use ==, not =, in the condition of an if statement to test a variable. 
+One = assigns, two == tests!
+
+ERROR 4: ELSE MATCHING
+The else statement matches with the CLOSEST if statement. If you want to match an 
+else with a different if statement, you need to use curly braces to group the if 
+and else together.
+
+===================================================================================
+
+IF-ELSE STATEMENTS - PART ONE
+------------------------------
+
+IMPORTANT DISTINCTIONS:
+There are subtle differences between if and if-else statements that are critical 
+to note from the practical standpoint of writing code, as well as the logical 
+design of algorithms.
+
+YOUR TURN:
+
+1. Create a new project called "03.02 Condition Statements: IF-ELSE" in the Mod03 
+   Lesson folder
+2. Download the AdmissionFeeV2.java file and save to the newly created project
+3. Follow the instructions in both Step 1 and 2
+
+THE ADMISSIONFEEV2 CLASS:
+The AdmissionFeeV2 class is a minor variation of the previous version. Both 
+programs are designed to calculate the admission fee to an event based on a 
+person's age. Carefully study the structure of this flowchart.
+
+FLOWCHART STRUCTURE:
+Parse yearsOld to age
+↓
+Decision: age <= 10?
+├─ True → isChild = true
+│         Assign child admission fee
+└─ False → isChild = false
+           Assign adult admission fee
+↓
+Calculate admissionFee + tax
+
+ADMISSIONFEEV2 PROGRAM:
+
+/**
+ * This program calculates the admission fee based on a person's age.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class AdmissionFeeV2
+{
+    public static void main(String[] args)
+    {
+        //Declare and initialize variables
+        String yearsOld = "";                          //age entered as a String
+        int age = -1;                                  //age of person as an integer value
+        boolean isChild;
+        double admissionFee;
+        double tax = 0.075;
+        Scanner in = new Scanner(System.in);
+        
+        //Input
+        System.out.print("Please enter your age: ");
+        yearsOld = in.nextLine();
+        age = Integer.parseInt(yearsOld);
+        
+        //Processing
+        if(age <= 10)                        //evaluate boolean expression
+        {
+            isChild = true;                  //if person is a child, assign true to boolean variable
+            admissionFee = 4.50;             //if person is a child, assign new admission fee
+        }
+        else
+        {
+            isChild = false;                 //person is not a child, assign false
+            admissionFee = 6.00;             //person is not a child, charge a higher fee
+        }
+        
+        admissionFee += admissionFee * tax;      //calculate admission fee + tax
+        
+        //Output
+        System.out.println();
+        System.out.println("Discount: " + isChild);
+        System.out.println("Please pay: " + admissionFee);
+    }//end of main method
+}//end of class
+
+STEP 1:
+- Examine the source code for the AdmissionFeeV2 class in relation to the flowchart
+- Analyze the program line by line and make sure you understand the syntax and 
+  purpose of each statement in the program
+- Run the program and observe the performance and the output
+
+===================================================================================
+
+CODE ANALYSIS - THE BOOLEAN MEETS THE CODE
+-------------------------------------------
+
+The segment of code shown below is where "the Boolean meets the code" in the 
+program. Notice that the block of code for the conditional now contains another 
+one of Java's reserved words: ELSE. There is a corresponding change in the 
+flowchart that reflects the double branching capability of the if-else statement 
+block.
+
+…
+if(age <= 10)
+{
+   isChild = true;
+   admissionFee = 4.50;
+}
+else
+{
+   isChild = false;
+   admissionFee = 6.00;
+}
+admissionFee += admissionFee * tax;
+…
+
+LINE-BY-LINE EXPLANATION:
+
+Line 1:
+Evaluates a Boolean expression that tests whether the age entered by the user is 
+less than or equal to 10
+- If age is less than or equal to 10, the condition is TRUE
+- If age greater than 10, it is FALSE
+
+Lines 3-6:
+When if condition is true, first block of code is executed
+- Value of true is assigned to isChild
+- The children's admission fee is set to 4.50
+- Flow of control resumes after the closing bracket of the else
+
+Lines 8-11:
+When if condition is false, second block of code within the else is executed
+- Value of false is assigned to isChild
+- The adult admission fee is set to 6.00
+- Flow of control resumes on the next line
+
+Line 12:
+Calculates the admission fee including the tax
+
+IMPORTANT COMPARISON:
+Before moving on, compare the two versions of the program side by side. Condition 
+statements with two branches will be used repeatedly throughout the course when 
+you need to make decisions. Be sure you understand how the flow of control can 
+change based on the evaluation of a Boolean expression.
+
+===================================================================================
+
+IF-ELSE STATEMENTS - PART TWO
+------------------------------
+
+SALARY PROGRAM MODIFICATION:
+The SalaryV1 class can also be modified to use the more versatile if-else 
+statement. Study the modifications carefully so you can apply these new techniques 
+in your programs.
+
+SALARYV2 PROGRAM:
+
+/**
+ * The following program calculates a person's salary based on
+ * the numbers of hours worked and the hourly pay rate.
+ * If the person works more than 40 hours, the pay rate is one-
+ * and-a-half times the regular hourly rate for the overtime
+ * hours.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class SalaryV2
+{
+    public static void main(String[] args)
+    {
+        //Declare and initialize variables
+        double totalSalary;
+        boolean isOvertime;
+        Scanner in = new Scanner(System.in);
+        
+        //Input
+        System.out.print("Please enter your name (first last): ");
+        String firstName = in.next();
+        String lastName = in.nextLine();
+        
+        System.out.print("\nWhat is your hourly rate of pay: ");
+        String rateOfPay = in.nextLine();
+        double payRate = Double.parseDouble(rateOfPay);
+        
+        System.out.print("\nHow many hours did you work: ");
+        String totalHoursWorked = in.nextLine();
+        double totalHours = Double.parseDouble(totalHoursWorked);
+        System.out.println();
+        
+        //Processing
+        if(totalHours > 40)
+        {
+            isOvertime = true;
+            totalSalary = 40 * payRate + (totalHours - 40) * payRate * 1.5;
+        }
+        else
+        {
+            isOvertime = false;
+            totalSalary = totalHours * payRate;
+        }
+        
+        //Output
+        System.out.println("Employee Name: " + lastName + ", " + firstName);
+        System.out.print("Hours worked: " + totalHours);
+        System.out.print("\t\tOvertime: " + isOvertime + "\n");
+        System.out.println("Salary: " + totalSalary);
+    }
+}
+
+YOUR TURN:
+
+1. Download the SalaryV2.java file and save to the 03.02 Condition Statements: 
+   IF-ELSE project in the Mod03 Lesson folder
+2. Follow the instructions in both Steps 1 and 2
+
+STEP 1:
+The SalaryV2 class is a minor variation of the SalaryV1 class. Both programs are 
+designed to calculate an employee's salary based on the hourly pay rate and the 
+number of hours worked. If the employee works more than 40 hours, time-and-a-half 
+is paid for the overtime hours.
+
+- Carefully study the source code for the SalaryV2 class
+- Run the program and observe its performance and output
+
+FLOWCHART COMPARISON:
+Once again, the overall structure of the SalaryV2 class should seem very familiar 
+to you after studying the AdmissionFeeV2 class. Can you spot the double-branching 
+conditional statements in the flowchart?
+
+FLOWCHART STRUCTURE:
+Calculate regular pay
+↓
+Decision: Worked Overtime?
+├─ True → isOvertime = true
+│         Calculate pay with overtime
+└─ False → isOvertime = false
+           Calculate regular pay
+↓
+Print Results
+
+If you compare this to the flowchart for SalaryV1, you will notice a decision 
+point where the flow of control branches based on the evaluation of a Boolean 
+condition.
+
+===================================================================================
+
+CODE ANALYSIS - SALARY CALCULATION
+-----------------------------------
+
+STEP 2:
+Compare the flowchart with the corresponding code segment:
+
+…
+if(totalHours > 40)
+{
+   isOvertime = true;
+   totalSalary = 40 * payRate + (totalHours - 40) * payRate * 1.5;
+}
+else
+{
+   isOvertime = false;
+   totalSalary = totalHours * payRate;
+}
+…
+
+LINE-BY-LINE EXPLANATION:
+
+Line 2:
+Evaluates boolean expression within if statement
+- It will be true or false depending on whether or not total hours worked is 
+  greater than 40
+
+Lines 3-6:
+When if condition is true, first block of code is executed
+- Value of isOvertime is set to true
+- totalSalary, including overtime pay, is calculated
+- Flow of control skips the else block and continues with the print statements
+
+Lines 8-11:
+When if condition is false, the code within the else block is executed
+- Value of isOvertime is set to false
+- totalSalary is calculated at the normal rate
+- Flow of control then continues with the print statements
+
+ANALYSIS TASK:
+Continue to analyze the program line by line and make sure you understand the 
+syntax and purpose of each statement.
+
+IMPORTANT NOTE:
+Although both versions of this program work equally well, saving two lines of code 
+with the simple if statement does not compensate for its lack of clarity. 
+Consequently, if-else is a BETTER CHOICE in this situation.
+
+===================================================================================
+
+IF-ELSE STATEMENTS PRACTICE
+----------------------------
+
+IMPORTANCE:
+Programs that use if-else statements can better direct the flow of a decision by 
+providing a branch for when a decision is true, and a branch for when it's false.
+
+The best way to become better familiar with if-else statements is to practice! 
+Use your eTextbook and follow the directions below.
+
+PRACTICE ASSIGNMENT:
+For this practice, you will use your eTextBook to complete a program that uses 
+decisions and the if-else statement.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 2.3.6: Summary
+- 2.3.7: AP Practice
+
+===================================================================================
+
+2.3.6 SUMMARY
+-------------
+
+KEY CONCEPTS:
+
+(AP 2.3.A.1) 
+Selection statements change the sequential execution of statements.
+
+(AP 2.3.A.2) 
+An if statement is a type of selection statement that affects the flow of control 
+by executing different segments of code based on the value of a Boolean expression.
+
+(AP 2.3.A.3) 
+A one-way selection (if statement) is used when there is a segment of code to 
+execute under a certain condition. In this case, the body is executed only when 
+the Boolean expression is true.
+
+IF STATEMENT SYNTAX:
+
+// A single if statement
+if (boolean expression)
+    Do statement;
+
+// A block if statement
+if (boolean expression)
+{
+   Do Statement1;
+   Do Statement2;
+   ...
+   Do StatementN;
+}
+
+RELATIONAL OPERATORS:
+Relational operators (==, !=, <, >, <=, >=) are used in boolean expressions to 
+compare values and arithmetic expressions.
+
+IF-ELSE SYNTAX:
+If statements can be followed by an associated else part to form a 2-way branch:
+
+if (boolean expression)
+{
+    Do statement;
+}
+else
+{
+    Do other statement;
+}
+
+(AP 2.3.A.4) 
+A two-way selection (if-else statement) is used when there are two segments of 
+code—one to be executed when the Boolean expression is true and another segment 
+for when the Boolean expression is false. In this case, the body of the if is 
+executed when the Boolean expression is true, and the body of the else is executed 
+when the Boolean expression is false.
+
+===================================================================================
+
+2.3.7 AP PRACTICE
+-----------------
+
+PRACTICE QUESTION:
+
+Consider the following code segment:
+
+int speed = 35;
+boolean rain = false;
+
+if (rain)
+{
+   speed -= 10;
+}
+
+if (rain == false)
+{
+  speed += 5;
+}
+
+if (speed > 35)
+{
+   speed = speed - 2;
+}
+
+System.out.println(speed);
+
+What is printed as a result of executing the code segment?
+
+A. 28
+B. 35
+C. 38
+D. 25
+E. 33
+
+ANSWER: C. 38
+
+EXPLANATION:
+Let's trace through the code:
+1. speed starts at 35, rain is false
+2. First if: rain is false, so skip (speed still 35)
+3. Second if: rain == false is true, so speed += 5 (speed becomes 40)
+4. Third if: speed > 35 is true (40 > 35), so speed = speed - 2 (speed becomes 38)
+5. Print 38
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. IF-ELSE STATEMENTS
+   - Two-way selection/branching
+   - Provides explicit paths for both true and false conditions
+   - More clear than simple if statements in many cases
+
+2. SYNTAX
+   if(condition)
+   {
+      // Code for true condition
+   }
+   else
+   {
+      // Code for false condition
+   }
+
+3. FLOW OF CONTROL
+   - If condition is true → execute if block, skip else block
+   - If condition is false → skip if block, execute else block
+   - After execution, program continues after entire if-else structure
+
+4. SYNTAX ERRORS VS. LOGIC ERRORS
+   - Syntax errors: Caught by compiler immediately
+   - Logic errors: Not caught by compiler, harder to find
+
+5. COMMON ERRORS
+   - Missing curly braces
+   - Semicolon after if statement
+   - Using = instead of == for comparison
+   - Incorrect else matching
+
+6. STYLE GUIDELINES
+   - Always use curly braces
+   - Indent code blocks (4 spaces)
+   - No semicolon after if or else
+   - Clear, readable code structure
+
+7. WHEN TO USE IF-ELSE
+   - When you need explicit handling of both true and false cases
+   - When clarity is more important than brevity
+   - When both branches need to assign values to variables
+
+8. COMPARISON: IF VS. IF-ELSE
+   - Simple if: Execute code only when condition is true
+   - If-else: Execute different code for true vs. false
+
+9. PRACTICAL APPLICATIONS
+   - Age-based pricing (child vs. adult)
+   - Overtime calculations (overtime vs. regular pay)
+   - Access control (authorized vs. unauthorized)
+   - Any binary decision with two distinct outcomes
+
+===================================================================================
+
+
+
+
+
+

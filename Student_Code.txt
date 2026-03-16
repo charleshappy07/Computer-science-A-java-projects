@@ -1,0 +1,161 @@
+/**
+ * Student Object Class - manages student quiz data
+ * 
+ * @author Charles Goncharov-Pitts
+ * @date January 13, 2026
+ * @purpose Store and calculate student quiz scores
+ */
+
+public class Student
+{
+    // Private instance variables
+    private String name;
+    private int quiz1;
+    private int quiz2;
+    
+    // Constructor with parameters
+    public Student(String name, int quiz1, int quiz2)
+    {
+        this.name = name;
+        this.quiz1 = quiz1;
+        this.quiz2 = quiz2;
+    }
+    
+    // Getter methods
+    public String getName()
+    {
+        return name;
+    }
+    
+    public int getQuiz1()
+    {
+        return quiz1;
+    }
+    
+    public int getQuiz2()
+    {
+        return quiz2;
+    }
+    
+    // Setter methods
+    public void setName(String name)
+    {
+        this.name = name;
+    }
+    
+    public void setQuiz1(int quiz1)
+    {
+        this.quiz1 = quiz1;
+    }
+    
+    public void setQuiz2(int quiz2)
+    {
+        this.quiz2 = quiz2;
+    }
+    
+    // Method to calculate the difference between quiz2 and quiz1
+    public double calcDifference()
+    {
+        return quiz2 - quiz1;
+    }
+    
+    // Method to calculate the average of both quizzes
+    public double calcAverage()
+    {
+        return (quiz1 + quiz2) / 2.0;
+    }
+    
+    // Method to determine if student improved (quiz2 > quiz1)
+    public boolean hasImproved()
+    {
+        return quiz2 > quiz1;
+    }
+    
+    // toString method to format output
+    public String toString()
+    {
+        return String.format("%-10s%8d%15d%18.1f%15.1f", 
+                           name, quiz1, quiz2, calcDifference(), calcAverage());
+    }
+}
+/**
+ * Student Tester Class - manages array of Student objects
+ * 
+ * @author Charles Goncharov-Pitts
+ * @date January 13, 2026
+ * @purpose Create and display student quiz data with calculations
+ */
+
+public class StudentTester
+{
+    public static void main(String[] args)
+    {
+        // Create array of Student objects with quiz scores
+        Student[] students = {
+            new Student("Aaron", 92, 88),
+            new Student("Devin", 78, 85),
+            new Student("Denise", 93, 80),
+            new Student("Eli", 92, 95),
+            new Student("Jasmine", 91, 97)
+        };
+        
+        // Display header
+        System.out.printf("%-10s%8s%15s%18s%15s%n", 
+                         "Name", "Quiz1", "Quiz2", "Difference", "Average");
+        System.out.println("================================================================");
+        
+        // Display each student's data using toString() method
+        for(Student s : students)
+        {
+            System.out.println(s);
+        }
+        
+        System.out.println();
+        
+        // Additional calculations - demonstrating method calls
+        
+        // Find student with highest average
+        Student topStudent = students[0];
+        for(Student s : students)
+        {
+            if(s.calcAverage() > topStudent.calcAverage())
+            {
+                topStudent = s;
+            }
+        }
+        System.out.println("Student with highest average: " + topStudent.getName() + 
+                         " with " + String.format("%.1f", topStudent.calcAverage()));
+        
+        // Find student with most improvement
+        Student mostImproved = students[0];
+        for(Student s : students)
+        {
+            if(s.calcDifference() > mostImproved.calcDifference())
+            {
+                mostImproved = s;
+            }
+        }
+        System.out.println("Most improved student: " + mostImproved.getName() + 
+                         " (improved by " + String.format("%.1f", mostImproved.calcDifference()) + " points)");
+        
+        // Calculate class average
+        double classTotal = 0.0;
+        for(Student s : students)
+        {
+            classTotal += s.calcAverage();
+        }
+        double classAverage = classTotal / students.length;
+        System.out.printf("Class average: %.1f%n", classAverage);
+        
+        // Count how many students improved
+        int improvedCount = 0;
+        for(Student s : students)
+        {
+            if(s.hasImproved())
+            {
+                improvedCount++;
+            }
+        }
+        System.out.println("Number of students who improved: " + improvedCount);
+    }
+}

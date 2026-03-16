@@ -1,0 +1,609 @@
+Module 3.03 - IF-ELSE-IF and Nested IF Statements
+==================================================
+
+MULTIPLE CHOICE ANSWERS
+-----------------------
+
+EXAMPLE ALGORITHM:
+There are three alternatives in the following algorithm. Do you recognize them?
+
+1. Pick a number between 1 and 10
+2. Ask someone to guess your number
+3. If the guess equals the number, the guess is correct
+4. If the guess is greater than the number, the guess is too high
+5. By default, if the guess is neither correct nor too high, it must be too low
+
+MULTIPLE ALTERNATIVES:
+Sometimes conditions can have more than two alternatives. To accommodate conditions 
+with multiple alternatives, Java provides the IF-ELSE-IF structure.
+
+JAVA'S IF-ELSE-IF STRUCTURE:
+Java's if-else-if structure is designed for conditions that have multiple 
+alternatives, as illustrated in the accompanying flowchart.
+
+When more than two alternatives are possible, the flow of control cascades through 
+a series of condition statements comparing Boolean expressions.
+
+HOW IT WORKS:
+- If Condition 1 is TRUE, execution branches to Code Block A. If it is not true, 
+  Condition 2 is evaluated
+- If Condition 2 is TRUE, execution branches to Code Block B. If it is not true, 
+  Condition 3 is evaluated
+- If Condition 3 is TRUE, execution branches to Code Block C. However, if it is 
+  not true, Code Block D is executed by default
+
+IMPORTANT: After executing Block A, B, or C, the flow of control skips the rest 
+of the if-else-if structure and continues after the default block.
+
+WARNING: Logic errors are more likely to crop up as the number of alternatives 
+increases, so if-else-if condition structures must be rigorously tested.
+
+===================================================================================
+
+FLOWCHART STRUCTURE
+-------------------
+
+GENERIC MULTIPLE ALTERNATIVE BRANCHING FLOWCHART:
+
+Start
+↓
+Declare and Assign Variables
+↓
+Prompt for User Input
+↓
+User Provides Input
+↓
+Decision: Condition 1?
+├─ True → Code Block A
+└─ False → Condition 2?
+   ├─ True → Code Block B
+   └─ False → Condition 3?
+      ├─ True → Code Block C
+      └─ False → Code Block D
+↓
+Print Results
+↓
+End
+
+===================================================================================
+
+IF-ELSE-IF STATEMENT STRUCTURE
+-------------------------------
+
+The structure of a generic if-else-if statement is shown below:
+
+…
+if(boolean Condition 1)
+   execute Code Block A;
+else if(boolean Condition 2)
+   execute Code Block B;
+else if(boolean Condition 3)
+   execute Code Block C;
+else
+   execute Code Block D;
+…
+
+FLOWCHART DETAIL:
+Decision: Condition 1?
+├─ True → Code Block A
+└─ False → Condition 2?
+   ├─ True → Code Block B
+   └─ False → Condition 3?
+      ├─ True → Code Block C
+      └─ False → Code Block D
+
+CAUTION:
+Once again, while the structure of the if-else-if statement looks straightforward, 
+bugs frequently show up due to unexpected logic errors.
+
+===================================================================================
+
+REAL-WORLD ANALOGY
+------------------
+
+MEDICAL DIAGNOSIS EXAMPLE:
+If you were a doctor, and your patient complained of chest discomfort, could you 
+apply the flowchart shown above to narrow the list of possible causes? Assume that 
+your checklist covered only muscle, heart, and gastric conditions. What kind of 
+logic errors could lead to a misdiagnosis?
+
+TROUBLESHOOTING BUGS:
+Troubleshooting bugs in computer programs is a perfect example of the application 
+of condition statements as diagnostic tools.
+
+COMPILER ERRORS:
+Compiler errors are easy because they are generally related to syntax, so you 
+should automatically go through a series of questions to help eliminate possible 
+causes until you successfully diagnose the problem.
+
+LOGIC ERRORS:
+In contrast, logic errors require a whole different level of diagnostic skill, but 
+they can be reduced if you have a good understanding of conditional statements.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 2.4.1: Multiway selection (else if)
+
+===================================================================================
+
+2.4.1 MULTIWAY SELECTION (ELSE IF)
+-----------------------------------
+
+SELECTING BETWEEN MULTIPLE BRANCHES:
+A single if/else statement allows us to select between 2 branches of code. With 
+nested if/else statements, we can pick between 3 or more branches of code.
+
+DEFINITION:
+A multi-way selection (if-else-if) is used when there are a series of expressions 
+with different segments of code for each condition. Multi-way selection is 
+performed such that NO MORE THAN ONE segment of code is executed based on the 
+first expression that evaluates to true. If no expression evaluates to true and 
+there is a trailing else statement, then the body of the else is executed.
+
+SYNTAX:
+Just add else if for each possibility after the first if, and else before the last 
+possibility like below:
+
+// 3 way choice with else if
+if (boolean expression)
+{
+   statement1;
+}
+else if (boolean expression)
+{
+   statement2;
+}
+else
+{
+   statement3;
+}
+
+===================================================================================
+
+IF-ELSE-IF STATEMENTS
+---------------------
+
+CALCULATING LETTER GRADES:
+Calculating letter grades is another typical assignment in an introductory 
+programming course. The flowchart shown here illustrates how the flow of control 
+drops down through a series of condition statements that evaluate the value 
+contained by the average variable. At each decision point, one possibility is 
+eliminated.
+
+FLOWCHART STRUCTURE:
+Decision: average >= 90
+├─ True → grade = "A"
+└─ False → average >= 80
+   ├─ True → grade = "B"
+   └─ False → average >= 70
+      ├─ True → grade = "C"
+      └─ False → average >= 60
+         ├─ True → grade = "D"
+         └─ False → grade = "F"
+
+CORRESPONDING JAVA CODE:
+
+…
+if(average >= 90)
+   letterGrade = "A";
+else if(average >= 80)
+   letterGrade = "B";
+else if(average >= 70)
+   letterGrade = "C";
+else if(average >= 60)
+   letterGrade = "D";
+else
+   letterGrade = "F";
+…
+
+IMPORTANT: Notice in this example the conditions are Boolean expressions. Also, 
+notice that when a condition is true after the corresponding block of code is 
+executed, the flow of control completely skips any remaining code and resumes at 
+the first statement following the conditional block. This is important to remember 
+when you are troubleshooting logic errors.
+
+YOUR TURN:
+
+1. Create a new project called "03.03 Condition Statements: IF-ELSE-IF" in the 
+   Mod03 lessons folder
+2. Download the CalcAverage.java file to the newly created project
+3. Open the program and examine the source code, and specifically study the 
+   if-else-if block of code
+4. Run the program and observe its performance and the output
+
+CALCAVERAGE PROGRAM:
+
+/**
+ * This program illustrates the use of the if-else-if structure 
+ * and determines a student's letter grade based on an average.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class CalcAverage
+{
+    public static void main(String[] args)
+    {
+        String letterGrade = "";
+        Scanner in = new Scanner(System.in);
+        
+        //Gather input
+        System.out.println("Letter Grade Calculator");
+        System.out.println();
+        System.out.println("Enter 5 grades separated by a space (e.g. 98 85 79 100 89)): ");
+        
+        int grade1 = in.nextInt();
+        int grade2 = in.nextInt();
+        int grade3 = in.nextInt();
+        int grade4 = in.nextInt();
+        int grade5 = in.nextInt();
+        
+        //Calculate average
+        double average = (double)(grade1 + grade2 + grade3 + grade4 + grade5)/5;
+        
+        //Determine letter grade
+        if(average >= 90)
+            letterGrade = "A";
+        else if(average >= 80)
+            letterGrade = "B";
+        else if(average >= 70)
+            letterGrade = "C";
+        else if(average >= 60)
+            letterGrade = "D";
+        else
+            letterGrade = "F";
+        
+        //Print output
+        System.out.println("Average: " + average);
+        System.out.println("Grade: " + letterGrade);
+    }
+}
+
+===================================================================================
+
+A PROBLEM WITH IF STATEMENTS
+-----------------------------
+
+COMPLEX DECISIONS:
+The if, else-if, and if-else-if statements are useful to help programmers code 
+decisions into their programs. However, sometimes, these decisions can be more 
+complex than what if, else-if, or if-else-if statements can handle.
+
+THE PROBLEM:
+This problem arises when you want to combine Boolean expressions to evaluate if 
+some set of code should be executed. Let's look at an example to illustrate.
+
+ROLLERCOASTER EXAMPLE:
+Suppose you are writing a program to evaluate if someone is old enough AND tall 
+enough to ride a rollercoaster. The rollercoaster requires:
+- The person to be 10 years old or older
+- 48 inches tall or taller
+
+BOTH these criteria must be met for the rider to board the rollercoaster.
+
+INCORRECT APPROACH:
+Let's look at what would happen if you tried to code this using separate if 
+statements:
+
+if (age >= 10)
+{
+   System.out.println("You can ride the rollercoaster.");
+}
+else
+{
+   System.out.println("You are not old enough to ride the rollercoaster.");
+}
+ 
+if (height >= 48)
+{
+   System.out.println("You can ride the rollercoaster.");
+}
+else
+{
+   System.out.println("You are not tall enough to ride the rollercoaster.");
+}
+
+THE PROBLEM WITH THIS CODE:
+This code will check if the rider is old enough and if the rider is tall enough, 
+but if you look closely, you will notice that the code does NOT check if the rider 
+is BOTH old enough AND tall enough to ride the rollercoaster.
+
+EXAMPLE OUTPUT 1:
+If age = 9 and height = 49, the code would output:
+You are not old enough to ride the rollercoaster.
+You can ride the rollercoaster.
+
+EXAMPLE OUTPUT 2:
+Similarly, if age = 12 and height = 47, the code would output:
+You can ride the rollercoaster.
+You are not tall enough to ride the rollercoaster.
+
+CONCLUSION:
+This code cannot evaluate both Boolean expressions to determine what the output 
+should be. Luckily, there are ways to do this in programming. You will learn how 
+next!
+
+===================================================================================
+
+NESTED IF STATEMENTS
+--------------------
+
+THE SOLUTION:
+To make decisions in code that need multiple conditions checked, programmers can 
+use NESTED IF STATEMENTS.
+
+DEFINITION:
+Nested if statements are any series of if, if-else, or if-else-if statements 
+within if, if-else, or if-else-if statements.
+
+PURPOSE:
+This structure allows for the evaluation of two Boolean expressions, requiring 
+both to be true before executing a specific block of code.
+
+CORRECT ROLLERCOASTER CODE:
+
+if (age >= 10)
+{
+   if (height >= 48)
+   {
+      System.out.println("You can ride the rollercoaster.");
+   }
+   else
+   {
+      System.out.println("You are not tall enough to ride the rollercoaster.");
+   }
+}
+else
+{
+   System.out.println("You are not old enough to ride the rollercoaster.");
+}
+
+HOW THIS CODE WORKS:
+
+1. Evaluates if age is greater than or equal to 10
+
+2. If age >= 10 is TRUE, inner if statement evaluating if height is greater than 
+   or equal to 48 will execute
+
+3. If age >= 10 AND height >= 48 are both TRUE, then program outputs that the 
+   person can ride the roller coaster
+
+4. If age >= 10 is FALSE, then entire if-else statement evaluating height is 
+   SKIPPED, and code executes the else statement that belongs to the outer if 
+   statement
+
+5. else statement outputs that the person is not old enough to ride the 
+   rollercoaster
+
+6. If age >= 10 is TRUE but height >= 48 is FALSE, inner else statement is 
+   executed
+
+7. else statement outputs that the user is not tall enough to ride the 
+   rollercoaster
+
+===================================================================================
+
+NESTED IF PRACTICE QUESTIONS
+-----------------------------
+
+Using the code above, predict the output for the following values:
+
+QUESTION 1:
+What will the output be if age = 9 and height = 49?
+
+ANSWER:
+You are not old enough to ride the rollercoaster.
+
+EXPLANATION:
+Once the Boolean expression age >= 10 evaluates to false, the code skips the inner 
+if-else statement. It executes the outer else statement, and the code ends the 
+nested if statement.
+
+QUESTION 2:
+What will the output be if age = 12 and height = 47?
+
+ANSWER:
+You are not tall enough to ride the rollercoaster.
+
+EXPLANATION:
+Since the Boolean expression age >= 10 evaluates to true, the inner if statement 
+evaluates height >= 48. This statement evaluates to false, the else part of the 
+statement is executed, and the code ends the nested if statement.
+
+QUESTION 3:
+What will the output be if age = 12 and height = 49?
+
+ANSWER:
+You can ride the rollercoaster.
+
+EXPLANATION:
+Since the Boolean expression age >= 10 evaluates to true, the inner if statement 
+evaluates height >= 48. This statement evaluates to true so the println statement 
+within the inner if statement is executed and the code ends the nested if statement.
+
+===================================================================================
+
+IMPORTANT TAKEAWAYS
+-------------------
+
+Two important concepts are takeaways from nested if statements:
+
+1. NESTED IF STATEMENTS ARE:
+   If, if-else, or if-else-if statements within if, if-else, or if-else-if 
+   statements
+
+2. OUTER IF STATEMENTS MUST EVALUATE TO TRUE:
+   Outer if statements must evaluate to true for inner if statements to execute. 
+   If outer if statements evaluate to false, inner if statements are SKIPPED.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 2.4: Nested if Statements
+- 2.4.3: Coding Challenge: Adventure
+- 2.4.4: Summary
+- 2.4.5: AP Practice
+
+===================================================================================
+
+2.4 NESTED IF STATEMENTS
+------------------------
+
+TIME: 90 minutes
+
+DEFINITION:
+If statements can be nested inside other if statements. Nested if statements 
+consist of if, if-else, or if-else-if statements within if, if-else, or if-else-if 
+statements.
+
+KEY PRINCIPLE:
+The Boolean expression of the inner nested if statement is evaluated ONLY if the 
+Boolean expression of the outer if statement evaluates to TRUE.
+
+SYNTAX:
+
+if (boolean expression)
+{   // This nested if is executed if outer if is true
+    if (boolean expression)
+    {
+        statement;
+    }
+}
+
+===================================================================================
+
+2.4.3 CODING CHALLENGE: ADVENTURE
+----------------------------------
+
+BACKGROUND:
+One of the first games coded for early computers in the 1970s was called Colossal 
+Cave Adventure. It was a text-based interactive fiction game where you had to make 
+your way through an elaborate cave. The program only understood one word or phrase 
+commands like north, south, enter, take, etc. You can try playing adventure 
+recreated online following some of the commands in a walkthrough. Part of the 
+challenge is finding the commands that the code will understand.
+
+THE CHALLENGE:
+In a game like Adventure, else if statements can be used to respond to commands 
+from the user like n, s, e, w.
+
+CURRENT CODE:
+The current adventure game asks the user whether they want to move n, s, e, or w, 
+but right now only the north direction is coded. It leads to a new method called 
+forest().
+
+YOUR TASK:
+In the main method, add in else if statements to go in the directions of:
+- "s" for south
+- "e" for east
+- "w" for west
+- An else statement that says "You can't go in that direction"
+
+REQUIREMENTS:
+- Be creative and come up with different locations in each direction
+- Have each direction call a static method that you will write
+- The forest() and sea() methods are shown as examples for two of the directions
+- You will need to change the input to test different branches (s, e, w)
+- How many test-cases are needed to test all branches of your code?
+
+EXTENSION:
+You can also connect locations to one another by calling their methods. If you 
+have time, you can expand this game further with more nested if/else statements 
+and come up with a different adventure location.
+
+===================================================================================
+
+2.4.4 SUMMARY
+-------------
+
+KEY CONCEPTS:
+
+(AP 2.4.A.1) 
+Nested if statements consist of if, if-else, or if-else-if statements within if, 
+if-else, or if-else-if statements.
+
+(AP 2.4.A.2) 
+The Boolean expression of the inner nested if statement is evaluated only if the 
+Boolean expression of the outer if statement evaluates to true.
+
+(AP 2.4.A.3) 
+A multi-way selection (if-else-if) is used when there are a series of expressions 
+with different segments of code for each condition. Multi-way selection is 
+performed such that no more than one segment of code is executed based on the 
+first expression that evaluates to true. If no expression evaluates to true and 
+there is a trailing else statement, then the body of the else is executed.
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. IF-ELSE-IF STATEMENTS
+   - Multi-way selection (3 or more branches)
+   - Cascading through conditions
+   - First true condition executes, rest are skipped
+   - Default else executes if no conditions are true
+
+2. SYNTAX OF IF-ELSE-IF
+   if(condition1)
+      code block A;
+   else if(condition2)
+      code block B;
+   else if(condition3)
+      code block C;
+   else
+      code block D;
+
+3. NESTED IF STATEMENTS
+   - If statements within if statements
+   - Required for checking multiple conditions together
+   - Outer if must be true for inner if to execute
+   - Used when you need AND logic (both conditions must be true)
+
+4. FLOW OF CONTROL
+   - In if-else-if: Only ONE block executes
+   - Once a condition is true, skip all remaining conditions
+   - In nested if: Must pass outer condition to reach inner condition
+
+5. COMMON USES
+   - IF-ELSE-IF: Letter grades, menu selections, classifications
+   - NESTED IF: Age AND height requirements, multiple criteria checks
+
+6. LOGIC ERRORS
+   - More common with multiple conditions
+   - Rigorous testing required
+   - Test all possible paths
+   - Consider edge cases
+
+7. TESTING STRATEGIES
+   - Test each branch separately
+   - Test boundary conditions
+   - Test combinations of conditions
+   - Consider all possible input scenarios
+
+8. WHEN TO USE EACH
+   - Use IF-ELSE-IF when you have multiple mutually exclusive conditions
+   - Use NESTED IF when you need to check multiple conditions together (AND logic)
+   - Use separate IF statements when conditions are independent
+
+9. BEST PRACTICES
+   - Always use curly braces
+   - Indent nested statements clearly
+   - Test thoroughly with multiple inputs
+   - Order conditions from most to least restrictive (if applicable)
+   - Include a default else for completeness
+
+10. PRACTICAL APPLICATIONS
+    - Grade calculation (if-else-if)
+    - Access control with multiple requirements (nested if)
+    - Game direction handling (if-else-if)
+    - Eligibility checks with multiple criteria (nested if)
+
+===================================================================================
+
+
+
+
+
+

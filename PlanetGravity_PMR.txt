@@ -1,0 +1,40 @@
+04.01 Procedural Abstraction - PMR (Post Mortem Review)
+========================================================
+Name: Charles Goncharov-Pitts
+Date: December 3, 2025
+
+WHAT WENT WELL:
+
+The calcSurfaceGravity method correctly implements the formula g = (G * M) / r² using Math.pow() for the radius squared.
+
+Breaking the program into three static methods demonstrates proper procedural abstraction with each method handling one specific task.
+
+Converting diameter to radius by dividing by 2 and then converting km to meters by multiplying by 1000 ensures accurate calculations.
+
+Using the \t escape character in displayHeader and displayPlanetData creates a neatly formatted table output.
+
+The displayHeader method can be reused if the program is expanded to display multiple planets in the future.
+
+WHAT I STRUGGLED WITH:
+
+Understanding the unit conversions required (diameter to radius, kilometers to meters) before applying the gravity formula.
+
+Learning how scientific notation works in Java (6.4219e23 instead of 6.4219 x 10^23).
+
+Getting the tab spacing correct in the output to align the columns properly.
+
+Remembering to use Math.pow(radius, 2) instead of radius^2 since Java does not support the carat for exponents.
+
+Understanding the difference between class methods (static) and instance methods.
+
+WHAT I WOULD DO DIFFERENTLY:
+
+Add constants for the gravitational constant G at the class level instead of inside the method.
+
+Include additional planets to demonstrate the reusability of the methods.
+
+Add input validation to ensure radius is not zero to avoid division by zero errors.
+
+Use printf() for more precise control over decimal formatting in the output.
+
+Test the program with multiple planets to verify the calculations match known surface gravity values.

@@ -1,0 +1,75 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "FibonacciRunner",
+            "request": "launch",
+            "mainClass": "FibonacciRunner",
+            "projectName": "FLVS ALL_d62f9ed5"
+        },
+        {
+            "type": "java",
+            "name": "Run 07.05 Fibonacci (terminal folder)",
+            "request": "launch",
+            "mainClass": "FibonacciRunner",
+            "preLaunchTask": "compile 07.05 Fibonacci",
+            "vmArgs": "-cp \"${workspaceFolder}/Mod07 Assignments/07.05 Fibonacci\"",
+            "cwd": "${workspaceFolder}/Mod07 Assignments/07.05 Fibonacci",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "PetServicesTester",
+            "request": "launch",
+            "mainClass": "PetServicesTester",
+            "projectName": "FLVS ALL_d62f9ed5"
+        },
+        {
+            "type": "java",
+            "name": "ElectionTester",
+            "request": "launch",
+            "mainClass": "ElectionTester",
+            "projectName": "FLVS ALL_d62f9ed5"
+        },
+        {
+            "type": "java",
+            "name": "HurricaneTester",
+            "request": "launch",
+            "mainClass": "HurricaneTester",
+            "projectName": "FLVS ALL_d62f9ed5"
+        },
+        {
+            "type": "java",
+            "name": "WordCheckerTester",
+            "request": "launch",
+            "mainClass": "WordCheckerTester",
+            "projectName": "FLVS ALL_d62f9ed5"
+        },
+        {
+            "type": "java",
+            "name": "WordCheckerTester",
+            "request": "launch",
+            "mainClass": "WordCheckerTester",
+            "projectName": "FLVS ALL",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "MagpieRunner",
+            "request": "launch",
+            "mainClass": "MagpieRunner",
+            "projectName": "FLVS ALL_d62f9ed5"
+        },
+        {
+            "type": "java",
+            "name": "Run MagpieRunner",
+            "request": "launch",
+            "mainClass": "MagpieRunner",
+            "projectName": "FLVS ALL",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

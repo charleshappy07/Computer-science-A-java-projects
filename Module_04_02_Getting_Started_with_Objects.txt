@@ -1,0 +1,182 @@
+Module 04.02: Getting Started with Objects
+==========================================
+AP Computer Science A - Object-Oriented Programming
+
+OBJECT CATEGORIES
+-----------------
+Everything around you can be categorized as an object!
+Your brain is naturally trained to identify and categorize objects.
+
+Examples of Objects:
+- smoke, an enchilada, CO₂, a bank account, a logo, π, gasoline, a song
+
+What is NOT an object?
+- The number 3 (primitive data types are NOT objects in Java)
+
+Rule: Anything that is NOT a primitive data type is an object.
+- Primitives: int, double, boolean, char (NOT objects)
+- Objects: String, Scanner, everything else
+
+Note: π (pi) as a SYMBOL is an object (lines on paper)
+      π as a NUMBER (3.14...) is a primitive double
+
+
+OBJECTS IN OOP - PATTERN RECOGNITION
+------------------------------------
+Your brain is hardwired to categorize things.
+
+Example - Categorizing clothes in a closet:
+- Season: winter, spring, summer, fall
+- Cost: expensive, cheap, free, hand-me-downs
+- Fabric: cotton, wool, silk, denim, polyester
+- Activity: formal, school, leisure, sports
+- Apparel: hats, shirts, pants, skirts, shoes
+
+Use this natural ability to master object-oriented programming!
+
+
+THREE STAGES OF PROGRAM DESIGN
+------------------------------
+
+1. NON-PROCEDURAL
+   - All code in the main() method
+   - Simple, beginner approach
+
+2. PROCEDURAL
+   - Static methods, no objects instantiated
+   - Decomposes program into procedures/methods
+   - What we did in Module 04.01!
+
+3. OBJECT-ORIENTED
+   - Explicit objects instantiated
+   - Programs model real-world or virtual objects
+   - Objects interact with each other
+   - A CLASS acts as a BLUEPRINT
+
+
+PROCEDURAL vs OBJECT-ORIENTED PROGRAMMING
+-----------------------------------------
+
+PROCEDURAL PROGRAMMING:
+- Centers around procedures (methods)
+- Decomposes a program into a set of methods
+- Uses static methods
+
+OBJECT-ORIENTED PROGRAMMING (OOP):
+- Models real-world or virtual objects
+- Objects can interact with each other
+- A class defines an object's ATTRIBUTES and BEHAVIORS
+
+
+BLUEPRINT ANALOGY
+-----------------
+Think of building your dream home:
+
+BLUEPRINT (Abstract)          →    HOUSE (Real Object)
+- Design on paper                  - Actual building you live in
+- Specifications                   - Constructed from blueprint
+- Not real, just a concept         - Real, tangible object
+
+In Java:
+CLASS (Blueprint)             →    OBJECT (Instance)
+- Defines attributes/behaviors     - Created from the class
+- Template for objects             - Actual working thing
+- Abstract concept                 - Real instance in memory
+
+Key Insight: One blueprint can create MANY houses!
+             One class can create MANY objects!
+
+
+ATTRIBUTES AND BEHAVIORS
+------------------------
+Every object has TWO fundamental characteristics:
+
+1. ATTRIBUTES (Nouns) - What the object HAS
+   - Properties, characteristics, data
+   - Examples: length, weight, color, size, cost
+
+2. BEHAVIORS (Verbs) - What the object DOES
+   - Actions, methods, functions
+   - Examples: move, calculate, display, accelerate
+
+
+CAR OBJECT EXAMPLE
+------------------
+
+ATTRIBUTES (What a car HAS):     BEHAVIORS (What a car DOES):
+- year                           - signaling
+- cost                           - accelerating
+- miles per gallon               - braking
+- color                          - reversing
+
+
+INSTANCES OF A CLASS
+--------------------
+When you create an object, you create an INSTANCE of a class.
+
+Example from previous lessons:
+    Turtle yertle;              // Variable declaration
+    Turtle myrtle;              // Another variable
+    yertle = new Turtle();      // Create instance (object)
+    myrtle = new Turtle();      // Create another instance
+
+- yertle and myrtle are INSTANCES of the Turtle class
+- Each is a separate object created from the same blueprint
+
+Same with Strings:
+    String name1 = "Alice";     // Instance of String class
+    String name2 = "Bob";       // Another instance
+
+
+CLASS vs OBJECT SUMMARY
+-----------------------
+
+CLASS                           OBJECT (Instance)
+-----                           -----------------
+Blueprint                       House built from blueprint
+Template                        Actual thing created
+Defines attributes/behaviors    Has specific attribute values
+Written once                    Can create many from one class
+Abstract concept                Concrete instance in memory
+
+Example:
+- String CLASS defines what all Strings can do
+- "Hello" is an OBJECT (instance) of the String class
+- "World" is another OBJECT of the String class
+
+
+PRIMITIVE TYPES vs OBJECTS
+--------------------------
+PRIMITIVES (Not Objects):       OBJECTS:
+- int                           - String
+- double                        - Scanner
+- boolean                       - Turtle
+- char                          - Any class you create
+
+Primitives store simple values directly.
+Objects are created from classes and have methods.
+
+
+KEY VOCABULARY
+--------------
+- Object: A thing with attributes and behaviors
+- Class: A blueprint/template for creating objects
+- Instance: A specific object created from a class
+- Attribute: A characteristic of an object (noun) - data/properties
+- Behavior: An action an object can perform (verb) - methods
+- OOP: Object-Oriented Programming
+- Instantiate: To create an instance (object) from a class
+
+
+LOOKING AHEAD
+-------------
+In upcoming lessons, you will learn to:
+- Write your own classes
+- Define attributes (instance variables)
+- Define behaviors (methods)
+- Create objects from your classes
+- Make objects interact with each other
+
+
+
+

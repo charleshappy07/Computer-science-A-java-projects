@@ -1,0 +1,130 @@
+================================================================================
+FibonacciRunner.java – WHERE EACH PART COMES FROM (LESSON REFERENCES)
+================================================================================
+
+Lines 1–12: File header / comment block
+--------------------------------------------------------------------------------
+• Lesson: General Java style (Module 2 – Java Classes and APIs).
+• Purpose, @author, @date: Standard documentation; assignment rubric asked for
+  "comments include name, date, and purpose of program" (07.05 assignment).
+
+Line 13: import java.util.Scanner;
+--------------------------------------------------------------------------------
+• Lesson: Using Scanner for input (earlier modules, e.g. Module 4/6).
+• 07.05 assignment: "Program should prompt the user to enter an integer value (n)."
+
+Lines 15–16: public class FibonacciRunner { ... }
+--------------------------------------------------------------------------------
+• Lesson: Class declaration (Module 2 – classes).
+• 07.05 assignment: "Object-oriented design (OOP), including a client class."
+
+Line 17: private static final int MAX_N = 30;
+--------------------------------------------------------------------------------
+• Lesson: Constants (Module 2/4). Using a named constant for the allowable
+  range keeps the code clear and matches 07.05: "prompt that clearly instructs
+  the end-user to enter numbers only within that determined range."
+
+Lines 19–20: public static void main(String[] args) { ... Scanner in = ...
+--------------------------------------------------------------------------------
+• Lesson: main and Scanner (earlier modules).
+• 07.05: "Provide a main method" and prompt user for n.
+
+Line 21: FibonacciCalculator calc = new FibonacciCalculator();
+--------------------------------------------------------------------------------
+• Lesson: Creating an object of another class (Module 4 – constructing objects).
+• 07.05: OOP design – "client class" (FibonacciRunner) uses "implementation
+  class" (FibonacciCalculator).
+
+Line 22: String response;
+--------------------------------------------------------------------------------
+• Lesson: Variable declaration (Module 2). Used to hold "Y" or "N" for
+  "Would you like to continue?"
+
+Lines 24–44: do { ... } while (response.equalsIgnoreCase("Y"));
+--------------------------------------------------------------------------------
+• Lesson: do-while loop (Module 3/5 – control structures).
+• 07.05 assignment: "Allow users to continue entering numbers to request more
+  Fibonacci numbers until they choose to quit."
+
+Lines 25–27: System.out.println("Enter a number less than 30 and"); ...
+--------------------------------------------------------------------------------
+• Lesson: Output and prompt text (earlier modules).
+• 07.05: "User prompted for allowable input" (rubric) and "prompt that clearly
+  instructs the end-user to enter numbers only within that determined range."
+
+Lines 29–33: int n = -1; if (in.hasNextInt()) { n = in.nextInt(); } else { in.next(); }
+--------------------------------------------------------------------------------
+• Lesson: Reading int with Scanner and handling bad input (earlier modules).
+• 07.05 assignment: "Error trap for invalid input included" (rubric). hasNextInt()
+  avoids crashes on non-integer input; in.next() consumes the bad token.
+
+Lines 35–40: if (n < 0 || n > MAX_N) { ... } else { int result = calc.fib(n); ...
+--------------------------------------------------------------------------------
+• Lesson: if/else and bounds checking (Module 3/5).
+• 07.05: "Error trap for invalid input" and "ensure that the program guides
+  users to provide input values strictly within the identified bounds" (to
+  prevent stack overflow / integer overflow).
+
+Line 38: int result = calc.fib(n);
+--------------------------------------------------------------------------------
+• Lesson: Calling a method on an object (Module 2/4).
+• 07.05: Client calls the implementation class to get the nth Fibonacci number.
+
+Lines 42–43: "Would you like to continue? (Y or N):" and response = in.next();
+--------------------------------------------------------------------------------
+• Lesson: Reading a String from Scanner (earlier modules).
+• 07.05: "User allowed to terminate appropriately" (rubric) – user types N to quit.
+
+Line 44: } while (response.equalsIgnoreCase("Y"));
+--------------------------------------------------------------------------------
+• Lesson: Loop condition and equalsIgnoreCase (Module 3 / String methods).
+• 07.05: Continue until user says something other than Y (e.g. N).
+
+Lines 46–47: "Thank you for playing." and in.close();
+--------------------------------------------------------------------------------
+• Lesson: Output and closing the Scanner (earlier modules).
+• 07.05: Expected output when user chooses to quit.
+
+--------------------------------------------------------------------------------
+FIBONACCICALCULATOR CLASS (Lines 52–66)
+--------------------------------------------------------------------------------
+• Lesson: Second class in the program (OOP – 07.05 assignment allows one or two
+  files; implementation class holds the recursive logic).
+
+Lines 56–64: public int fib(int n) { ... }
+--------------------------------------------------------------------------------
+• 07.03 Introduction to Recursion:
+  - "Base case (stopping condition)" – when we do NOT call the method again.
+  - "Recursive case" – call the same method with a smaller/simpler input.
+  - "Every recursive method must have" both (07.03).
+• 07.05 Recursion in Practice – Fibonacci:
+  - Piecewise definition: f(0)=0, f(1)=1, f(n)=f(n-1)+f(n-2) for n>1.
+  - "Two base cases" for Fibonacci (07.05 Part I/II).
+  - "Pre-coding strategy": Base case = know when to stop; Recursive call = one
+    step; Divide and conquer = one step plus the rest (07.05).
+• 07.05 Recursive method template: name, parameter list, return type, base
+  case condition, base case action, recursive call with matching parameters.
+
+Lines 58–62: if (n == 0) return 0; if (n == 1) return 1;
+--------------------------------------------------------------------------------
+• 07.05: "Base case correctly written" (rubric). Directly from the piecewise
+  definition: f(n)=0 if n=0, f(n)=1 if n=1.
+
+Line 63: return fib(n - 1) + fib(n - 2);
+--------------------------------------------------------------------------------
+• 07.05: "Recursive call correctly written" (rubric). From the definition
+  f(n)=f(n-1)+f(n-2) for n>1. Same idea as 07.03 "return n * factorial(n - 1)"
+  but with two recursive calls (like the lesson’s Fibonacci example in 07.05).
+
+================================================================================
+SUMMARY BY LESSON
+================================================================================
+• 07.03 Introduction to Recursion: Base case vs recursive case, method calling
+  itself, structure of every recursive method → fib() structure and two base cases.
+• 07.04 Jumping Into Recursion: Writing recursive methods, tracing; piecewise
+  style (like RecursionMethodTester) → same pattern as fib(n).
+• 07.05 Recursion in Practice: Fibonacci definition, OOP client/implementation,
+  user input, allowable range, error trap, continue/quit, S-S-S and recursive
+  method template → entire assignment design and fib() implementation.
+• Earlier modules: Scanner, main, loops, if/else, classes, objects, constants,
+  String methods → all the “surrounding” Java in FibonacciRunner.

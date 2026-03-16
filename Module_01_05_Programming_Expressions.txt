@@ -1,0 +1,439 @@
+Module 1.05 - Programming Expressions
+=====================================
+
+INTRODUCING DOUBLES
+-------------------
+
+MEMORY ALLOCATION:
+When integers, decimal numbers, keyboard characters, etc., are assigned to 
+variables, memory is allocated to hold the value. Some kinds of information 
+require more memory storage than others, indicated by their data type.
+
+JAVA'S EIGHT PRIMITIVE DATA TYPES:
+We will deal primarily with three:
+
+1. int
+   - Used for integer values
+   - Examples: -3, 52, 365
+
+2. double
+   - Used for decimal values
+   - Examples: 3.141592654, -273.15
+
+3. boolean
+   - Restricted to logical values
+   - Examples: true or false
+
+OTHER PRIMITIVE DATA TYPES (Not covered on AP Exam):
+- short, long (for integers)
+- float (for decimals)
+
+IMPORTANT: Java is picky about numbers and requires you to pay attention to such 
+details.
+
+===================================================================================
+
+GOOD PROGRAMMING PRACTICES WITH VARIABLES
+------------------------------------------
+
+MATH CLASS VS. PROGRAMMING CLASS:
+
+Math Class: y = mx + b
+
+Programming Class: yCoordinate = slope * xCoordinate + yIntercept
+
+KEY POINTS:
+- Programmers use explicit identifier names to avoid confusion
+- Arithmetic operator symbols between variables are never implied
+- The * is REQUIRED to tell Java to perform multiplication
+
+CAMEL CASE:
+One peculiarity of naming identifiers is the use of camel case:
+- Variable names always start with a lowercase letter
+- If there are other recognizable words in the name, capitalize the first letter 
+  of each
+- Variable names never contain spaces or start with a number
+
+VALID AND PREFERRED VARIABLE NAMES:
+✓ total
+✓ totalSales
+✓ threePointBaskets
+✓ num1
+✓ returnOnInvestment
+✓ firstName
+
+INVALID AND NONPREFERRED VARIABLE NAMES:
+✗ Total (should start with lowercase)
+✗ Total Sales (no spaces allowed)
+✗ 3PointBaskets (cannot start with number)
+✗ Num1 (should start with lowercase)
+✗ return On Investment (no spaces allowed)
+✗ FirstName (should start with lowercase)
+
+RESERVED WORDS IN JAVA:
+The only other restriction for naming identifiers is that reserved words that 
+make up Java's vocabulary may not be used for variable names.
+
+DO NOT USE THESE WORDS WHEN NAMING VARIABLES:
+
+abstract    assert      boolean     break       byte        case
+catch       char        class       continue    default     do
+double      else        enum        extends     final       finally
+float       for         if          implements  import      instanceof
+int         interface   long        native      new         package
+private     protected   public      return      short       static
+strictfp    super       switch      synchronized this       throw
+throws      transient   try         void        volatile    while
+
+NOTE: const and goto are reserved, but not used.
+
+===================================================================================
+
+USING DOUBLES
+-------------
+
+Data type matters in Java. If a variable's type is not declared or is incorrectly 
+declared, a compiler error will occur.
+
+EXAMPLE CODE:
+
+//Addition
+System.out.println("Addition");
+System.out.println(iNum1 + " + " + iNum2 + " = " + (iNum1 + iNum2));
+System.out.println(dNum1 + " + " + dNum2 + " = " + (dNum1 + dNum2));
+System.out.println();
+
+YOUR TURN:
+
+1. You will need your CalculationsV4 class you created previously
+2. Create a new project called "01.05 Programming Expressions" in the Mod01 folder
+3. Create a new class called CalculationsV5 in the newly created project
+4. Copy the CalculationsV4 code class and paste it into the CalculationsV5 version
+5. Be sure to change the version in the class name from V4 to V5
+6. Compile and run the program to verify that there are no errors
+
+SAMPLE CODE:
+
+// Declare integer variables
+int iNum1 = 25;
+int iNum2 = 9;
+
+// Declare double variables
+double dNum1 = 43.21;
+double dNum2 = 3.14;
+
+// Addition
+System.out.println("Addition");
+System.out.println(iNum1 + " + " + iNum2 + " = " + (iNum1 + iNum2));
+System.out.println(dNum1 + " + " + dNum2 + " = " + (dNum1 + dNum2));
+System.out.println();
+
+// Subtraction
+
+KEY OBSERVATIONS:
+- The decimal values 43.21 and 3.14 have been assigned to the double variables 
+  dNum1 and dNum2
+- Same pattern used with integer variables
+- Variables dNum1 and dNum2 substituted for decimal values in print statement
+- Concatenation used in print() method to print values of variables and String 
+  literals
+- Results of arithmetic also concatenated to the String
+
+STRUCTURE:
+Programming is about identifying the steps necessary to accomplish a task in a 
+logical, organized fashion. Notice that programs are not arranged haphazardly; 
+they develop a recognizable structure. Part of the internal structure is the use 
+of variables instead of values in arithmetic expressions.
+
+===================================================================================
+
+ROUND-OFF ERRORS
+----------------
+
+WHAT ARE ROUND-OFF ERRORS?
+Round-off errors happen when a computer rounds or truncates the double data type. 
+When working with doubles, the computer has a limitation on how many decimal 
+places it can store.
+
+THE PROBLEM:
+For numbers with a lot of precision or numbers that repeat indefinitely (like π), 
+this can become a problem. The computer needs to either round or truncate extra 
+decimal places. Rounding or truncating doesn't usually become an issue until the 
+program uses the number in calculations.
+
+EXAMPLE:
+If a programmer wants to add 0.10 + 0.10 + 0.10, they would expect the result to 
+be 0.30. However, the result in Java is NOT as expected:
+
+double roundOff = 0.10 + 0.10 + 0.10;
+System.out.println(roundOff);
+
+Output: 0.30000000000000004
+
+WHY?
+This error happens because of the way a computer rounds the binary numbers 
+representing each decimal number.
+
+MODERN SOLUTION:
+Modern 64-bit processors provide enough space to prevent most overflow and 
+round-off errors for everyday computing. These errors become an issue in complex 
+processing using very large or small numbers.
+
+===================================================================================
+
+EVALUATING EXPRESSIONS
+-----------------------
+
+Programs can easily consist of 100 or more lines of code. Many lines will be 
+arithmetic expressions. It is imperative that you use variables appropriately, 
+not only to facilitate making changes but also to improve the readability of 
+your programs.
+
+THREE REASONS TO CLEARLY NAME VARIABLES:
+
+1. MODIFICATION
+   If you need to modify your program long after you wrote it, trying to remember 
+   the purpose of a cryptic one- or two-letter variable name will be difficult. 
+   Frustrating to come back to a program later and have to re-analyze the code 
+   just to know what a variable does.
+
+2. DOCUMENTATION
+   If someone else has to read or modify your program after you move on to another 
+   job, meaningful variable names simplify the task by providing a form of 
+   internal documentation.
+
+3. PROFESSIONALISM
+   Your code is a reflection of your programming knowledge and ability. Programmers 
+   take pride not only in a program that runs flawlessly but also in code that 
+   looks good. Following Java's style conventions is a clear sign of 
+   professionalism.
+
+EXAMPLES OF POOR VARIABLE NAMES:
+
+int t = p1 + p2 + p3;
+int h = r + ot;
+
+Do you know what these variables represent, or what the expression is intended to 
+calculate?
+
+EXAMPLES OF GOOD VARIABLE NAMES:
+
+int totalPoints = testPoints1 + testPoints2 + testPoints3;
+int hoursWorked = regularHours + overtimeHours;
+
+With these more meaningful variable names, you can tell what each of these 
+variables represents, as well as what the statements are intended to calculate.
+
+BEST PRACTICE: Get into the habit of naming variables so there will be no doubt 
+about their intended purpose; you won't regret it.
+
+===================================================================================
+
+1.4.1 ASSIGNMENT STATEMENTS
+----------------------------
+
+DEFINITION:
+Assignment statements initialize or change the value stored in a variable using 
+the assignment operator =.
+
+STRUCTURE:
+An assignment statement always has a single variable on the left hand side. The 
+value of the expression (which can contain math operators and other variables) on 
+the right of the = sign is assigned to and stored in the variable on the left side.
+
+SYNTAX:
+variable = expression;
+
+Example: score = 10 * points + 5;
+
+READING ASSIGNMENT STATEMENTS:
+Instead of saying "equals" for the = in an assignment statement, say "gets" or 
+"is assigned" to remember that the variable gets or is assigned the value on the 
+right.
+
+In the example above: score is assigned the value of the expression 10 times 
+points (which is another variable) plus 5.
+
+COPYING VALUES:
+We can set one variable's value to a copy of the value of another variable like 
+y = x;. This won't change the value of the variable that you are copying from.
+
+EXAMPLE TRACE:
+
+public class Test2
+{
+  public static void main(String[] args)
+  {
+    int x = 3;
+    int y = 2;
+    System.out.println(x);    // prints 3
+    System.out.println(y);    // prints 2
+    x = y;
+    System.out.println(x);    // prints 2
+    System.out.println(y);    // prints 2
+    y = 5;
+    System.out.println(x);    // prints 2
+    System.out.println(y);    // prints 5
+  }
+}
+
+KEY POINT: When x = y is executed, x gets a copy of the value in y, but y 
+remains unchanged.
+
+===================================================================================
+
+USING EXPRESSIONS
+-----------------
+
+Writing syntactically correct arithmetic expressions is a fundamental programming 
+skill. The ability to read code is also important. In order to find errors, you 
+must be able to read and analyze source code, but you can also learn new 
+techniques by studying demo programs.
+
+STRATEGY: DESK CHECK
+One strategy is to conduct a desk check by printing a hard copy of the source 
+code, which you can spread out in front of you and make notes as needed.
+
+CODE REVIEW:
+
+Download the GradesV1.java file and save to the 01.05 Programming Expressions 
+project in the Mod01 Lessons folder.
+
+GRADESV1 PROGRAM:
+
+/**
+ * The purpose of this program is to  
+ * calculate the average of four grades
+ *  
+ * @author APCS Team
+ * @version 2025
+ */
+public class GradesV1
+{
+   public static void main(String[] args)
+   {
+      int test1 = 96;         //test score 1
+      int test2 = 78;         //test score 2
+      int test3 = 85;         //test score 3
+      int test4 = 87;         //test score 4
+      double average;         //average of four test scores
+      
+      //calculate the average grade and print the results
+      average = (test1 + test2 + test3 + test4) / 4.0;
+      System.out.println("Average Score: " + average);
+   }//end of main method
+}//end of class
+
+STRUCTURAL PATTERN:
+Always try to see the big picture before you worry about the details of a program. 
+Look for:
+- Impression of an outline with indented lines
+- Upper section of code containing asterisks (*)
+- Bottom section containing the executable code
+
+LINE-BY-LINE ANALYSIS:
+
+Line(s)  Purpose of Statement
+-------  ---------------------------------------------------------
+1-7      Comments, which are ignored by the computer
+8        Declares GradesV1 to be the name of the class
+9        Opening curly brace marking beginning of class (matches line 21)
+10       Header for main() method, where program execution begins
+11       Opening curly brace marking beginning of main() (matches line 20)
+12-15    Declare and initialize the int variables for the four test scores
+16       Declares a double variable for the average
+17       Comment indicating purpose of next section of code
+18       Arithmetic statement to calculate the average
+19       Print statement to concatenate a String literal with a variable
+20       Closing curly brace marking end of main() method (matches line 11)
+21       Closing curly brace marking end of class (matches line 9)
+
+IMPORTANT: Twenty-one lines of code to print one message on the screen! But now 
+you are ready to run it and understand how it works.
+
+===================================================================================
+
+DIVISION CONSIDERATIONS
+-----------------------
+
+Dividing numbers in Java can sometimes cause unintended results. Review the 
+following statements and output to understand the unexpected results from using 
+division.
+
+1. DIVISION WITH INTEGERS
+-------------------------
+
+int num1 = 10;
+int num2 = 2;
+int num3 = num1 / num2;
+System.out.println(num1 + "/" + num2 + "=" + num3);
+
+Output: 10/2=5
+
+When you divide an integer by an integer, the result is an integer.
+
+PROBLEM EXAMPLE:
+
+int num1 = 11;
+int num2 = 2;
+int num3 = num1 / num2;
+System.out.println(num1 + "/" + num2 + "=" + num3);
+
+Output: 11/2=5
+
+The output is still 5, even though 11 / 2 is actually 5.5!
+
+WHY?
+This happens because the variables are all declared as integers, and an integer 
+divided by an integer must be an integer. To comply with this, Java TRUNCATES the 
+output to an integer value.
+
+TRUNCATING VS. ROUNDING:
+Truncating is different than rounding. Truncating drops the decimal values 
+regardless of their value. That means if the value is 5.9, Java would still 
+evaluate it as 5.
+
+2. DIVISION WITH DOUBLES
+------------------------
+
+When you divide using two doubles, the result is a double value.
+
+double num1 = 11;
+double num2 = 2;
+double num3 = num1 / num2;
+System.out.println(num1 + "/" + num2 + "=" + num3);
+
+Output: 11.0/2.0=5.5
+
+3. DIVISION WITH INTEGERS AND DOUBLES (MIXED)
+----------------------------------------------
+
+If you mix division with integers and doubles, the result will be a double.
+
+int num1 = 11;
+double num2 = 2;
+double num3 = num1 / num2;
+System.out.println(num1 + "/" + num2 + "=" + num3);
+
+Output: 11/2.0=5.5
+
+IMPORTANT:
+Java will store the double value 5.5 in the variable num3 as long as num3 is 
+declared as a double. If num3 was declared as an integer, Java would give you an 
+error message. You would get the same error message if you tried to assign a 
+double value to an integer variable.
+
+===================================================================================
+
+ASSESSMENT INFORMATION
+----------------------
+POINTS: 10 Points
+TIME: 60 Minutes
+
+===================================================================================
+
+
+
+
+
+

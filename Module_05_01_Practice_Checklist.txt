@@ -1,0 +1,262 @@
+MODULE 5.01: DATA AND ARRAYS - PRACTICE CHECKLIST
+Complete these exercises in order!
+
+========================================
+SETUP
+========================================
+☐ Create folder: Mod05/Lessons/05.01 Data and Arrays
+☐ Download all demo files to this folder
+
+========================================
+PART 1: STRING ARRAYS (90 minutes recommended)
+========================================
+
+Exercise 1: InitializingStringArrays.java
+☐ Run the program and observe default values (null)
+☐ Answer these questions:
+   - What value does each index position contain before assignment?
+   - What happens if you change 10 to 9 in array declaration?
+   - What happens if you change <= to just <?
+   - What happens if you change 0 to 1 and 10 to 11?
+   - What statements would you change to increase array size to 100?
+   - What could you change to print only odd-numbered positions?
+   - What causes ArrayIndexOutOfBoundsException and how to fix it?
+
+Exercise 2: StringArrayDemoV1.java
+☐ Run program and observe direct assignment
+☐ Enter numbers 1-7 to see dwarf names
+☐ Modify: Change the Strings assigned to the array
+☐ Test: What happens if you try to assign an 8th or 9th dwarf?
+☐ Test: What happens if you remove quotes from around names?
+☐ Uncomment the direct initialization line and test
+☐ Compare both methods - which is more efficient?
+
+Exercise 3: StringArrayDemoV2.java
+☐ Run program and enter 7 dwarf names
+☐ Observe how user input populates the array
+☐ Modify: Change index variable name from n to x
+☐ Test: What happens if you try to assign numbers to String array?
+☐ Challenge: Modify to ask for 10 names instead of 7
+
+Exercise 4: StringArrayDemoV3.java
+☐ Make sure seven.txt file is in the same folder
+☐ Run program and observe file reading
+☐ Modify seven.txt: Add 3 more names
+☐ Fix the program to handle the new array size
+☐ Challenge: Use array.length property instead of hardcoding size
+
+========================================
+PART 2: NUMERIC ARRAYS (60 minutes recommended)
+========================================
+
+Exercise 5: InitializingNumericArrays.java
+☐ Run and observe default values (0 for int)
+☐ Convert array to hold double values
+☐ Predict: What will the initial values be?
+☐ Test your prediction
+
+Exercise 6: NumericArrayDemoV1.java
+☐ Run and observe direct assignment of integers
+☐ Uncomment the initialization line and test
+☐ Convert program to work with doubles
+☐ Test: What happens if you assign int to double array?
+☐ Test: What happens if you assign double to int array?
+
+Exercise 7: NumericArrayDemoV2.java
+☐ Run and enter 5 numeric values
+☐ Observe the output format
+☐ Change program to work with int instead of double
+☐ Test: Can you assign doubles to int array?
+☐ Challenge: Add validation to reject negative numbers
+
+Exercise 8: NumericArrayDemoV3.java
+☐ Make sure doubles.txt is in the same folder
+☐ Run program and observe file reading
+☐ Notice the two-pass approach (count first, then read)
+☐ Modify to read ints.txt instead
+☐ Challenge: Print the array in reverse order
+
+Exercise 9: NumericArrayDemoV4.java
+☐ Run and observe sum calculation with step-by-step display
+☐ Trace through the sum algorithm by hand
+☐ Study the min/max algorithms
+☐ Question: Why initialize min and max to array[0]?
+☐ Test: What happens if you initialize min = 0 instead?
+☐ Challenge: Add code to find the average
+
+========================================
+PART 3: FORMATTING OUTPUT (45 minutes recommended)
+========================================
+
+Exercise 10: FormattingStrings.java
+☐ Run the initial code (sections commented out)
+☐ Test lowercase %s vs uppercase %S
+☐ Uncomment section 1: Field width examples
+   - Observe right justification with %15s
+   - Observe left justification with %-15s
+☐ Uncomment section 2: Left justify examples
+☐ Uncomment section 3: Multiple arguments
+☐ Uncomment section 4: Practical examples
+☐ Experiment: Create your own formatted output
+
+Exercise 11: FormattingNumericValues.java
+☐ Run initial code (integers without field width)
+☐ Uncomment section 1: Integers with field width
+   - Observe right justification
+   - Note the + flag effect
+☐ Uncomment section 2: Integers with commas
+☐ Uncomment section 3: Multiple arguments in one statement
+☐ Uncomment section 4: Double values
+   - Understand width.precision format
+   - Test %f, %9f, %12.9f, %15.4f
+☐ Uncomment section 5: Mixed String and numeric values
+☐ Practice: Format a receipt with prices
+
+========================================
+PART 4: SPLIT METHOD (30 minutes recommended)
+========================================
+
+Exercise 12: Understanding split()
+☐ Create test program to split sentences
+☐ Test: "A quick brown fox jumps".split(" ")
+☐ Test: "red, blue, green".split(", ")
+☐ Test: "one:two:three".split(":")
+☐ Question: What happens with consecutive delimiters?
+
+Exercise 13: Reading CSV Files
+☐ Create colors.txt with: red, blue, purple, green
+☐ Write program to read and split the data
+☐ Store results in array
+☐ Print each color on separate line
+☐ Challenge: Count how many colors contain the letter 'e'
+
+========================================
+SELF-CHECK QUIZ
+========================================
+
+Test your understanding:
+
+1. What is the first index of an array?
+2. If an array has length 10, what is the last valid index?
+3. What is the default value for a String array element?
+4. What is the default value for an int array element?
+5. How do you get the length of an array named scores?
+6. What error occurs if you access arr[arr.length]?
+7. Can you change the size of an array after creation?
+8. Can an array hold both ints and doubles?
+9. What does printf("%10.2f", 3.14159) print?
+10. What does "data.csv".split(",") return?
+
+Answers:
+1. 0
+2. 9
+3. null
+4. 0
+5. scores.length (no parentheses!)
+6. ArrayIndexOutOfBoundsException
+7. No - arrays have fixed length
+8. No - all elements must be same type
+9.       3.14 (right justified in field of 10, 2 decimals)
+10. An array of Strings
+
+========================================
+PROGRAMMING CHALLENGES
+========================================
+
+Challenge 1: GRADEBOOK
+Create a program that:
+- Asks user for number of students
+- Creates array of that size
+- Reads student names from keyboard
+- Prints names in formatted table with numbers
+Expected output:
+    Student  1: Alice
+    Student  2: Bob
+    Student  3: Charlie
+
+Challenge 2: STATISTICS CALCULATOR
+Create a program that:
+- Reads numbers from a file
+- Calculates: sum, average, min, max
+- Formats output using printf()
+Expected output:
+    Count:   10
+    Sum:     550
+    Average: 55.00
+    Minimum: 12
+    Maximum: 95
+
+Challenge 3: NAME FORMATTER
+Create a program that:
+- Reads first and last names from file
+- Formats as "Last, First" in columns
+Expected output:
+    Smith       , John
+    Johnson     , Emily
+    Williams    , Michael
+
+Challenge 4: CSV PARSER
+Create a program that:
+- Reads a CSV file of student data: name,grade,score
+- Splits each line
+- Prints formatted table
+Expected input file:
+    Alice,A,95
+    Bob,B,87
+    Charlie,A,92
+Expected output:
+    Name         Grade  Score
+    Alice        A      95
+    Bob          B      87
+    Charlie      A      92
+
+========================================
+COMMON ERRORS TO DEBUG
+========================================
+
+Debug Exercise 1:
+    int[] nums = new int[5];
+    for(int i = 1; i <= 5; i++) {
+        nums[i] = i * 10;
+    }
+Problem: ?
+Solution: ?
+
+Debug Exercise 2:
+    String[] names = new String[3];
+    names = {"Alice", "Bob", "Charlie"};
+Problem: ?
+Solution: ?
+
+Debug Exercise 3:
+    int[] scores = {85, 92, 78, 95, 88};
+    int total = 0;
+    for(int i = 0; i <= scores.length(); i++) {
+        total += scores[i];
+    }
+Problem: ?
+Solution: ?
+
+Answers:
+1. Two errors: starts at 1 (should be 0), uses <= (should be <)
+2. Cannot reassign array after declaration. Use initialization syntax during declaration
+3. Two errors: length() should be length (no parentheses), uses <= (should be <)
+
+========================================
+READY TO MOVE ON?
+========================================
+
+Before proceeding to 5.02, make sure you can:
+✓ Declare and initialize arrays (String and numeric)
+✓ Access array elements using indices
+✓ Use array.length property
+✓ Traverse arrays with for loops
+✓ Assign values (direct, user input, file reading)
+✓ Calculate sum, min, max of array elements
+✓ Format output with printf()
+✓ Use split() to convert Strings to arrays
+✓ Avoid common errors (off by one, out of bounds)
+
+If you can do all of these, you're ready for 5.02: Traversing Arrays!
+
+========================================

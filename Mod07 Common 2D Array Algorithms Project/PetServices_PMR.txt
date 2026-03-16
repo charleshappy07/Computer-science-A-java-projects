@@ -1,0 +1,24 @@
+COMMON 2D ARRAY ALGORITHMS PROJECT - PMR (Programmer's Method of Reasoning)
+================================================================================
+
+WHAT WENT WELL:
+
+- Using the same 2D array for both row and column calculations by holding either the row or column constant and looping over the other dimension made the logic clear and avoided duplicate data
+- The calculateAverages() method following the RowCalculations and ColumnCalculations patterns from the lesson made the row-sum and column-sum logic straightforward
+- Storing results in serviceAverages and branchAverages arrays kept the code organized and made getHighestRatedService() and getHighestRatedBranch() simple (just find max index, then return the name)
+- System.out.printf() with %-18s for left-aligned labels and %.1f for one-decimal averages created clean, aligned output that matched the expected format
+- Casting to (double) when dividing (e.g., (double) sum / ratings.length) ensured accurate decimal averages instead of integer division
+
+WHAT I STRUGGLED WITH:
+
+- Remembering that row index = services and column index = branches (and which loop variable was which) so the averages matched the right labels
+- Getting the printf() column widths right (e.g., %-18s vs %-12s) so the ratings table and the averages section lined up neatly on the first try
+- Making sure calculateAverages() was called before displayRatings() and the getters so the average arrays were actually filled
+- Keeping straight when to use ratings.length (rows) vs ratings[0].length (columns) in the nested loops
+
+WHAT I WOULD DO DIFFERENTLY:
+
+- Add validation that each rating is between 1 and 5 (and maybe handle empty or mismatched array sizes) before doing any calculations
+- Consider a method like getLowestRatedBranch() or getLowestRatedService() to show which branch or service needs improvement
+- Test with different data (e.g., fewer branches or a tie for highest) to make sure the max-index logic and output still work
+- Maybe split displayRatings() into smaller methods (e.g., printTable(), printAverages(), printSummary()) to make the code easier to read and change later

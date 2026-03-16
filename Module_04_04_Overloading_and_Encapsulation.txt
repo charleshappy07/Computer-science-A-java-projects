@@ -1,0 +1,401 @@
+Module 04.04: Overloading and Encapsulation
+============================================
+AP Computer Science A - Object-Oriented Programming
+
+OVERLOADING
+-----------
+Definition: Using the SAME NAME for multiple methods or constructors
+            in the SAME CLASS.
+
+Why Overload?
+- One class can handle multiple situations
+- Simpler than remembering many different method names
+- Java selects the correct version based on arguments
+
+Rule: Overloaded methods must have DIFFERENT SIGNATURES
+      (different parameter types, order, or number)
+
+
+OVERLOADING EXAMPLE - sum2num()
+-------------------------------
+Four versions of the same method with different signatures:
+
+    public static int sum2num(int a, int b)
+    {
+        return a + b;
+    }
+
+    public static double sum2num(double a, double b)
+    {
+        return a + b;
+    }
+
+    public static double sum2num(double a, int b)
+    {
+        return a + b;
+    }
+
+    public static double sum2num(int a, double b)
+    {
+        return a + b;
+    }
+
+Calling overloaded methods:
+    System.out.println(sum2num(4, 5));       // Calls int, int version
+    System.out.println(sum2num(4.0, 5.0));   // Calls double, double version
+    System.out.println(sum2num(4.0, 5));     // Calls double, int version
+    System.out.println(sum2num(4, 5.0));     // Calls int, double version
+
+Real-world example: PrintStream class has 10 println() methods!
+
+
+OVERLOADING vs OVERRIDING
+-------------------------
+OVERLOADING:
+- Same method NAME, DIFFERENT parameters
+- Methods are in the SAME class
+- Example: multiple calcRectArea() methods
+
+OVERRIDING:
+- Same method signature (name AND parameters)
+- Methods are in DIFFERENT classes (inheritance)
+- Will learn more in later modules
+
+
+OVERLOADED METHODS EXAMPLE
+--------------------------
+    class OverloadedMethodsV1
+    {
+        public OverloadedMethodsV1()
+        {
+        }
+
+        // Two int parameters
+        public int calcRectArea(int s1, int s2)
+        {
+            return s1 * s2;
+        }
+
+        // Two double parameters
+        public double calcRectArea(double s1, double s2)
+        {
+            return s1 * s2;
+        }
+
+        // One int parameter (square)
+        public int calcRectArea(int s1)
+        {
+            return (int)Math.pow(s1, 2);
+        }
+    }
+
+Usage:
+    OverloadedMethodsV1 overload = new OverloadedMethodsV1();
+    overload.calcRectArea(4.75, 15.5);  // Uses double, double
+    overload.calcRectArea(9);            // Uses int (square)
+    overload.calcRectArea(4, 15);        // Uses int, int
+
+
+DATA ENCAPSULATION
+------------------
+Definition: Keeping data PRIVATE inside a class.
+- Data (instance variables) and code (methods) wrapped together
+- Instance variables are PRIVATE
+- Only the class itself can access its private data
+- Other classes interact through PUBLIC methods
+
+Real-world example: Venmo can request money transfer but
+                    CANNOT see your bank balance!
+
+
+ENCAPSULATION EXAMPLE - MoneyTransfer
+-------------------------------------
+    public class MoneyTransfer
+    {
+        private double myBalance;          // PRIVATE - hidden
+        private String myAccountNumber;
+        private double myTransferAmount;
+
+        public MoneyTransfer(String accountNumber, double transferAmount)
+        {
+            myBalance = 0.0;
+            myAccountNumber = accountNumber;
+            myTransferAmount = transferAmount;
+        }
+
+        private double getBalance()        // PRIVATE - only this class uses
+        {
+            // Gets balance from banking system
+        }
+
+        public void requestTransfer()      // PUBLIC - other classes can call
+        {
+            myBalance = getBalance();
+            if (myBalance > myTransferAmount)
+            {
+                processTransfer(myTransferAmount);
+                System.out.println("Transfer authorized");
+            }
+            else
+            {
+                System.out.println("Transfer not authorized");
+            }
+        }
+
+        private void processTransfer(double transferAmount)  // PRIVATE
+        {
+            // Withdraws money
+        }
+    }
+
+Key Points:
+- myBalance is NEVER accessible to client class
+- getBalance() and processTransfer() are PRIVATE
+- Only requestTransfer() is PUBLIC (callable from outside)
+
+
+ACCESSORS AND MUTATORS (Getters and Setters)
+--------------------------------------------
+Used to ACCESS or MODIFY private instance variables.
+
+ACCESSOR (Getter):
+- RETURNS the value of an instance variable
+- Has a RETURN TYPE (not void)
+- Takes NO parameters
+- Naming convention: getVariableName()
+
+MUTATOR (Setter):
+- CHANGES the value of an instance variable
+- Return type is VOID
+- Takes ONE parameter (the new value)
+- Naming convention: setVariableName(newValue)
+
+
+ACCESSOR (GETTER) TEMPLATE
+--------------------------
+    public typeOfVar getVarName()
+    {
+        return varName;
+    }
+
+Example:
+    private String name;
+
+    public String getName()
+    {
+        return name;
+    }
+
+
+MUTATOR (SETTER) TEMPLATE
+-------------------------
+    public void setVarName(typeOfVar newValue)
+    {
+        varName = newValue;
+    }
+
+Example:
+    private String name;
+
+    public void setName(String newName)
+    {
+        name = newName;
+    }
+
+
+GETTERS vs SETTERS COMPARISON
+-----------------------------
+| Feature      | Getter (Accessor)     | Setter (Mutator)      |
+|--------------|-----------------------|-----------------------|
+| Return Type  | Same as variable type | void                  |
+| Parameters   | None                  | One (new value)       |
+| Purpose      | Returns value         | Changes value         |
+| Example      | getName()             | setName("Alice")      |
+
+
+COMPLETE CLASS ANATOMY
+----------------------
+    public class ClassName
+    {
+        // 1. PRIVATE INSTANCE VARIABLES
+        private String myName;
+        private int myAge;
+
+        // 2. CONSTRUCTORS (can be overloaded)
+        public ClassName()  // Default
+        {
+            myName = "";
+            myAge = 0;
+        }
+
+        public ClassName(String name, int age)  // Parameterized
+        {
+            myName = name;
+            myAge = age;
+        }
+
+        // 3. ACCESSOR (GETTER) METHODS
+        public String getName()
+        {
+            return myName;
+        }
+
+        public int getAge()
+        {
+            return myAge;
+        }
+
+        // 4. MUTATOR (SETTER) METHODS
+        public void setName(String name)
+        {
+            myName = name;
+        }
+
+        public void setAge(int age)
+        {
+            myAge = age;
+        }
+
+        // 5. OTHER METHODS
+        public void printInfo()
+        {
+            System.out.println(myName + " is " + myAge);
+        }
+    }
+
+
+PLANETV7 EXAMPLE
+----------------
+    public class PlanetV7
+    {
+        private String n;
+        private double d;
+
+        // One parameter constructor
+        public PlanetV7(String name)
+        {
+            n = name;
+            d = 0.0;
+        }
+
+        // Two parameter constructor (OVERLOADED)
+        public PlanetV7(String name, double diam)
+        {
+            n = name;
+            d = diam;
+        }
+
+        // Getter methods
+        public String getName() { return n; }
+        public double getDiam() { return d; }
+
+        // Setter methods
+        public void setName(String name) { n = name; }
+        public void setDiam(double diam) { d = diam; }
+
+        // Calculate radius (no parameter)
+        public double calcRadius()
+        {
+            return d / 2.0;
+        }
+
+        // Calculate radius (OVERLOADED - with parameter)
+        public double calcRadius(int d)
+        {
+            return d / 2.0;
+        }
+
+        // toString method
+        public String toString()
+        {
+            return "Planet: " + n + " Diameter: " + d;
+        }
+    }
+
+
+USING MULTIPLE CLASSES
+----------------------
+Best practice: Separate implementation class from tester class.
+
+IMPLEMENTATION CLASS:
+- Contains instance variables, constructors, methods
+- Reusable with no modification
+- No main() method
+
+TESTER CLASS (Client Class):
+- Contains main() method
+- Creates objects and calls methods
+- Application-specific code
+
+Benefits:
+- Code reusability
+- Portability
+- Clean separation of concerns
+
+
+MAKING MULTIPLE OBJECTS
+-----------------------
+Each object has its OWN copy of instance variables.
+
+Example - Three Person objects:
+    Person person1 = new Person("Paula", 16, "blue", "brown", 65);
+    Person person2 = new Person("Randy", 18, "brown", "black", 73);
+    Person person3 = new Person("Simon", 17, "green", "brown", 71);
+
+Each object's data is SEPARATE and PRIVATE:
++------------------+------------------+------------------+
+|     person1      |     person2      |     person3      |
++------------------+------------------+------------------+
+| myName = "Paula" | myName = "Randy" | myName = "Simon" |
+| myAge = 16       | myAge = 18       | myAge = 17       |
+| myEyeColor="blue"| myEyeColor="brwn"| myEyeColor="grn" |
+| myHairColor="brn"| myHairColor="blk"| myHairColor="brn"|
+| myHeight = 65    | myHeight = 73    | myHeight = 71    |
++------------------+------------------+------------------+
+
+Calling methods on each object:
+    String name1 = person1.getName();        // "Paula"
+    String hair2 = person2.getHairColor();   // "black"
+    int year3 = person3.calculateYearBorn(); // Uses person3's age
+
+
+toString() METHOD
+-----------------
+- Every class automatically has a toString() method
+- Override it to customize how object prints
+- Called automatically when printing an object
+
+Example:
+    public String toString()
+    {
+        return "Planet: " + n + " Diameter: " + d;
+    }
+
+Usage:
+    PlanetV7 planet1 = new PlanetV7("Jupiter");
+    System.out.println(planet1);  // Automatically calls toString()
+    // Output: Planet: Jupiter Diameter: 0.0
+
+
+KEY VOCABULARY
+--------------
+- Overloading: Same name, different parameters (same class)
+- Overriding: Same signature, different classes (inheritance)
+- Encapsulation: Hiding data inside a class (private)
+- Accessor (Getter): Method that returns instance variable value
+- Mutator (Setter): Method that changes instance variable value
+- Tester Class: Contains main() and tests the implementation class
+- toString(): Method that returns String representation of object
+
+
+AP EXAM SUMMARY (3.5)
+---------------------
+- void method: Does not return a value
+- non-void method: Returns a single value
+- return statement: Returns value and exits method
+- Accessor (getter): Returns copy of instance variable (non-void)
+- Mutator (setter): Changes instance variable value (usually void)
+- All code after return statement is never executed
+
+
+

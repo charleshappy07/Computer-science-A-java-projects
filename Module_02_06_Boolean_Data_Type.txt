@@ -1,0 +1,496 @@
+Module 2.06 - Boolean Data Type
+================================
+
+BOOLEAN DATA TYPE
+-----------------
+
+INTRODUCTION:
+Java has eight primitive data types, two of which should be familiar to you: int 
+and double. These two primitive data types, along with String objects, enable you 
+to write simple programs to process numeric and alphanumeric data.
+
+LOGICAL DATA:
+However, computers also use logical data to make decisions in programs. This data 
+type is called BOOLEAN.
+
+THE BOOLEAN DATA TYPE:
+The Boolean data type has two values: TRUE or FALSE. Programmers use Booleans to 
+represent the truth values of expressions.
+
+EXAMPLE:
+
+public static void main(String[] args)
+{
+   boolean a = (1 < 5);
+   System.out.println("1 < 5 is: " + a);
+   
+   boolean b = (5 < 1);
+   System.out.println("5 < 1 is: " + b);
+}
+
+OUTPUT:
+1 < 5 is: true
+5 < 1 is: false
+
+CODE EXPLANATION:
+This code segment evaluates if an expression is true or false.
+
+LINE 3:
+A variable is declared named a as type boolean. A boolean data type can only have 
+a value of true or false. The evaluation of the expression 1 < 5 is then assigned 
+to a. Java will evaluate if this expression is true or false. Since 1 is less than 
+5, Java assigns the variable a to true.
+
+LINE 5:
+Java evaluates if 5 < 1 is true or false. Since 5 is not less than 1, it assigns 
+the variable named b to false.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 2.2: Boolean Expressions
+- 2.2.1: Testing Equality (==)
+- 2.2.2: Relational Operators (<, >)
+- 2.2.3: Testing with remainder (%)
+
+===================================================================================
+
+2.2 BOOLEAN EXPRESSIONS
+-----------------------
+
+TIME: 45 minutes
+
+2.2.1 TESTING EQUALITY (==)
+----------------------------
+
+The relational operators == and != (not equal) can be used to compare values. 
+They return true or false boolean values.
+
+IMPORTANT NOTE:
+One = sign changes the value of a variable. Two == equal signs are used to test 
+if a variable holds a certain value, WITHOUT changing its value!
+
+COMPARING PRIMITIVE TYPES:
+The == operator is used with primitive types like int.
+
+COMPARING REFERENCE TYPES:
+We can also use == or != to test if two reference values, like Turtle and String 
+objects, refer to the same object.
+
+EXAMPLE - TURTLE OBJECTS:
+If we are creating two separate Turtle objects called juan and mia, they do not 
+refer to same object or turtle. Then, we create a reference variable called friend 
+that is set to mia. The turtle mia will have two ways (references or aliases) to 
+name her – she's both mia and friend, and these variables refer to the same object 
+(same Turtle) in memory. If two reference variables refer to the same object, the 
+test with == will return true.
+
+2.2.2 RELATIONAL OPERATORS (<, >)
+----------------------------------
+
+The relational operators below are used to compare numeric values or arithmetic 
+expressions. Although some programming languages allow using relational operators 
+like < to compare strings, Java only uses these operators for numbers, and uses 
+the methods compareTo and equals for comparing String values.
+
+RELATIONAL OPERATORS:
+- < Less Than
+- > Greater Than
+- <= Less than or equal to
+- >= Greater than or equal to
+- == Equals
+- != Does not equal
+
+REMEMBERING < AND >:
+If you have trouble telling < and > apart, think of < and > as arrows where the 
+pointy end should point to the smaller value.
+
+- If < (less than) points towards a smaller number on the left, then it evaluates 
+  to true
+- A > (greater than) expression will be true only if the smaller number is on the 
+  right hand side
+
+ALTERNATIVE MNEMONIC:
+Or maybe you prefer the "hungry alligator" mnemonic – think of < and > as the 
+mouths of hungry alligators which always want to eat the bigger number; a < or > 
+expression is only true if the alligator is in fact about to eat the bigger number.
+
+REMEMBERING <= AND >=:
+To remember the correct order of the two characters in <= and >=, just write them 
+in the same order you would say them in English: "less than or equal to" not 
+"equal to or less than".
+
+2.2.3 TESTING WITH REMAINDER (%)
+---------------------------------
+
+The remainder operator (%) is very useful in coding. The following Boolean 
+expressions can be used to test whether a number is even or odd by seeing if there 
+is a remainder when it is divided by 2 or if it is divisible by another number:
+
+//Test if a number is even by seeing if the remainder is 0 when divided by 2
+(number % 2 == 0)
+
+//Test if a number is odd by seeing if there is a remainder when divided by 2
+(number % 2 != 0)
+
+//Test if a number is a multiple of x (or divisible by x with no remainder)
+(number % x == 0)
+
+===================================================================================
+
+RELATIONAL OPERATORS
+--------------------
+
+HOW WOULD PROGRAMMERS USE BOOLEANS?
+Programmers use Boolean expressions to determine whether a statement is true or 
+false. True or false values can direct a program to execute specific code or to 
+execute the same code multiple times.
+
+REAL-WORLD EXAMPLE:
+Many websites ask users if they are 13 or older before creating a new account. 
+The question "Are you 13 or older?" has only two possible answers: true or false. 
+Once the website has determined that the user is 13 or older, the user can 
+continue with the rest of the registration process.
+
+JAVA RELATIONAL OPERATORS:
+Java evaluates Boolean expressions as true or false using the following relational 
+operators.
+
+RELATIONAL OPERATOR TABLE:
+
+Operator | Description           | Definition
+---------|----------------------|--------------------------------------------
+==       | Equal to             | a == b
+         |                      | Evaluates if the value of a is equal to b
+         |                      | 5 == 5 : Evaluates to true
+         |                      | 5 == 6 : Evaluates to false
+         |                      |
+!=       | Not equal to         | a != b
+         |                      | Evaluates if the value of a is not equal to b
+         |                      | 5 != 5 : Evaluates to false
+         |                      | 5 != 6 : Evaluates to true
+         |                      |
+>        | Greater than         | a > b
+         |                      | Evaluates if the value of a is greater than b
+         |                      | 5 > 4 : Evaluates to true
+         |                      | 5 > 6 : Evaluates to false
+         |                      | 5 > 5 : Evaluates to false
+         |                      |
+<        | Less than            | a < b
+         |                      | Evaluates if the value of a is less than b
+         |                      | 5 < 4 : Evaluates to false
+         |                      | 5 < 6 : Evaluates to true
+         |                      | 5 < 5 : Evaluates to false
+         |                      |
+>=       | Greater than or      | a >= b
+         | equal to             | Evaluates if a is greater than or equal to b
+         |                      | 5 >= 4 : Evaluates to true
+         |                      | 5 >= 6 : Evaluates to false
+         |                      | 5 >= 5 : Evaluates to true
+         |                      |
+<=       | Less than or         | a <= b
+         | equal to             | Evaluates if a is less than or equal to b
+         |                      | 5 <= 4 : Evaluates to false
+         |                      | 5 <= 6 : Evaluates to true
+         |                      | 5 <= 5 : Evaluates to true
+
+IMPORTANT: Notice that the equal to operator is represented by == instead of =.
+
+THE = OPERATOR (ASSIGNMENT):
+The = operator in programming is an assignment operator; it assigns a value to a 
+variable.
+
+THE == OPERATOR (COMPARISON):
+The == operator is a comparison operator. It compares the value of the first 
+operand to the second operand.
+
+EXAMPLES:
+a = 5   // The = operator assigns the value 5 to the variable a
+a == b  // The == operator evaluates if the value of a equals the value of b
+
+===================================================================================
+
+PRIMITIVE AND REFERENCE COMPARISONS
+------------------------------------
+
+PRIMITIVE COMPARISONS:
+Comparison operators likely seem straightforward with primitive types, like in the 
+code below:
+
+int a = 5;
+int b = 5;
+double c = 5.5;
+System.out.println("a == b is " + (a == b));
+System.out.println("a == c is " + (a == c));
+
+OUTPUT:
+a == b is true
+a == c is false
+
+EXPLANATION:
+When Java compares a and b, it compares 5 to 5, which is true. Or when Java 
+compares a to c, it compares 5 to 5.5, which is false. When Java compares 
+primitive data types, it compares the VALUES.
+
+REFERENCE COMPARISONS:
+However, things are a little different when comparing reference data types. Review 
+the code and its output below for an example of comparing two String objects:
+
+String word1 = new String("Hello");
+String word2 = new String("Hello");
+System.out.println("word1 == word2 is " + (word1 == word2));
+
+CREATING STRING OBJECTS:
+This code creates String objects. Previously, you learned that when you declare 
+String literals, Java automatically creates the object for you. However, you can 
+also explicitly create String objects. The syntax is similar to when you created 
+the Scanner objects. In this case, the code creates two instances of the String 
+class, word1 and word2, and both are created with the String content "Hello."
+
+OUTPUT:
+word1 == word2 is false
+
+SURPRISING RESULT:
+Does it surprise you that the two objects, word1 and word2, even though they were 
+created the exact same way, are not equal?
+
+WHY THEY ARE NOT EQUAL:
+They are not equal because, with objects, the == and != operators compare the 
+object REFERENCES, not VALUES, as they do with primitive data types. When these 
+objects were created, Java created two separate references in the computer's 
+memory, one for each object. When it compares them, it compares the reference 
+locations of where the objects are located in memory. Since they are in different 
+locations, they do not match, which is evaluated as false.
+
+AN IMPORTANT NOTE ABOUT STRING LITERALS:
+Even though String literals create objects, Java handles them a little differently, 
+which can give you some unexpected results if you try to use the == or != 
+operators. Consider the code and its output below:
+
+String word3 = "Hello!";
+String word4 = "Hello!";
+System.out.println("word3 == word4 is " + (word3 == word4));
+
+OUTPUT:
+word3 == word4 is true
+
+WHY THIS SEEMS CONFUSING:
+This output may seem nonsensical at first. You know that String literals are 
+objects, and word3 and word4 are separate objects. You also just learned that Java 
+compares the object references, not values. So why does Java evaluate the String 
+literals as being equal?
+
+THE EXPLANATION - STRING POOL:
+The reason has to do with how Java handles String literals in memory. String 
+literals are an exception to how Java treats objects because they are frequently 
+used in programming. Java creates a STRING POOL in memory to optimize space by 
+reusing String literal object locations. In this case, Java will reuse the 
+reference location of word3 and assign it to word4 because it has the same String 
+content of "Hello!". Because both these objects reference the same location, they 
+are evaluated as equal.
+
+IMPORTANT: It is best practice NOT to use the == or the != operators to compare 
+String literals. Throughout this course, you will learn how to compare String 
+literals more accurately.
+
+===================================================================================
+
+BOOLEAN PRACTICE
+----------------
+
+Now it's your turn to practice with Booleans!
+
+YOUR TURN:
+
+1. Create a project called "02.06 Booleans" in the Mod02 Lesson folder
+2. Download GPAV1.java to the newly created project
+3. Follow the directions below to analyze the GPAV1 class in detail
+
+THE GPAV1 CLASS:
+The GPAV1 class is a program designed to calculate the GPA of a student and 
+determine eligibility to participate in extracurricular activities.
+
+FLOWCHART DESCRIPTION:
+1. Start
+2. Prompt for grades
+3. Assign values to grade variables
+4. Calculate average
+5. Decision: average >= 2.0?
+   - True → isEligible = true
+   - False → isEligible = false
+6. Print GPA
+7. Print eligibility (T or F)
+8. End
+
+PSEUDOCODE:
+- Prompt input of five numeric grades
+- Assign grades to five integer variables
+- Calculate the average grade
+- Determine if average >= 2.0
+  - True → isEligible = true
+  - False → isEligible = false
+- Print the GPA
+- Print the eligibility status
+
+GPAV1 PROGRAM:
+
+/**
+ * This program illustrates the use of a boolean expression
+ * to determine whether a player is eligible for competition.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class GPAV1
+{
+    public static void main(String[] args)
+    {
+        Scanner in = new Scanner(System.in);
+        
+        System.out.println("GPA Calculator");
+        System.out.println();
+        System.out.println("Enter 5 grades separated by a space (e.g. 4 3 2 1 4)): ");
+        
+        int grade1 = in.nextInt();
+        int grade2 = in.nextInt();
+        int grade3 = in.nextInt();
+        int grade4 = in.nextInt();
+        int grade5 = in.nextInt();
+        
+        double average = (grade1 + grade2 + grade3 + grade4 + grade5)/5.0;
+        
+        boolean isEligible = average >= 2.0;  //this is a boolean expression
+                                              //which evaluates to true or false
+        
+        System.out.println("GPA: " + average);
+        System.out.println("Eligible: " + isEligible);
+    }
+}
+
+ANALYSIS TASKS:
+- Examine the flowchart and pseudocode and compare them to the source code
+- Notice the overall organization of the GPAV1 class, including the use of 
+  indentation and white space to help with readability
+- Can you identify the sections that deal with input, processing, and output?
+- Run the program. Did it behave as you expected?
+
+===================================================================================
+
+LINE-BY-LINE ANALYSIS OF GPAV1
+-------------------------------
+
+Study the following line-by-line analysis of the source code. Make sure you 
+understand the purpose and syntax of each line in the program. Pay close attention 
+to the boolean variable and expression.
+
+import java.util.Scanner;
+PURPOSE: Imports Scanner class from the java.util package, making its methods 
+available
+
+public class GPAV1
+PURPOSE: Declares name of the class to be GPAV1
+
+{
+  public static void main(String[] args)
+  {
+PURPOSE: Declares and begins main() method
+
+    Scanner in = new Scanner(System.in);
+PURPOSE: Creates a new Scanner class object named in to be used with input methods
+
+    System.out.println("GPA Calculator");
+PURPOSE: Prints a String literal as the heading for the output
+
+    System.out.println();
+PURPOSE: Prints a blank line to improve readability
+
+    System.out.println("Enter 5 grades separated by a space (4 3 2 1 4)): ");
+PURPOSE: Prompts the user to enter five grades as integers
+
+    int grade1 = in.nextInt();
+PURPOSE: Reads the user's integer input and assigns the first token to grade1
+
+    int grade2 = in.nextInt();
+    int grade3 = in.nextInt();
+    int grade4 = in.nextInt();
+    int grade5 = in.nextInt();
+PURPOSE: Continues reading user input and assigning each token to the declared 
+integer variables
+
+    double average = (grade1 + grade2 + grade3 + grade4 + grade5)/5.0;
+PURPOSE: Calculates the average of the five grades and assigns the double value 
+to average
+NOTE: Remember, an integer divided by a double will produce a double value
+
+    boolean isEligible = average >= 2.0;
+PURPOSE: Declares a boolean variable called isEligible and will be assigned the 
+result of the Boolean expression, which will evaluate to true or false
+EXPLANATION: If average is greater than or equal to 2.0, true is assigned; 
+otherwise false is assigned
+
+    System.out.println("GPA: " + average);
+PURPOSE: Prints result of concatenating the String literal and the value of the 
+average variable
+
+    System.out.println("Eligible: " + isEligible);
+PURPOSE: Prints result of concatenating the String literal and the value of the 
+isEligible variable
+
+  }
+}
+PURPOSE: Curly brace indicating the end of the main() method and another 
+indicating the end of the class
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. BOOLEAN DATA TYPE
+   - Has only two values: true or false
+   - Used for logical decisions in programs
+   - Primitive data type in Java
+
+2. RELATIONAL OPERATORS
+   - == (equal to)
+   - != (not equal to)
+   - > (greater than)
+   - < (less than)
+   - >= (greater than or equal to)
+   - <= (less than or equal to)
+
+3. ASSIGNMENT VS. COMPARISON
+   - = is assignment (assigns a value)
+   - == is comparison (tests equality)
+
+4. PRIMITIVE COMPARISONS
+   - Compare actual values
+   - int, double, etc.
+
+5. REFERENCE COMPARISONS
+   - Compare memory locations (references)
+   - Not values!
+   - String objects use references
+
+6. STRING POOL
+   - Java optimizes String literals
+   - Reuses memory locations for identical String literals
+   - This is why == sometimes works with String literals
+
+7. BEST PRACTICE
+   - DO NOT use == or != to compare String objects
+   - Use .equals() method instead (learned later)
+
+8. MODULUS FOR TESTING
+   - (number % 2 == 0) tests if even
+   - (number % 2 != 0) tests if odd
+   - (number % x == 0) tests if divisible by x
+
+===================================================================================
+
+
+
+
+
+

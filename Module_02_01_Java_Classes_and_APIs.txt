@@ -1,0 +1,604 @@
+Module 2.01 - Java Classes and APIs
+===================================
+
+JAVA CLASSES AND APIs
+---------------------
+
+STARTLING FACT:
+Programmers rarely write an entire program from scratch! Instead, they take 
+advantage of freely available code written by others that has been verified to 
+perform a needed task without error.
+
+Over the years, countless Java programmers have contributed code for others to 
+use. There is so much code already out there that no single programmer could ever 
+hope to use all of what is available!
+
+THE JAVA API:
+The Java API (application programming interface) is the ultimate source of 
+information for Java programmers. There you will find documentation for all Java 
+classes, and it's free.
+
+ORGANIZATION:
+The Java API is organized by PACKAGES that contain related classes.
+
+The standard java.lang.* package contains fundamental classes that are necessary 
+in every Java program. These classes are automatically made available every time 
+Java is loaded.
+
+If you need classes in other packages, they must be IMPORTED.
+
+When you need to know detailed information about a member of a class, turn to the 
+Java API for help.
+
+===================================================================================
+
+UNDERSTANDING THE JAVA API HOME PAGE
+-------------------------------------
+
+The Java API can be initially confusing due to its size; however, the documentation 
+is laid out like a web page, to make it easier to navigate around the site.
+
+The API is organized into frames for easy navigation.
+
+===================================================================================
+
+UNDERSTANDING THE CLASS PAGE
+-----------------------------
+
+A Class page provides all of the essential information you need to know about 
+members of the class.
+
+CLASS PAGES ARE ORGANIZED INTO THREE BASIC TYPES OF INFORMATION:
+1. A general discussion of technical aspects of the class
+2. Summary tables
+3. Detail tables
+
+CLASSES CONTAIN A VARIETY OF MEMBERS:
+The most important at this point are:
+
+1. FIELDS
+   - Generally class constants
+
+2. METHODS
+   - Contain prewritten, verified code for completing tasks
+
+3. CONSTRUCTORS
+   - Create objects that give you access to the methods of a class
+
+FINDING INFORMATION:
+Information about any fields, constructors, or methods of a class can be found in 
+Summary and Detail tables.
+
+- The SUMMARY TABLE is useful when you need an overview, or to refresh your memory 
+  about a class member you may have used before.
+
+- The DETAIL TABLE is where you should start the first time you use a member of a 
+  class.
+
+===================================================================================
+
+ACCESSING AND NAVIGATING THE JAVA API
+--------------------------------------
+
+APIs ARE NOT LIMITED TO JAVA!
+Almost any software or hardware has its own API, or software development kit (SDK). 
+For example:
+- Google Maps API
+- iTunes API
+
+Software developers always start with code that is available. Programmers quickly 
+learn that it saves time to use or modify what is already available rather than 
+spend time re-inventing the wheel.
+
+YOUR TURN:
+
+Verify that the link to the Java API from within BlueJ works correctly:
+1. In BlueJ, select the Help menu
+2. Choose the Java Class Libraries menu option
+3. The Java API Specifications should appear
+
+You may also want to save a link to the Java API in your web browser.
+
+NAVIGATION TIPS:
+- Menu options at the top allow you to select different ways to view the Java API
+- Scroll up and down in each of the three frames to gain a sense of the amount of 
+  documentation available
+- Click on several of the links within each frame to see the depth of the Java API
+- Be sure to scan through the java.lang, java.util, and java.io packages briefly
+
+===================================================================================
+
+READING API DOCUMENTATION
+--------------------------
+
+Once you have an overview of the documentation, make your way back to the home 
+page of the Java API website.
+
+THE BIG PICTURE:
+Most of the prewritten code you will use is contained in THREE PACKAGES of the 
+Java API:
+
+1. java.lang
+   - Provides classes that are fundamental to the design of the Java programming 
+     language
+
+2. java.util
+   - Contains the collections framework, legacy collection classes, event model, 
+     date and time facilities, internationalization, and miscellaneous utility 
+     classes
+
+3. java.io
+   - Provides for system input and output through data streams, serialization, 
+     and the file system
+
+YOUR TURN - EXPLORING THE STRING CLASS:
+
+1. Scroll down in the packages frame and select the java.lang option
+2. The bottom left frame will list all of the classes, interfaces, and exceptions 
+   in the selected package (java.lang)
+3. Scroll down in the class frame (bottom left) and select the String class
+4. The main window should change and provide detailed documentation about the 
+   String class
+5. As you scroll down the main window, notice all of the String methods available 
+   and that the information is split into two sections: Summary and Detail
+6. Scroll down in the main window until you reach the Method Summary table where 
+   each String class method is briefly described, one method per row
+7. Note that the methods are listed in alphabetical order
+8. Find the length() method before moving on
+
+METHOD SUMMARY EXAMPLE - length():
+
+Modifier and Type  |  Method and Description
+-------------------|--------------------------------------------------
+int                |  length()
+                   |  Returns the length of this string.
+
+FOUR PIECES OF INFORMATION TO NOTICE:
+
+1. Every method has a NAME (e.g. length())
+   - It will be a link to the details for that method
+
+2. The SUMMARY under the name indicates that the length() method returns the 
+   length of a String
+
+3. Any information in PARENTHESES indicates how many parameters the method takes 
+   and the parameter's type
+
+4. The word "int" on the LEFT SIDE of the vertical line indicates that when the 
+   length() method is called, it will return an integer to the statement that 
+   called it
+
+METHOD DETAIL EXAMPLE:
+
+length
+public int length()
+
+Returns the length of this string. The length is equal to the number of Unicode 
+code units in the string.
+
+Specified by:
+length in interface CharSequence
+
+Returns:
+the length of the sequence of characters represented by this object.
+
+The information supplied in the Method Detail table should be sufficient to use a 
+method in a program. In this case, you can read that the length() method will 
+return a number of Unicode code units. You can think of a Unicode code unit as a 
+letter, number, symbol, or space in a String.
+
+CODE EXAMPLE:
+
+int phraseLength = 0;
+String phrase = "Hello, Virtual World!";
+phraseLength = phrase.length();
+System.out.print("The length of \"" + phrase);
+System.out.println("\" is " + phraseLength + ".");
+
+OUTPUT:
+The length of "Hello, Virtual World!" is 21.
+
+VIEW THE COURSE API:
+The Java API is huge! Hundreds of classes and thousands of methods are at your 
+disposal. Don't worry; the AP Computer Science exam tests a small subset of the 
+Java language. To assist you, an API has been provided within the course. It is 
+much smaller than the full Java API and focuses on the classes and methods you 
+are likely to need for your projects.
+
+===================================================================================
+
+THE MATH CLASS
+--------------
+
+MATHEMATICAL FUNCTION EXAMPLE:
+If you saw the following in a math textbook:
+f(x) = x^n where x = 2 and n = 15
+
+You likely recognized that this is a mathematical function and it means raise a 
+value x to some power n, specifically 2^15.
+
+CALCULATING IN JAVA:
+With Java, to calculate 2^15 you could write the following statement:
+
+BRUTE FORCE APPROACH (Not Good Practice):
+int value = 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2 * 2;
+
+This is not considered good programming practice; there are too many numbers to 
+type. Whenever you find yourself typing something repeatedly, it usually means you 
+are doing the computer's work for it.
+
+BETTER APPROACH - USING Math.pow():
+double value = Math.pow(2,15);
+
+Even without studying the Summary or Detail Tables for the pow() method in the 
+Java API, it should be intuitively obvious that this statement calculates the 
+value of 2^15.
+
+AP EXAM COVERAGE:
+Although the Math class contains many useful methods, you need to know only a few 
+for the AP Computer Science A Exam; however, you will use several others 
+throughout the course.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 1.11.1: Mathematical Functions
+
+===================================================================================
+
+1.11 USING THE MATH CLASS
+--------------------------
+
+TIME: 45 minutes
+
+RANDOM NUMBERS IN GAMES:
+Games would be boring if the same thing happened each time you played the game. 
+Random numbers can be used in games to generate different outcomes each time the 
+game is played. In Java, the Math.random() method is used to generate a random 
+number.
+
+MATHEMATICAL METHODS:
+There are lots of mathematical methods in the Math class that you might want to 
+use in your programs, like Math.pow(2,3) which calculates 2 to the power of 3 
+which is 8.
+
+THE MATH CLASS:
+The Math class is part of the java.lang package. Classes in the java.lang package 
+are available by default. The Math methods are class methods (or static methods) 
+which means you can call them by just using ClassName.methodName().
+
+===================================================================================
+
+MATH CLASS METHODS: PART ONE
+-----------------------------
+
+YOUR TURN:
+
+1. Create a new project called "02.01 Java Classes and APIs" in the Mod02 Lessons 
+   folder
+2. Download the MathMethodsDemo.java file to the newly created project
+3. Read through the content and follow the instructions in each YOUR TURN box
+
+MATHMETHODSDEMO PROGRAM:
+
+/**
+ * This class demonstrates the use of several members of the Math class.
+ *
+ *     NOTE: There are multiple segments of code below. After you understand
+ *           the code in one section, delete block comment symbols (slash
+ *           and asterisk) in order to continue discovering.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+public class MathMethodsDemo
+{
+    public static void main(String[] args)
+    {
+        //example of raising a number to the nth power
+        double number = 2;
+        double nthPower = 15;
+        double powValue = Math.pow(number, nthPower);
+        System.out.println(number + " to the power of " + nthPower + ": " + powValue);
+        System.out.println();
+        
+        // example of integers and the pow() method
+        /*
+        int n = 2;
+        int p = 15;
+        int powValue2 = (int)Math.pow(n, p);
+        System.out.println(n + " to the power of " + p + ": " + powValue2);
+        System.out.println();
+        */
+        
+        //example of finding the square root of a value
+        /*
+        double someNumber = 17.5;
+        double squareRoot = Math.sqrt(someNumber);
+        System.out.println("The square root of " + someNumber + " is: " + squareRoot);
+        System.out.println();
+        */
+        
+        //example of finding the absolute value of an integer
+        /*
+        int integerNumber = -34;
+        int intAbsValue = Math.abs(integerNumber);
+        System.out.println("The absolute value of " + integerNumber + " is: " + intAbsValue);
+        System.out.println();
+        */
+        
+        //example of finding the absolute value of a double
+        /*
+        double decimalNumber = -4.56;
+        double decimalAbsValue = Math.abs(decimalNumber);
+        System.out.println("The absolute value of " + decimalNumber + " is: " + decimalAbsValue);
+        System.out.println();
+        */
+        
+        //example of using the constant PI to calculate a circumference
+        //notice that PI is not assigned a value, it has a constant value assigned by the Math class
+        /*
+        double myRadius = 3.5;
+        double myCircumference = 2 * Math.PI * myRadius;
+        System.out.println("The circumference of a circle with radius " + myRadius + " is: " + myCircumference);
+        System.out.println();
+        */
+        
+        //example of multiple Math class methods used together
+        /*
+        int x1 = 300;
+        int x2 = 250;
+        double answer = Math.sqrt(Math.pow(Math.abs(x2 - x1),3));
+        System.out.println("The result of Math.sqrt(Math.pow(Math.abs(x2 - x1),3)) is: " + answer);
+        System.out.println();
+        */
+        
+    }//end of main method
+}//end of class
+
+===================================================================================
+
+THE POWER METHOD: Math.pow()
+-----------------------------
+
+METHOD SUMMARY:
+The Method Summary of the pow() method gives an overview of how to use it. The 
+pow() method behaves just like the y^x key on a calculator.
+
+Modifier and Type  |  Method and Description
+-------------------|--------------------------------------------------
+static double      |  pow(double a, double b)
+                   |  Returns the value of the first argument raised to 
+                   |  the power of the second argument.
+
+EXAMPLE:
+We could use the following statement to find the value of 2^15:
+
+double powValue = Math.pow(2,15);
+
+The arguments (2 and 15) of the method need to be numeric values but don't have 
+to be the actual numbers. They could just as easily be variables. For example:
+
+//example of raising a number to the nth power
+double number = 2;
+double nthPower = 15;
+double powValue = Math.pow(number, nthPower);
+
+EXPLANATION:
+- 2 and 15 are assigned to the double variables number and nthPower, respectively
+- Math.pow() invokes the pow() method of the Math class
+- Two arguments, the values assigned to number and nthPower, are passed to the 
+  pow() method
+- The pow() method computes number^nthPower and assigns the calculated value of 
+  2^15 to the variable powValue
+
+YOUR TURN:
+Examine the section of code in the MathMethodsDemo class that deals with the 
+pow() method. Run the program and observe the output. Modify the program using 
+values for number and nthPower of your choice. Try using doubles in place of the 
+integers.
+
+===================================================================================
+
+THE SQUARE ROOT METHOD: Math.sqrt()
+------------------------------------
+
+METHOD SUMMARY:
+The Method Summary of the sqrt() method tells the essential information needed to 
+use it. The sqrt() method behaves just like the √X key on a calculator.
+
+Modifier and Type  |  Method and Description
+-------------------|--------------------------------------------------
+static double      |  sqrt(double a)
+                   |  Returns the correctly rounded positive square root 
+                   |  of a double value.
+
+EXAMPLE:
+The sqrt() method takes a single parameter, so to find the square root of a 
+number, just supply a double argument. For example, √17.05 would be:
+
+//example of finding the square root of a value
+double someNumber = 17.5;
+double squareRoot = Math.sqrt(someNumber);
+
+EXPLANATION:
+- 17.5 is the double argument assigned to the someNumber variable
+- Math.sqrt() invokes the sqrt() method of the Math class
+- The argument, the value assigned to someNumber, is passed to the sqrt() method
+- The sqrt() method computes √17.5 and assigns the value to the variable squareRoot
+
+YOUR TURN:
+Uncomment the code with the square root example in the MathMethodsDemo program. 
+Run the program and observe the output. Modify the program to calculate a few 
+square roots of your choice.
+
+To use the sqrt() method in an arithmetic expression, you might do something like 
+this:
+
+double value1 = 88.3;
+double answer2 = Math.sqrt(value1) * Math.pow(value1, 0.5);
+
+Use a calculator to find the answer to this expression, then add the code to the 
+program and print the result to verify your answer. How is it possible for the 
+answer to be the same as the argument?
+
+===================================================================================
+
+THE ABSOLUTE VALUE METHOD: Math.abs()
+--------------------------------------
+
+METHOD SUMMARY:
+The Method Summary of the abs() method tells us everything we need to know to use 
+it. The abs() method behaves just like the |x| key on a calculator.
+
+However, there are TWO VERSIONS of this method. Study the two Method Summaries:
+
+Modifier and Type  |  Method and Description
+-------------------|--------------------------------------------------
+static int         |  abs(int a)
+                   |  Returns the absolute value of an int value.
+
+static double      |  abs(double a)
+                   |  Returns the absolute value of a double value.
+
+OVERLOADING:
+It may seem unusual to have two methods with the same name, but this is common in 
+Java. As long as the parameter list of methods with the same name is different, 
+the compiler will invoke the correct method. In this case, one version of the 
+abs() method takes an int parameter while the other takes a double. Re-using the 
+name of a method like this is called OVERLOADING.
+
+EXAMPLE:
+To find the absolute value of a number, just supply the abs() method with the 
+appropriate argument. For example, |-34| would be:
+
+//example of finding the absolute value of an integer
+int integerNumber = -34;
+int intAbsValue = Math.abs(integerNumber);
+
+EXPLANATION:
+- -34 is the argument assigned to the int variable integerNumber
+- Math.abs() invokes the version of the abs() method that takes an int parameter
+- The argument, the value assigned to integerNumber, is passed to the abs() method
+- The abs() method computes |-34| and assigns the value to the variable intAbsValue
+
+YOUR TURN:
+Uncomment the section of code with the example. Run the program and observe the 
+output. Modify the program to calculate and print a few absolute values of your 
+choice.
+
+The abs() method could be used in an arithmetic expression as follows:
+
+double myNumber = -23.75;
+double answer3 = Math.abs(myNumber) + myNumber;
+
+Before moving on, examine the Method Details for the abs() method. Why do you 
+think the abs() method is so overloaded?
+
+===================================================================================
+
+MATH CLASS METHODS: PART TWO
+-----------------------------
+
+THE PI CONSTANT: Math.PI
+-------------------------
+
+FIELD SUMMARY:
+In addition to methods, the Math class contains two constants: PI and E. You only 
+need to be concerned about PI for the AP Computer Science A exam.
+
+Modifier and Type  |  Method and Description
+-------------------|--------------------------------------------------
+static double      |  PI
+                   |  The double value that is closer than any other to pi, 
+                   |  the ratio of the circumference of a circle to its diameter.
+
+EXAMPLE:
+The PI constant works just like the pi key on a calculator. To use PI in an 
+arithmetic expression, do the following:
+
+//example of using PI to calculate a circumference
+double myRadius = 3.5;
+double myCircumference = 2 * Math.PI * myRadius;
+
+EXPLANATION:
+- 3.5 is assigned to the double variable myRadius
+- Math.PI invokes the PI constant of the Math class
+- The calculation is carried out using the value assigned to myRadius and the 
+  constant value assigned to PI by the Math class
+
+YOUR TURN:
+Uncomment the code segment with the PI example. Run the program and observe the 
+output.
+
+Modify the program to calculate and print a few calculations of your choice using 
+PI. Before moving on, examine the Method Details for PI. You might want to also 
+print the value assigned to PI and compare it to the value of pi used by your 
+calculator.
+
+===================================================================================
+
+THE RANDOM NUMBER METHOD: Math.random()
+----------------------------------------
+
+METHOD SUMMARY:
+The Method Summary of the random() method explains how to use it. The random() 
+method generates a value from 0 to 1 (exclusive).
+
+Modifier and Type  |  Method and Description
+-------------------|--------------------------------------------------
+static double      |  random()
+                   |  Returns a double value with a positive sign, greater 
+                   |  than or equal to 0.0 and less than 1.0.
+
+GENERATING RANDOM INTEGERS:
+We could use the following statement to generate a random value between 0 and 10 
+(exclusive):
+
+(int)(Math.random() * 10);
+
+Math.random() returns a double value from 0.0 to .99999, so if we want whole 
+number values, we need to multiply first by our desired maximum value, plus 1 and 
+then cast to int.
+
+EXAMPLE 1: Generating a value from 0-4 (inclusive)
+
+int randNumber = (int)(Math.random() * 5);
+
+EXPLANATION:
+- A random value is generated between 0.0 and .99999
+- It's multiplied by 5, making the value between 0.0 and 4.99999
+- To truncate the value to an integer, we cast with int()
+- Once casted, the range becomes 0 to 4 (inclusive)
+
+EXAMPLE 2: Generating a value from 4-11 (inclusive)
+
+int randNumber2 = (int)(Math.random() * 8) + 4;
+
+EXPLANATION:
+- A random value is generated between 0.0 and .99999
+- It's multiplied by 8, making the value between 0.0 and 7.99999
+- To truncate the value to an integer, we cast with int(), making the range 0 to 7
+- When we add 4, the range is adjusted to 4 to 11 (inclusive)
+
+FORMULA:
+You can summarize the formula to generate a random value between two values 
+(inclusive) as:
+
+(int)(Math.random() * (maxValue - minValue + 1)) + minValue
+
+YOUR TURN:
+Uncomment the code segment with the random() methods. Run the program and observe 
+the output. Modify the values to adjust the range used with the random() method.
+
+SUMMARY:
+A lot of information about Math class has been covered in this lesson. If you 
+need information about other members of the Math class, your new familiarity with 
+the structure and organization of the Java API should help you find what you need.
+
+===================================================================================
+
+
+
+
+
+

@@ -1,0 +1,116 @@
+Module 6.02: ArrayLists II - The Power of ArrayLists
+====================================================
+
+LESSON OBJECTIVES:
+- Create and work with ArrayLists of objects (not just primitives)
+- Use parallel arrays to populate ArrayLists from file data
+- Find minimum and maximum values using Integer.MIN_VALUE and Integer.MAX_VALUE
+- Invoke methods on objects stored in ArrayLists
+- Read data from text files to create ArrayList objects
+
+KEY CONCEPTS:
+=============
+
+1. ARRAYLISTS OF OBJECTS
+   - Declare: ArrayList<ClassName> list = new ArrayList<ClassName>();
+   - Add objects: list.add(new ClassName(args));
+   - Get objects: ClassName obj = list.get(index);
+   - Call methods: obj.methodName() or list.get(index).methodName();
+
+2. FOR-EACH LOOP WITH OBJECTS
+   for(ClassName obj : list) {
+       obj.methodName();
+   }
+
+3. FINDING MIN/MAX VALUES
+   - Integer.MIN_VALUE = -2,147,483,648 (smallest int)
+   - Integer.MAX_VALUE = 2,147,483,647 (largest int)
+   - Double.MIN_VALUE = smallest positive double
+   - Double.MAX_VALUE = largest positive double
+   
+   Usage pattern:
+   int min = Integer.MAX_VALUE;  // Start high when finding minimum
+   int max = Integer.MIN_VALUE;  // Start low when finding maximum
+
+4. PARALLEL ARRAYS
+   - Arrays where data at the same index position is related
+   - Example:
+     String[] names = {"Alice", "Bob", "Carol"};
+     int[] ages = {25, 30, 28};
+     // names[0] and ages[0] both belong to Alice
+   
+5. READING FILES TO CREATE ARRAYLISTS
+   - Read data into parallel arrays first
+   - Then use arrays to create ArrayList of objects
+   - Ensures all related data stays together
+
+DEMO FILES INCLUDED:
+====================
+1. PlanetV11.java & PlanetTesterV11.java
+   - Shows how to create ArrayList of Planet objects
+   - Demonstrates calling methods on objects in ArrayList
+   
+2. FindMinMax.java
+   - Shows Integer.MIN_VALUE and Integer.MAX_VALUE usage
+   - Pattern for finding min/max in arrays
+   
+3. Cookie.java, CookieTester.java, CookieData.txt
+   - Reads data from file into parallel arrays
+   - Creates ArrayList of Cookie objects
+   - Calculates totals for each object
+
+IMPORTANT PATTERNS:
+===================
+
+Pattern 1: Creating ArrayList of Objects
+-----------------------------------------
+ArrayList<Student> roster = new ArrayList<Student>();
+roster.add(new Student("Alice", 95));
+roster.add(new Student("Bob", 88));
+
+Pattern 2: Calling Methods on Objects in ArrayList
+---------------------------------------------------
+// Using get():
+roster.get(0).calcGrade();
+
+// Using for-each:
+for(Student s : roster) {
+    s.calcGrade();
+    System.out.println(s);
+}
+
+Pattern 3: Finding Min/Max
+---------------------------
+int min = Integer.MAX_VALUE;
+for(int i = 0; i < list.size(); i++) {
+    if(list.get(i) < min) {
+        min = list.get(i);
+    }
+}
+
+Pattern 4: File → Parallel Arrays → ArrayList
+----------------------------------------------
+// Step 1: Read file into parallel arrays
+String[] names = new String[10];
+double[] prices = new double[10];
+int index = 0;
+while(inFile.hasNext()) {
+    names[index] = inFile.next();
+    prices[index] = inFile.nextDouble();
+    index++;
+}
+
+// Step 2: Create ArrayList from arrays
+ArrayList<Product> products = new ArrayList<Product>();
+for(int i = 0; i < names.length; i++) {
+    products.add(new Product(names[i], prices[i]));
+}
+
+PRACTICE EXERCISES:
+===================
+1. Run PlanetTesterV11.java and add more planets
+2. Run FindMinMax.java and understand the constants
+3. Run CookieTester.java and see how file data becomes objects
+4. Modify FindMinMax to work with doubles (use Double.MIN_VALUE/MAX_VALUE)
+
+Now you're ready for the assignment!

@@ -1,0 +1,531 @@
+Module 3.01 - Making Decisions (IF Statements)
+==============================================
+
+MAKING DECISIONS
+----------------
+
+SEQUENTIAL PROGRAMS:
+Programs that only ask the user for input, perform calculations, and print output 
+are structured sequentially. Every line of code is executed in order from the 
+start of the main() method to the end. These programs tend to be very simple.
+
+THE POWER OF DECISION-MAKING:
+However, one of the most powerful features of a computer is its ability to make 
+decisions and control which parts of a program to execute. This capability allows 
+a computer to:
+- Work sequentially through a program
+- Skip around
+- Use branching in the structure of programs
+
+BRANCHING:
+Based on a specific condition, a program may execute one set of instructions and 
+not another. This type of execution is called SELECTION.
+
+BINARY DECISIONS:
+In addition to analyzing numbers, computers are designed to easily evaluate and 
+execute binary decisions.
+
+===================================================================================
+
+FLOWCHART STRUCTURE
+-------------------
+
+A GENERIC FLOWCHART WITH A SIMPLE BRANCHING STRUCTURE:
+
+Step 1: Start
+Step 2: Declare and assign variables
+Step 3: Prompt for user input
+Step 4: User provides input
+Step 5: Condition?
+Step 6: Code block
+        - If true, go to code block A
+        - If false, go to code block B
+Step 7: Print results
+Step 8: End
+
+THE KEY DIFFERENCE:
+There is one new symbol that immediately indicates that this flowchart is not 
+sequential. Can you spot how the selection and sequential design structures are 
+different?
+
+THE DIAMOND SYMBOL:
+A DIAMOND is the flowchart symbol for an if statement, the point in a program 
+where a decision must be evaluated.
+
+HOW IT WORKS:
+- If the condition is evaluated as TRUE, control branches off to the right to 
+  execute a specific segment of code
+- If the condition is evaluated as FALSE, control completely bypasses the branch 
+  to the right
+- Since there are only two possibilities, conditions are always BOOLEAN EXPRESSIONS
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 2.3: if Statements
+- 2.3.1: One-way selection
+- 2.3.2: Relational Operators in If Statements
+
+===================================================================================
+
+2.3 IF STATEMENTS
+-----------------
+
+TIME: 90 minutes
+
+INTRODUCTION:
+If statements are found in all programming languages as a way to choose between 
+different paths in an algorithm. An if statement is a type of selection statement 
+that changes the sequential execution. It affects the flow of control by executing 
+different segments of code based on the value of a Boolean expression.
+
+COMPARISON WITH OTHER LANGUAGES:
+If you took an AP CSP course or used a block programming language like Scratch, 
+you've probably seen if blocks or statements before. Here's how they compare:
+- App Inventor blocks
+- AP CSP block code and pseudocode
+- Java if statements
+
+All accomplish the same goal but with different syntax.
+
+2.3.1 ONE-WAY SELECTION
+------------------------
+
+DEFINITION:
+A one-way selection (if statement) is used when there is a segment of code (called 
+the BODY of the if statement) to execute under a certain condition.
+
+HOW IT WORKS:
+- The body is executed ONLY when the Boolean expression is TRUE
+- If the Boolean expression is FALSE, the body of the if statement is SKIPPED
+- The program continues with the next statement after the if statement
+
+EXECUTION ORDER:
+The order that statements execute in a conditional:
+1. Evaluate the boolean condition
+2. If true → Execute body of if statement → Continue with rest of program
+3. If false → Skip body of if statement → Continue with rest of program
+
+CURLY BRACES:
+The open curly brace { and a close curly brace } are used to group a block of 
+statements together as the body of the if statement.
+
+IMPORTANT: It is recommended to ALWAYS put in the curly braces even if you have 
+just one statement under the if statement. The questions you will see on the AP 
+exam will use curly braces.
+
+2.3.2 RELATIONAL OPERATORS IN IF STATEMENTS
+--------------------------------------------
+
+Most if statements have a boolean condition that uses relational operators like:
+- ==
+- !=
+- <
+- >
+- <=
+- >=
+
+As we saw in the last lesson.
+
+===================================================================================
+
+THE IF STATEMENT - PART ONE
+----------------------------
+
+LEARNING BY DOING:
+You can't learn to write computer programs just by reading a textbook or website, 
+any more than you can learn to drive a car by reading a manual. Learning to drive 
+and learning to program are both hands-on activities.
+
+Continue expanding your programming knowledge by studying the sample programs for 
+understanding and manipulating the source code to build skills.
+
+CAUTION - THE SEMICOLON TRAP!
+A word of caution! You have noticed that many Java statements end with a semicolon. 
+In fact, you have probably developed the habit of automatically putting a semicolon 
+at the end of almost every line in a program.
+
+BE FOREWARNED: If you accidentally put a semicolon at the end of an if statement, 
+your program may compile and run, but it will NOT perform as intended. Placing a 
+semicolon at the end of an if statement signals the end of the if block and can 
+lead to hours of debugging frustration!
+
+YOUR TURN:
+
+1. Create a new project called "03.01 Condition Statements: IF" in the Mod03 
+   Lesson folder
+2. Download the AdmissionFeeV1.java file to the newly created project
+3. Follow the instructions in both Step 1 and 2
+
+THE ADMISSIONFEEV1 CLASS:
+The AdmissionFeeV1 class is a program designed to calculate the admission fee to 
+an event based on a person's age. Carefully study the structure of this flowchart; 
+find the input, processing, and output sections.
+
+FLOWCHART STRUCTURE:
+Start
+↓
+Declare and initialize yearsOld, age, isChild, tax, admissionFee
+↓
+Create Scanner object
+↓
+Prompt for yearsOld
+↓
+Input age
+↓
+Parse yearsOld to age
+↓
+Decision: age <= 10?
+  ├─ True → Assign true to isChild and the child fee to admissionFee
+  └─ False → (skip to next step)
+↓
+Calculate admissionFee + tax
+↓
+Print Output child? and admissionFee
+↓
+End
+
+ADMISSIONFEEV1 PROGRAM:
+
+/**
+ * This program calculates the admission fee based on a person's age.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class AdmissionFeeV1
+{
+    public static void main(String[] args)
+    {
+        //Declare and initialize variables
+        String yearsOld = "";                          //age entered as a String
+        int age = -1;                                  //age of person as an integer value
+        boolean isChild = false;                       //default, person is not a child
+        double admissionFee = 6.00;                    //admission fee for adult
+        double tax = 0.075;                            //sales tax
+        Scanner in = new Scanner(System.in);
+        
+        //Input
+        System.out.print("Please enter your age: ");
+        yearsOld = in.nextLine();
+        age = Integer.parseInt(yearsOld);
+        
+        //Processing
+        if(age <= 10)                                  //evaluate if boolean expression is true or not
+        {                                              // beginning brace for if block
+           isChild = true;                             //if person is a child, assign true to boolean variable
+           admissionFee = 4.50;                        //if person is a child, assign new admission fee
+        }                                              // ending brace for if block
+        
+        admissionFee += admissionFee * tax;            //calculate admission fee + tax
+        
+        //Output
+        System.out.println();
+        System.out.println("Discount: " + isChild);
+        System.out.println("Please pay: " + admissionFee);
+    }//end of main method
+}//end of class
+
+STEP 1:
+- Open the AdmissionsFeeV1 class and compare the source code to the flowchart
+- Analyze the program line by line and make sure you understand the syntax and 
+  purpose of each statement in the program
+- Run the program and observe the performance and the output
+
+===================================================================================
+
+CODE ANALYSIS - WHERE "THE BOOLEAN MEETS THE CODE"
+---------------------------------------------------
+
+The segment of code shown below is where "the boolean meets the code" in the 
+program:
+
+…
+boolean isChild = false;
+double admissionFee = 6.00;
+…
+if(age <= 10)
+{
+   isChild = true;
+   admissionFee = 4.50;
+}
+admissionFee += admissionFee * tax;
+…
+
+LINE-BY-LINE EXPLANATION:
+
+Line 2:
+Declares isChild to be a boolean primitive data type and initializes it to false
+
+Line 3:
+Declares admissionFee to be a double primitive data type and assigns 6.00, the 
+cost of a non-child, as the variable's initial value
+
+Line 5:
+if statement evaluates the boolean expression to determine whether the age entered 
+by the user is less than or equal to 10
+
+- If age is less than or equal to 10, the expression is TRUE and flow of control 
+  will continue within the if block
+- If expression is FALSE, the program will skip over the statements within the 
+  if block
+
+Lines 7-8:
+When if condition evaluates to true, new values are assigned to isChild and 
+admissionFee
+- true is assigned to isChild
+- 4.50 is assigned to admissionFee
+
+Line 10:
+Calculates admission fee using the value appropriate for a child or someone who 
+is "not a child"
+
+IMPORTANT NOTES:
+Conditional statements must be syntactically correct. Improper boolean expressions, 
+missing parentheses, and misplaced semicolons are frequent sources of error.
+
+STYLE:
+Stylistically, readability will be improved by following a strict indentation 
+scheme for all the statements within an if block.
+
+===================================================================================
+
+THE IF STATEMENT - PART TWO
+----------------------------
+
+ANOTHER CLASSIC EXAMPLE:
+Another classic example for selection in an introductory programming course is to 
+determine an employee's salary based on the hourly pay rate and the number of 
+hours worked. If the employee works more than 40 hours, time-and-a-half is paid 
+for the overtime hours. Let's walk through this example.
+
+YOUR TURN:
+
+1. Download the SalaryV1.java file and save to the 03.01 Condition Statements: IF 
+   project in the Mod03 Lesson folder
+2. Follow the instructions in both Steps 1 and 2
+
+THE SALARYV1 CLASS:
+The SalaryV1 class is a program designed to calculate the regular or overtime 
+salary of an employee.
+
+SALARYV1 PROGRAM:
+
+/**
+ * The following program calculates a person's salary based on
+ * the numbers of hours worked and the hourly pay rate.
+ * If the person works more than 40 hours, the pay rate is one-
+ * and-a-half times the regular hourly rate for the overtime
+ * hours.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class SalaryV1
+{
+    public static void main(String[] args)
+    {
+        Scanner in = new Scanner(System.in);
+        
+        //Input
+        System.out.print("Please enter your name (first last): ");
+        String firstName = in.next();
+        String lastName = in.nextLine();
+        
+        System.out.print("\nWhat is your hourly rate of pay: ");
+        String rateOfPay = in.nextLine();
+        double payRate = Double.parseDouble(rateOfPay);
+        
+        System.out.print("\nHow many hours did you work: ");
+        String totalHoursWorked = in.nextLine();
+        double totalHours = Double.parseDouble(totalHoursWorked);
+        System.out.println();
+        
+        //Processing
+        double totalSalary = totalHours * payRate;
+        boolean isOvertime = false;
+        
+        if(totalHours > 40)
+        {
+            isOvertime = true;
+            totalSalary += (totalHours - 40) * payRate / 2;
+        }
+        
+        //Output
+        System.out.println("Employee Name: " + lastName + ", " + firstName);
+        System.out.print("Hours worked: " + totalHours);
+        System.out.print("\t\tOvertime: " + isOvertime + "\n");
+        System.out.println("Salary: " + totalSalary);
+    }
+}
+
+STEP 1:
+- Carefully study the source code for the SalaryV1 class you downloaded
+- Run the program and observe its performance and output
+
+FLOWCHART ANALYSIS:
+The overall structure of the SalaryV1 class should seem familiar to you after 
+studying the AdmissionFeeV1 class. Take a closer look at the decision points where 
+the flow of control branches based on the evaluation of a Boolean condition.
+
+===================================================================================
+
+CODE ANALYSIS - SALARY CALCULATION
+-----------------------------------
+
+Compare the flowchart with the corresponding code segment:
+
+…
+double totalSalary = totalHours * payRate;
+boolean isOvertime = false;
+
+if(totalHours > 40)
+{
+   isOvertime = true;
+   totalSalary += (totalHours - 40) * payRate / 2;
+}
+…
+
+LINE-BY-LINE EXPLANATION:
+
+Line 2:
+Calculates the default value for totalSalary
+
+Line 3:
+Declares the variable isOvertime to be a boolean primitive data type and assigns 
+false as the default value
+
+Line 4:
+Evaluates the Boolean expression to determine if greater than 40 hours were worked
+- If TRUE, the program will continue by executing the statements within the if block
+- If FALSE, those statements are skipped
+
+Lines 6-7:
+In the if block:
+- isOvertime is assigned a new value of true
+- The additional overtime pay is calculated and added to the totalSalary variable
+
+STEP 2:
+Continue to analyze the program line by line and make sure you understand the 
+syntax and purpose of each statement.
+
+===================================================================================
+
+IF STATEMENT PRACTICE
+---------------------
+
+IMPORTANCE:
+Selection statements in programming are fundamental to creating dynamic programs 
+that branch the code based on decisions. Now, it's your turn to practice what 
+you've learned!
+
+PRACTICE ASSIGNMENT:
+For this practice, you will use your eTextBook to complete a program that uses 
+decisions and the if statement.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 2.3.5: Coding Challenge: Magic 8 Ball
+
+===================================================================================
+
+2.3.5 CODING CHALLENGE: MAGIC 8 BALL
+-------------------------------------
+
+WHAT IS A MAGIC 8 BALL?
+Have you ever seen a Magic 8 ball? You ask it a yes-no question and then shake it 
+to get a random response like:
+- "Signs point to yes!"
+- "Very doubtful"
+- etc.
+
+If you've never seen a Magic 8 ball, check out a simulator online.
+
+THE CHALLENGE:
+In the exercise below, come up with 8 responses to yes-no questions. Write a 
+program that:
+1. Chooses a random number from 1 to 8
+2. Uses if statements to test the number
+3. Prints out the associated random response from 1-8
+
+RANDOM NUMBER HELP:
+If you need help with random numbers, see the Math lesson and remember the formula:
+(int)(Math.random() * max) + min
+
+MAKING IT INTERACTIVE:
+You can make this code more interactive by using the Scanner class to have the 
+user ask a question first. You can try your code with input in:
+- JuiceMind
+- Replit
+- A local IDE
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. SELECTION (BRANCHING)
+   - Allows programs to make decisions
+   - Execute different code based on conditions
+   - Changes sequential flow of control
+
+2. IF STATEMENTS
+   - Test a boolean condition
+   - Execute code block if condition is TRUE
+   - Skip code block if condition is FALSE
+
+3. SYNTAX OF IF STATEMENT
+   if(booleanExpression)
+   {
+      // code to execute if true
+   }
+
+4. FLOWCHART SYMBOLS
+   - Diamond: Decision point (if statement)
+   - Rectangle: Process/action
+   - Oval: Start/End
+   - Arrows: Flow of control
+
+5. BOOLEAN EXPRESSIONS
+   - Must evaluate to true or false
+   - Use relational operators (==, !=, <, >, <=, >=)
+
+6. CURLY BRACES
+   - ALWAYS use them for if blocks
+   - Even if only one statement
+   - AP exam questions will use them
+
+7. COMMON ERRORS
+   - Semicolon after if statement (if(condition);)
+   - Missing parentheses around condition
+   - Improper boolean expressions
+   - Missing curly braces
+
+8. STYLE GUIDELINES
+   - Indent code within if block (4 spaces)
+   - Use curly braces consistently
+   - Make boolean expressions clear and readable
+
+9. ONE-WAY SELECTION
+   - Tests a condition
+   - Executes code if true
+   - Does nothing if false
+   - Program continues after if block
+
+10. PRACTICAL APPLICATIONS
+    - Age-based pricing (AdmissionFeeV1)
+    - Overtime calculations (SalaryV1)
+    - Discount eligibility
+    - Access control
+    - Any binary decision
+
+===================================================================================
+
+
+
+
+
+

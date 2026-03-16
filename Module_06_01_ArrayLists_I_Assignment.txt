@@ -1,0 +1,98 @@
+Module 6.01: ArrayLists I Assignment
+=====================================
+
+LESSON OBJECTIVES:
+- Demonstrate understanding of ArrayList creation and initialization
+- Use ArrayList methods: add(), get(), set(), remove(), size()
+- Traverse ArrayLists using traditional and for-each loops
+- Perform calculations with ArrayList data
+- Apply conditional logic when processing ArrayList elements
+
+ASSIGNMENT: Grade Book Manager
+================================
+
+Create a program called "GradeBook.java" that manages a student's test scores using an ArrayList.
+
+Your program should:
+
+1. Create an ArrayList to store Integer test scores
+2. Prompt the user to enter 5 test scores (0-100)
+3. Display all the scores
+4. Calculate and display:
+   - The average score
+   - The highest score
+   - The lowest score
+   - The number of scores above 70 (passing grades)
+5. Ask the user if they want to replace any score (y/n)
+   - If yes, ask which position (0-4) and the new score
+   - Display the updated list
+6. Ask the user if they want to remove the lowest score (y/n)
+   - If yes, remove it and recalculate the average
+   - Display the final list
+
+SAMPLE OUTPUT:
+==============
+
+Enter test score 1: 85
+Enter test score 2: 92
+Enter test score 3: 78
+Enter test score 4: 65
+Enter test score 5: 88
+
+Current Scores: [85, 92, 78, 65, 88]
+
+--- Grade Analysis ---
+Average Score: 81.6
+Highest Score: 92
+Lowest Score: 65
+Passing Grades (above 70): 4
+
+Would you like to replace a score? (y/n): y
+Which position (0-4)?: 3
+Enter the new score: 90
+
+Updated Scores: [85, 92, 78, 90, 88]
+
+Would you like to remove the lowest score? (y/n): y
+Removing lowest score: 78
+
+Final Scores: [85, 92, 90, 88]
+New Average: 88.75
+
+PROGRAMMING REQUIREMENTS:
+=========================
+1. Use proper header comments (author, date, version, description)
+2. Use meaningful variable names
+3. Use an ArrayList<Integer> to store the scores
+4. Use a loop to collect the 5 initial scores
+5. Use a traditional for loop to find max, min, and count passing grades
+6. Display output with clear labels
+7. Handle user input for yes/no questions
+8. Properly update and display the ArrayList after modifications
+
+BONUS CHALLENGES (Optional):
+============================
+- Add input validation to ensure scores are between 0-100
+- Allow the user to add additional scores beyond the initial 5
+- Sort the scores from highest to lowest before displaying
+- Calculate and display the median score
+
+HELPFUL REMINDERS:
+==================
+- ArrayList methods you'll need:
+  * add(element) - adds to the end
+  * get(index) - retrieves element at index
+  * set(index, element) - replaces element at index
+  * remove(index) - removes element at index
+  * size() - returns number of elements
+  
+- To find max/min, initialize with first element:
+  int max = list.get(0);
+  int min = list.get(0);
+  
+- Remember: ArrayList indices start at 0!
+
+- To calculate average from ArrayList of Integers:
+  sum all elements, then divide by list.size()
+
+Ready to code? Create GradeBook.java and get started!

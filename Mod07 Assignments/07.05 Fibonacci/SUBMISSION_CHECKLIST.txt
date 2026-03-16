@@ -1,0 +1,19 @@
+07.05 Recursion in Practice - Fibonacci Project
+Submit the following to your instructor:
+--------------------------------------------------------------------------------
+[ ] 1. The .java file(s) for your program
+        - FibonacciRunner.java  (contains both FibonacciRunner and FibonacciCalculator classes)
+
+[ ] 2. The .txt file (text file) with your program code
+        - FibonacciRunner.txt   (full code copied from BlueJ or IDE)
+
+[ ] 3. A document with your PMR (Post-Mortem Review)
+        - Fibonacci_PMR.txt (or .docx with the same content)
+
+Before submitting:
+- Replace [Your Name] with your name in the comment block at the top of FibonacciRunner.java.
+
+To run here (Cursor/IDE): Open FibonacciRunner.java and use Run (or run from terminal below).
+To run in terminal: cd "Mod07 Assignments/07.05 Fibonacci"
+                   javac FibonacciRunner.java && java FibonacciRunner
+Then test: e.g. 30 -> 832040, Y, 20 -> 6765, N.

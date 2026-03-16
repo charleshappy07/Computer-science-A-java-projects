@@ -1,0 +1,83 @@
+================================================================================
+FLVS COMPUTER SCIENCE A - 07.01 TWO-DIMENSIONAL ARRAYS (LESSON CONTENT)
+================================================================================
+
+INTRODUCTION TO TWO-DIMENSIONAL ARRAYS
+--------------------------------------
+- A 2D array is an array of arrays; useful for tables of data (like matrices).
+- Subscripts identify position by row and column (e.g., a11, a23).
+- Same as 1D: sizes immutable; can hold primitives or object references.
+- Example: ticketed seating (row and seat) is a 2D array.
+
+CREATING AND ACCESSING 2D ARRAYS
+---------------------------------
+- Default values: int → 0, double → 0.0, boolean → false, objects → null.
+- First index = ROW, second index = COLUMN. Both start at 0.
+
+Empty 2D array:
+  int[][] items = new int[5][4];   // 5 rows, 4 columns
+  items[0][0] = 10;
+  items[0][1] = 43;
+  ...
+
+Initializer list (each row is its own array):
+  int[][] itemsSold = {
+      {10, 43, 42, 27},
+      {20, 36, 17, 38},
+      {30, 28, 28, 29},
+      {37, 42, 23, 47},
+      {36, 40, 27, 43}
+  };
+
+Access/update:
+  System.out.println(itemsSold[2][2]);   // get
+  itemsSold[2][2] = 0;                   // set
+
+eTextbook: 4.11 (2D Array Creation and Access), 4.11.1–4.11.5
+
+TRAVERSING 2D ARRAYS
+--------------------
+- array2D.length        → number of ROWS
+- array2D[0].length    → number of COLUMNS (use first row; assume rectangular)
+
+Nested loop (row-major order):
+  for (int row = 0; row < itemsSold.length; row++) {
+      for (int col = 0; col < itemsSold[0].length; col++) {
+          System.out.print(itemsSold[row][col] + "\t");
+      }
+      System.out.println();
+  }
+
+Column-major order: swap loops—outer loop columns, inner loop rows.
+
+Enhanced for-each with 2D:
+  for (String[] row : letters) {
+      for (String col : row) {
+          System.out.print(col + "\t");
+      }
+      System.out.println();
+  }
+  Outer variable type = row type (e.g. String[]). Inner = element type (e.g. String).
+  Limitations: cannot change array (loop variable is a copy).
+
+eTextbook: 4.11.6 (row/column length), 4.12 (2D Traversals), 4.12.1–4.12.3
+
+STORAGE
+-------
+- Row-major order: first row, then second row, etc. (AP exam assumption.)
+- Java: 2D array is array of arrays (each row is an array reference).
+- Valid indices: row 0 to length-1, column 0 to rowLength-1.
+- Out of range → ArrayIndexOutOfBoundsException.
+
+EXAMPLE: Stadium findTicket()
+- Traverse seatingChart with nested loop; compare with .equals(ticketID).
+- Return int[] location = {row, col}, or {-1, -1} if not found.
+
+PRACTICE: Test2D.java
+---------------------
+- 2D array testScores: 5 students, 4 tests.
+- curveTest(scores, testNum, value): add value to specified test (column) for all rows.
+- printScores(scores): print table with row/column headings using nested loops.
+- Run with new int[5][4] to see zeros; uncomment initializer list to see real scores.
+
+================================================================================

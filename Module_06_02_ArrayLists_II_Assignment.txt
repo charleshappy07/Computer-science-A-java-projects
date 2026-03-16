@@ -1,0 +1,149 @@
+Module 6.02: ArrayLists II Assignment
+======================================
+
+LESSON OBJECTIVES:
+- Create an ArrayList of custom objects
+- Read data from a text file using parallel arrays
+- Find minimum and maximum values in an ArrayList
+- Invoke methods on objects stored in an ArrayList
+- Display formatted output with calculated values
+
+ASSIGNMENT: Video Game Collection Manager
+==========================================
+
+You will create a program that manages a video game collection by reading data from
+a file, storing games in an ArrayList, and performing various calculations.
+
+YOUR TASK:
+==========
+
+Create THREE files:
+
+1. VideoGame.java (Object class)
+   - Instance variables: title (String), price (double), rating (double), value (double)
+   - Constructor that takes title, price, and rating
+   - Getters for all instance variables
+   - Setters for title, price, and rating
+   - Method calcValue() that calculates: value = price * (rating / 10.0)
+     (This represents the "bang for your buck" - how much value per dollar)
+   - toString() method that returns formatted string with title, price, and rating
+
+2. VideoGameTester.java (Tester class)
+   - Read data from GameData.txt file
+   - Store data in parallel arrays (title, price, rating)
+   - Create ArrayList of VideoGame objects using the parallel arrays
+   - Calculate value for each game
+   - Display all games with their calculated values
+   - Find and display:
+     * Most expensive game
+     * Least expensive game
+     * Highest rated game
+     * Best value game (highest value calculation)
+
+3. GameData.txt (Data file)
+   - Create a text file with 8 video games
+   - Each line: GameTitle Price Rating
+   - Example format:
+     Minecraft 26.95 9.5
+     Fortnite 0.00 8.2
+     (Use single words for titles or underscores: Legend_of_Zelda)
+
+SAMPLE OUTPUT:
+==============
+
+Video Game Collection
+=============================================================
+Title                    Price      Rating     Value
+=============================================================
+Minecraft                26.95      9.5        25.60
+Fortnite                 0.00       8.2        0.00
+Elden_Ring              59.99      9.8        58.79
+Stardew_Valley          14.99      9.0        13.49
+Overwatch               39.99      7.5        30.00
+Valorant                 0.00      8.5        0.00
+Terraria                 9.99      9.2        9.19
+Hades                   24.99      9.3        23.24
+
+Collection Statistics
+=============================================================
+Most Expensive Game: Elden_Ring ($59.99)
+Least Expensive Game: Fortnite ($0.00)
+Highest Rated Game: Elden_Ring (9.8)
+Best Value Game: Elden_Ring (58.79)
+
+Total Games in Collection: 8
+
+PROGRAMMING REQUIREMENTS:
+=========================
+
+VideoGame.java:
+---------------
+1. All instance variables must be private
+2. Include a constructor with three parameters
+3. Include getter and setter methods for all instance variables
+4. calcValue() method calculates: value = price * (rating / 10.0)
+5. toString() returns formatted string with title, price, and rating
+
+VideoGameTester.java:
+---------------------
+1. Import necessary classes: java.io.File, java.io.IOException, java.util.Scanner, java.util.ArrayList
+2. Include throws IOException in main method header
+3. Use parallel arrays to read file data (String[], double[], double[])
+4. Create ArrayList<VideoGame> to store all game objects
+5. Use a loop to add VideoGame objects to ArrayList from parallel arrays
+6. Use a for-each loop to call calcValue() and display all games
+7. Find and display:
+   - Most expensive (compare prices, use Double.MIN_VALUE to start)
+   - Least expensive (compare prices, use Double.MAX_VALUE to start)
+   - Highest rated (compare ratings, use Double.MIN_VALUE to start)
+   - Best value (compare calculated values, use Double.MIN_VALUE to start)
+8. Use printf() for formatted output
+
+GameData.txt:
+-------------
+1. Create 8 lines of game data
+2. Format: Title Price Rating
+3. Make sure titles are single words (use underscores if needed)
+4. Prices should be realistic (0.00 to 69.99)
+5. Ratings should be out of 10.0 (e.g., 8.5, 9.2)
+
+HELPFUL HINTS:
+==============
+- When finding minimum price, initialize to Double.MAX_VALUE
+- When finding maximum values, initialize to Double.MIN_VALUE
+- Remember to call calcValue() before accessing value with getValue()
+- Keep track of the game object when finding min/max, not just the value
+- Use .get() method to access ArrayList elements: games.get(i)
+- Use .size() method for ArrayList length: games.size()
+
+BONUS CHALLENGES (Optional):
+=============================
+- Calculate and display the average price of all games
+- Calculate and display the average rating of all games
+- Allow user to add a new game to the collection
+- Sort games by rating (highest to lowest) before displaying
+- Filter and display only games rated 9.0 or higher
+
+RUBRIC:
+=======
+VideoGame class properly structured (20 points)
+- Instance variables, constructor, getters/setters, calcValue(), toString()
+
+VideoGameTester reads file correctly (15 points)
+- Parallel arrays, file reading, error handling
+
+ArrayList created and populated correctly (15 points)
+- Proper declaration, adding objects from arrays
+
+All games displayed with calculated values (15 points)
+- Formatted output, calcValue() called
+
+Statistics calculated correctly (25 points)
+- Most expensive, least expensive, highest rated, best value
+
+Code quality and documentation (10 points)
+- Comments, formatting, naming conventions
+
+Total: 100 points
+
+Ready to create your Video Game Collection Manager!

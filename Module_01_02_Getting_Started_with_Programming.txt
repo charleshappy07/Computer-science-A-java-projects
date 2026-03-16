@@ -1,0 +1,421 @@
+Module 1.02 - Getting Started with Programming
+==============================================
+
+INTRODUCING ALGORITHMS
+----------------------
+
+WHAT IS AN ALGORITHM?
+An algorithm is any set of instructions for completing a specific task. That task 
+can be anything from brushing your teeth to coding a program.
+
+Example: Algorithm for playing a song on your phone:
+1. Pick up the phone
+2. Open the music app
+3. Search for the song
+4. Put in your earbuds
+5. Press play
+
+===================================================================================
+
+EXPRESSING ALGORITHMS
+---------------------
+
+Programmers use three ways to express algorithms:
+1. Natural Language
+2. Flowcharts
+3. Pseudocode
+
+EXAMPLE: Algorithm to Average Three Test Grades
+
+1. NATURAL LANGUAGE
+-------------------
+Natural language uses the language you speak to communicate the steps of an 
+algorithm. Good for teams where some people may be unfamiliar with coding.
+
+Steps:
+- Input test grade 1 as grade1, grade 2 as grade2, grade 3 as grade3
+- Add grade1, grade2, and grade3 and store the result in totalPoints
+- Divide totalPoints by 3 and store the result in gradeAverage
+- Display gradeAverage
+
+NOTE: Can sometimes be too vague or have alternative meanings that may need to be 
+clarified when defining algorithms.
+
+2. FLOWCHART
+------------
+Flowcharts are a more formal and visual way to express algorithms.
+
+Standard Flowchart Elements:
+- Ovals: represent the beginning and end of an algorithm
+- Rectangles: represent actions
+- Arrows: represent the flow from one step to the next
+
+3. PSEUDOCODE
+-------------
+Pseudocode is a programming-like way of presenting algorithms that uses some of the 
+structure of a programming language but is intended for people to read and understand.
+
+===================================================================================
+
+PROGRAMMING CONSTRUCTS
+----------------------
+
+Programmers have written amazing programs using just THREE basic building blocks:
+1. Sequence
+2. Selection
+3. Repetition
+
+SEQUENCE
+--------
+Sequence is the order in which code statements in a program are executed. Programs 
+start at line 1 and process code from top to bottom.
+
+Example - Natural Language:
+1. Check the weather
+2. If it is sunny, go to the beach
+3. If it is not sunny, check the weather
+4. Repeat steps 2 and 3 until it is sunny
+
+With Flowcharts: Arrows between elements represent the sequence
+With Pseudocode: Blocks and programming-like language determine the sequence
+
+SELECTION
+---------
+Selection branches an algorithm into different paths based on the outcome of a 
+decision. Often programs need to make decisions based on user inputs or results 
+from another part of the program.
+
+Example: "Is it sunny?" - Decision point
+- If YES → Go to the beach
+- If NO → Check the weather again
+
+In Natural Language: "If it is sunny, go to the beach"
+In Flowcharts: Diamond element represents selection
+In Pseudocode: IF block represents selection
+
+REPETITION
+----------
+Repetition is when algorithms repeat steps a fixed number of times or until a 
+condition is met.
+
+Example: Brushing teeth - you repeat the brushing motion multiple times and in 
+various places in your mouth until you have brushed all of your teeth.
+
+In Natural Language: "Repeat steps 2 and 3 until it is sunny"
+In Flowcharts: Arrow loops back to repeat steps
+In Pseudocode: REPEAT UNTIL block represents repetition
+
+===================================================================================
+
+HOW COMPUTERS EXECUTE CODE
+--------------------------
+
+THE PROCESS:
+1. EDITOR: Write source code
+2. JAVA COMPILER: Translate source code into machine code called bytecode
+3. JAVA RUNTIME: Execute machine code
+
+WHAT IS AN IDE?
+Integrated Development Environments (like BlueJ) help programmers organize their 
+programs. IDEs help compile code and debug errors.
+
+DIFFERENCE: Text Editor vs. IDE
+- Text Editor: Notepad, TextEdit, Notepad++ (basic editing)
+- IDE: Helps compile code and debug errors
+
+COMPILING
+Compiling translates a programming language into machine code called bytecode so a 
+computer can understand and run it.
+
+- BlueJ uses the Javac compiler provided with the Java Development Kit (JDK)
+- Compiler checks for errors that would cause a program not to run
+- If compiler finds errors, they must be fixed before the program can be executed
+
+JAVA VIRTUAL MACHINE (JVM)
+After a program has been compiled successfully, the machine code is run using the 
+Java Virtual Machine, which is the part of Java that interacts with the computer 
+directly.
+
+===================================================================================
+
+EXPECT THE UNEXPECTED - DEBUGGING
+----------------------------------
+
+Debugging is the process of finding and fixing bugs (errors) in the program.
+
+THREE TYPES OF ERRORS:
+
+1. SYNTAX ERRORS
+----------------
+Mistakes a programmer makes when writing code statements. These cause the program 
+to stop running and display an error message. Similar to grammatical mistakes.
+
+Common Syntax Errors:
+- Misspelling keywords or methods
+- Leaving out keywords
+- Forgetting symbols like semicolons or brackets
+- Defining methods incorrectly
+
+NOTE: The compiler finds syntax errors when you compile your code. These errors 
+must be fixed before you can run your program.
+
+2. RUN-TIME ERRORS
+------------------
+Happen as a program executes. The syntax is correct, but the program finds a 
+mistake only after trying to execute it. Program stops, exits, and provides an 
+error message called an EXCEPTION.
+
+Common Run-Time Errors:
+- Dividing by zero
+- Doing arithmetic on incompatible data types (e.g., dividing a String by a number)
+- Trying to access a file or data element that does not exist
+- Using invalid input data
+
+3. LOGICAL ERRORS
+-----------------
+Most difficult bugs to find and fix because they happen WITHOUT the program 
+producing an error. The syntax is correct, and the program executes, but it 
+produces an incorrect result.
+
+Example: 
+Wrong:  (Test1 + Test2) / 3
+Right:  (Test1 + Test2 + Test3) / 3
+
+No error message appears, but the result is incorrect!
+
+DEBUGGING STRATEGIES:
+--------------------
+- Use IDE built-in debugging features to watch values as code executes
+- Add more output statements or comments to run small parts at a time
+- Use test data sets to ensure program results are correct
+- Talk through your code line by line (even to a rubber duck!)
+- Write pseudocode to map out the logic
+- Break program into smaller parts and test each piece
+- Take a break and return to it later
+
+PREVENTION:
+- Plan before coding
+- Write pseudocode first
+- Test small parts before moving on
+
+===================================================================================
+
+WRITING YOUR FIRST PROGRAM - OVERVIEW
+--------------------------------------
+
+The "Hello, World!" program is a rite of passage for programmers since the 1970s!
+
+PRINT METHODS
+-------------
+
+IMPORTANT: A method is a segment of code that performs a small, very specific task.
+You can recognize a method because its name starts with a lowercase letter and is 
+followed by a pair of parentheses.
+
+Java provides THREE basic methods to print output:
+
+1. printf() - Allows precise formatting (decimal points, justification, etc.)
+2. print() - WYSIWYG (What You See Is What You Get); prints quickly
+3. println() - "print line"; behaves like print() but moves cursor to next line
+
+PRINT STATEMENT EXAMPLE:
+
+System.out.println("Syntax Rules!");
+
+SYNTAX RULES FOR println():
+- Start with System.out.println
+- Place the String literal you want printed within quotation marks inside 
+  parentheses
+- End the line with a semicolon (;)
+
+IMPORTANT DIFFERENCE:
+- print() does NOT skip to the next line after it prints
+- println() executes a carriage return after printing
+
+STRING LITERAL:
+In Java, text is referred to as a String literal. Whatever string of characters 
+is in quotes within the parentheses will be printed.
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 1.1.2 First Java Program
+
+===================================================================================
+
+WRITING YOUR FIRST PROGRAM - STEP ONE (CODE REVIEW)
+----------------------------------------------------
+
+HELLO WORLD PROGRAM:
+
+/**
+ * Purpose: Display a Hello, World! message to the screen.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+public class HelloWorld
+{
+   public static void main(String[] args)
+   {
+      System.out.println("Hello, Virtual World!");
+   }//end of main method
+}//end of class
+
+LINE-BY-LINE ANALYSIS:
+
+Line 1:     Beginning of the block comment section for the program's heading
+Line 2:     Comment explaining purpose of the program
+Line 3:     Blank comment creating white space
+Line 4:     Comment with the author's first and last name
+Line 5:     Comment for the date the program was created
+Line 6:     End of block comment section
+Line 7:     Class declaration giving the program a name
+Line 8:     Curly brace marking the beginning of the class (matches line 13)
+Line 9:     Main method establishing where program execution begins
+Line 10:    Curly brace marking the beginning of the main method (matches line 12)
+Line 11:    Print statement to display Hello, World! on screen
+Line 12:    Curly brace marking the end of the main method (matches line 10)
+Line 13:    Curly brace marking the end of the class (matches line 8)
+
+KEY POINTS:
+
+COMMENTS (Lines 1-6):
+- All comments in a program are ignored by the computer
+- Comments provide internal documentation for programmers
+- Help understand the purpose and details of a program
+
+CLASS DECLARATION (Line 7):
+- Declares HelloWorld to be the name of the class
+- First letter of any word in the name is capitalized
+- When saved, file is automatically named after the class (HelloWorld.java)
+
+IMPORTANT: Java is case-sensitive! Class and class are NOT the same.
+
+CURLY BRACES (Lines 8, 10, 12, 13):
+- Lines 8 and 13: Mark beginning and end of the class
+- Lines 10 and 12: Mark beginning and end of the main() method
+- Braces always occur in pairs
+
+MAIN METHOD (Line 9):
+- Program execution begins from the main() method
+- This is where the program starts running
+
+PRINT STATEMENT (Line 11):
+- Displays message on the screen using the println() method
+- System.out directs output to the computer screen
+- String literal: Anything inside quotation marks ("Hello, Virtual World!")
+- WYSIWYG: Will print exactly as it appears within quotation marks
+- Executable Java statements must end with a semicolon (;)
+
+IMPORTANT: Do not continue until you can conduct a code review on any program!
+
+===================================================================================
+
+WRITING YOUR FIRST PROGRAM - STEP TWO (HANDS-ON PRACTICE)
+----------------------------------------------------------
+
+STEP 1: CREATE THE PROGRAM
+---------------------------
+1. Create a new project called "01.02 HelloWorld" in the Mod01 Lesson folder
+2. Create a new class called "HelloWorld" (no spaces, capitalize first letters)
+3. Open the HelloWorld class and delete everything between the { }
+4. Complete the program heading (description, your name, date)
+5. Type in the source code as shown
+6. Compile the program
+7. Run the program
+8. Reflect on your accomplishment!
+
+STEP 2: MAKE MODIFICATIONS
+---------------------------
+Compile and run after each change. Observe how the output changes.
+
+A. Add a second print statement:
+   System.out.println("Hello, World!");
+   System.out.println("It is a great day for programming.");
+
+B. Change the first println() to just print():
+   System.out.print("Hello, World!");
+   System.out.println("It is a great day for programming.");
+
+C. Insert an empty println() statement between existing ones:
+   System.out.print("Hello, World!");
+   System.out.println();
+   System.out.println("It is a great day for programming.");
+
+D. Try adding additional lines with both print() and println() methods
+
+STEP 3: EXPERIMENT WITH ERRORS
+-------------------------------
+Make these modifications ONE AT A TIME, compile, run, and record observations.
+Restore each change before making the next one.
+
+- Replace any forward slash (/) with a backward slash (\)
+- In the heading comment block, remove different asterisks (*)
+- Capitalize the p in public
+- Capitalize the c in class
+- Add a space between Hello and World in the class statement
+- Delete any of the curly braces { or }
+- Change the case of System, out, or println on any line
+- Remove the dots between any System.out.println
+- Remove the parentheses from any print statement
+- Remove the quotation marks from any print statement
+- Delete the semicolon at the end of any print statement
+- Type the value of pi between quotation marks, then remove the quotation marks
+
+Remember: SYNTAX RULES!
+
+===================================================================================
+
+WRITING YOUR FIRST PROGRAM - STEP THREE (POST MORTEM REVIEW)
+-------------------------------------------------------------
+
+POST MORTEM REVIEW (PMR)
+A PMR is an informal journal that lets you reflect on your work after each 
+assignment. This will make you a much better programmer!
+
+In a few paragraphs, briefly analyze:
+- What went right
+- What went wrong
+- What you might do differently next time
+
+WHERE TO RECORD:
+BlueJ creates a README.TXT file in every project folder. Use this to record your 
+PMR - it always stays with the project.
+
+SAMPLE PMR:
+-----------
+PROJECT TITLE: 01.02 HelloWorld
+PURPOSE OF PROJECT: Use Print statements to display a Hello World! message.
+VERSION or DATE: 2025
+AUTHORS: APCS Team
+
+***************************************************************************
+<+S>: Using the BlueJ editor was easy.
+The print statements syntax is straightforward, but I kept forgetting Java is 
+case sensitive, so I got errors when I used system instead of System.
+
+<-S>: I made frequent typos and kept forgetting the semicolon!
+***************************************************************************
+
+In the future: I'll keep practicing and referring to the sample code. I need to 
+pay closer attention to typing to reduce typos. I'm not sure I fully understand 
+the difference between print() and println(), but I'm getting there!
+
+IMPORTANT: PMRs should document your successes, your mistakes, and what needs 
+improvement. The PMR will be part of the grading rubric for each programming 
+assignment.
+
+===================================================================================
+
+ASSESSMENT INFORMATION
+----------------------
+POINTS: 20 Points
+TIME: 90 Minutes
+
+===================================================================================
+
+
+
+
+
+

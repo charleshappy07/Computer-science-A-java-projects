@@ -1,0 +1,110 @@
+Magpie Chatbot Lab—Part Two Worksheet
+
+Name: Charles Goncharov-Pitts
+Date: January 13, 2026
+
+
+ACTIVITY 4
+
+1. Paste the code for the transformIDislikeStatement() method below.
+
+    /**
+     * ACTIVITY 4: Take a statement with "I dislike <something>" and transform it
+     * @param statement the user statement, assumed to contain "I dislike"
+     * @return the transformed statement
+     */
+    private String transformIDislikeStatement(String statement)
+    {
+        // Find the position of "I dislike"
+        int pos = findPhrase(statement, "i dislike", 0);
+        
+        // Get everything after "I dislike " (including the space)
+        String restOfStatement = statement.substring(pos + 10).trim();
+        
+        // Remove punctuation from the end
+        restOfStatement = removePunctuation(restOfStatement);
+        
+        // Build the response
+        return "You said 'I dislike " + restOfStatement + "'? What do you dislike about it?";
+    }
+
+
+2. Paste the code showing the new method you created to respond to a common phrase heard at school.
+
+   Key phrase: "homework"
+   
+   Response structure: Checks if the user is complaining about homework or mentions it positively,
+   then responds with either sympathy or encouragement.
+
+    /**
+     * ACTIVITY 4: Custom method for common school phrase - "homework"
+     * Takes a statement with "homework" and creates an appropriate response
+     * @param statement the user statement, assumed to contain "homework"
+     * @return the transformed statement
+     */
+    private String transformHomeworkStatement(String statement)
+    {
+        // Remove punctuation from the end
+        String cleanStatement = removePunctuation(statement);
+        
+        // Check if statement mentions not doing homework or hating it
+        if (findPhrase(cleanStatement, "don't", 0) >= 0 || 
+            findPhrase(cleanStatement, "hate", 0) >= 0 ||
+            findPhrase(cleanStatement, "too much", 0) >= 0)
+        {
+            return "I hear you about homework! It can be challenging. What subject is it for?";
+        }
+        else
+        {
+            return "Homework is important for learning! Do you need help with it?";
+        }
+    }
+
+
+ACTIVITY 5
+
+1. Paste the updated getRandomResponse() method to choose a random response from an array.
+
+    /**
+     * ACTIVITY 5: Pick a default response using an array (refactored from nested if)
+     * @return a non-committal string
+     */
+    private String getRandomResponse()
+    {
+        // Array of random responses
+        String[] responses = {
+            "Interesting",
+            "Okay",
+            "I haven't heard that one before",
+            "What else could you tell me about that?",
+            "Where did you hear that?",
+            "Please, go on."
+        };
+        
+        // Choose one at random
+        int randomIndex = (int)(Math.random() * responses.length);
+        
+        return responses[randomIndex];
+    }
+
+
+2. Paste the updated getResponse() code showing the use of the split() method.
+
+    /**
+     * ACTIVITY 5: Transform "high school" statements by mentioning a random class
+     * @param statement the user statement, assumed to contain "high school"
+     * @return the transformed statement
+     */
+    private String transformHighSchoolStatement(String statement)
+    {
+        // Array of classes - using split() to convert String to array
+        String classes = "Calculus,History,English,Art,Chemistry,Physics,Spanish,Biology";
+        String[] classArray = classes.split(",");
+        
+        // Choose a random class
+        int randomIndex = (int)(Math.random() * classArray.length);
+        String randomClass = classArray[randomIndex];
+        
+        // Build the response
+        return "That's a great school! Are you in " + randomClass + "?";
+    }

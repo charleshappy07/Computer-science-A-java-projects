@@ -1,0 +1,77 @@
+================================================================================
+FLVS COMPUTER SCIENCE A - 07.02 COMMON 2D ARRAY ALGORITHMS (LESSON CONTENT)
+================================================================================
+
+LESSON OBJECTIVES:
+------------------
+- Find sum, min, and max in 2D arrays
+- Process by row or by column
+- Use common patterns (accumulator, search, etc.) with 2D arrays
+
+================================================================================
+1. SUM OF ALL ELEMENTS (full 2D traversal)
+================================================================================
+Use nested loops and an accumulator (same idea as 1D arrays).
+
+  int total = 0;
+  for (int row = 0; row < grid.length; row++) {
+      for (int col = 0; col < grid[row].length; col++) {
+          total += grid[row][col];
+      }
+  }
+
+================================================================================
+2. FIND MINIMUM OR MAXIMUM
+================================================================================
+Initialize min/max to first element (or Integer.MAX_VALUE / Integer.MIN_VALUE),
+then compare every element.
+
+  int max = grid[0][0];
+  for (int row = 0; row < grid.length; row++) {
+      for (int col = 0; col < grid[row].length; col++) {
+          if (grid[row][col] > max)
+              max = grid[row][col];
+      }
+  }
+
+================================================================================
+3. ROW PROCESSING (one row at a time)
+================================================================================
+Outer loop = rows. Inner loop = columns. For each row you can:
+- Sum that row
+- Find min/max in that row
+- Count or search within that row
+
+  for (int row = 0; row < grid.length; row++) {
+      int rowSum = 0;
+      for (int col = 0; col < grid[row].length; col++) {
+          rowSum += grid[row][col];
+      }
+      System.out.println("Row " + row + " sum: " + rowSum);
+  }
+
+================================================================================
+4. COLUMN PROCESSING (one column at a time)
+================================================================================
+Outer loop = columns, inner loop = rows. (Opposite of row-major!)
+
+  for (int col = 0; col < grid[0].length; col++) {
+      int colSum = 0;
+      for (int row = 0; row < grid.length; row++) {
+          colSum += grid[row][col];
+      }
+      System.out.println("Column " + col + " sum: " + colSum);
+  }
+
+================================================================================
+5. COMMON PATTERNS
+================================================================================
+- Accumulator: total, sum, count (initialize before loops, add inside).
+- Min/Max: set to first element or sentinel, update when you find better.
+- Search: loop and return (or save) row/col when condition is true.
+- Row sum / column sum: inner loop does the work; reset accumulator per row/col.
+
+AP EXAM: Be comfortable with row-major vs column-major and when to use each.
+
+PRACTICE: See TwoDAlgorithms.java in this folder.
+================================================================================

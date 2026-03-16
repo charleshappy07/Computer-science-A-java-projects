@@ -1,0 +1,634 @@
+Module 2.03 - Input (Scanner Class)
+===================================
+
+INPUT
+-----
+
+INTRODUCTION:
+Social media would not be entertaining if you couldn't make posts. Interaction 
+with a program is often what makes it useful or fun. For a user to interact with 
+an app or program, a developer uses inputs.
+
+WHAT IS INPUT?
+Input is anything a program takes in from outside of its code to use as part of 
+its functionality.
+
+EXAMPLES:
+- Keyboard: input for a word processing program
+- Game controller: input for a video game
+- Touchscreen: input for a smartphone
+
+INPUT AND OUTPUT RELATIONSHIP:
+What you enter as an input affects what a digital device will output. Outputs are 
+what comes out of a program.
+
+EXAMPLE: Video game
+- If you press W, A, S, or D on a keyboard to move a character on the screen
+- The OUTPUT is the direction the character moves on the screen
+- Output is triggered by the letter you press
+- If you press W, the character will move north
+
+FORMS OF INPUT/OUTPUT:
+Inputs and outputs can be in various forms:
+- Tactile: Touchscreens
+- Audio: Microphones
+- Visual: Video Recordings
+- Text: Keyboards
+
+IMPORTANT: Programmers are careful while coding to ensure that user inputs match 
+the expected output.
+
+===================================================================================
+
+SCANNING FOR INPUT
+------------------
+
+Review the code segment below:
+
+int testScore = 96;
+double interestRate = 0.045;
+String lastName = "Turing";
+
+LIMITATION OF HARDCODED VALUES:
+Assignment statements like these are used frequently in programs but mostly for 
+data that does not change.
+
+EXAMPLE: If you write a program to calculate interest on a loan, you wouldn't 
+want to change the source code every time the interest rate changes. Wouldn't it 
+be easier to simply enter the interest rate from the keyboard? Then the program 
+would always work for any interest rate.
+
+THE SCANNER CLASS:
+In Java programming, the Scanner class is one way to accept text input for a 
+program. The Scanner class provides many useful methods for accepting keyboard 
+input, but for now you will work with those that allow entry of numbers and 
+Strings.
+
+UNDERSTANDING OBJECTS:
+Before you can use the Scanner class's methods to accept user input, you need a 
+deeper understanding of the importance of an object.
+
+Review the following code statement:
+
+String phrase = "Four score and seven years ago";
+
+Because phrase is declared to be of type String, it is an object and has access 
+to all of the methods of the String class.
+
+DOT NOTATION:
+Consequently, any method of the String class can be called simply by using dot 
+notation as illustrated in the following statements:
+
+int stringLength = phrase.length();
+int positionOfLetterA = phrase.indexOf("a");
+String sub1 = phrase.substring(5,10);
+
+In each of these statements, the String object phrase is separated from a method 
+of the String class by a DOT (i.e. a period).
+
+THE CONCEPT OF A METHOD:
+A method is a segment of code that performs a specific task. For example:
+
+- phrase.length()
+  Invokes the String class's length() method to determine the length of the 
+  String literal assigned to the phrase object
+
+- phrase.indexOf("a")
+  Calls the String class's indexOf() method to determine what index position the 
+  letter "a" occupies in the String literal
+
+- phrase.substring(5,10)
+  Invokes the substring() method of the String class to extract the characters 
+  between index positions 5 (inclusive) and 10 (exclusive) of the String literal
+
+KEY CONCEPT:
+You can think of a CLASS simply as a set of methods and of an OBJECT simply as a 
+copy of a class. Since an object is a copy of a class, it has its own set of 
+methods and can call the methods to perform their tasks using dot notation.
+
+===================================================================================
+
+THE SCANNER CLASS
+-----------------
+
+THE DOWNSIDE OF USER INPUT:
+While allowing input from the keyboard increases the user-friendliness of a 
+program, there is also a downside. Users often make mistakes, either accidentally 
+or intentionally, which can cause a program simply to malfunction or, at worst, 
+crash.
+
+KEY PRINCIPLE:
+The methods of the Scanner class can handle the acceptance of user input, but you 
+have to prompt the user for the input you want; don't make them guess!
+
+OVERVIEW OF THE SCANNER CLASS:
+The Scanner class includes methods for accepting user input from the keyboard, as 
+indicated in the following abbreviated Method Summary table.
+
+Modifier and Type | Method and description
+------------------|--------------------------------------------------------
+String            | next()
+                  | Finds and returns the next complete token from this 
+                  | scanner.
+                  |
+String            | nextLine()
+                  | Advances this scanner past the current line and returns 
+                  | the input that was skipped.
+                  |
+int               | nextInt()
+                  | Scans the next token of the input as an int.
+                  |
+double            | nextDouble()
+                  | Scans the next token of the input as a double.
+
+API FORMAT PATTERN:
+Notice that the Java API format of the Scanner class and the String class follows 
+the same basic pattern and includes the following information:
+- The name of the method
+- A description of the method
+- A parameter list, which in this case is empty for all four methods
+- The return type of the method (on the left)
+
+FOUR KEY METHODS:
+These four methods, nextInt(), nextDouble(), next(), and nextLine() can accept 
+simple numeric or alphanumeric input from the keyboard.
+
+QUESTION: Which one of the Scanner class methods would you use to accept a 
+decimal value entered by a user?
+ANSWER: nextDouble()
+
+CREATING A SCANNER OBJECT:
+Before these methods can be used, a Scanner object must be created. Once a Scanner 
+object exists, using Scanner class methods will follow the same pattern as calling 
+String class methods (e.g. object.method()).
+
+IMPORTANT: In Java, declaring a String object uses a shortcut where you don't 
+need to explicitly tell it to create a new object for each String object you need. 
+Java uses this shortcut because String objects are one of the most widely used 
+objects by programmers. However, declaring objects of most other classes requires 
+an intermediate step where you must tell Java to create an object using the 
+reserved word NEW.
+
+SCANNER CLASS OBJECTS:
+A Scanner class object can be created as follows:
+
+Scanner in = new Scanner(System.in);
+
+LET'S BREAK DOWN THIS STATEMENT:
+
+- Scanner in
+  Declares an object of type Scanner named in
+
+- new
+  A reserved word in Java that will create a new object
+
+- Scanner
+  The class from which the new object will be created
+
+- System.in
+  An argument passed while creating the object referencing the input stream, or 
+  flow of data, typically from a keyboard
+
+NAMING CONVENTION:
+The Scanner object does not have to be named in, but it is commonly used by 
+programmers for input objects. Object names should start with a lowercase letter 
+and conform to the "camelCase" naming convention if there are additional words in 
+the identifier name.
+
+USING THE SCANNER OBJECT:
+With a Scanner object declared, the following statement could be written to accept 
+a decimal number typed in from the keyboard:
+
+double number = in.nextDouble();
+
+Components:
+- in: object
+- nextDouble(): method
+
+Does this statement look familiar? Dot notation is used to separate the object on 
+the left from the method on the right.
+
+HOW IT WORKS:
+When this statement is executed, the program invokes the nextDouble() method on 
+the in object by pausing to wait for the user to enter a decimal number and then 
+press the Enter key.
+
+Once the input is typed and the Enter key is pressed, the decimal number is 
+assigned to the identifier called number. Since in is an object of the Scanner 
+class, it can invoke any of the methods of the Scanner class.
+
+LEARNING MORE:
+You will learn more details about objects in this course. However, even without 
+knowing these details yet, you can use the methods of the Scanner class to accept 
+user input.
+
+===================================================================================
+
+SCANNER CLASS METHODS: PART ONE
+--------------------------------
+
+In order to use the methods of the Scanner class, an object of type Scanner must 
+be constructed. The syntax of the statement to declare an object is the same for 
+most classes, so once you know the pattern you can use it over and over again.
+
+YOUR TURN:
+
+1. Create a new project called "02.03 Scanner Class" in the Mod02 Lessons folder
+2. Download the KeyboardInput.java file to the newly created project
+3. Read through the content and follow the instructions in each YOUR TURN box
+
+KEYBOARDINPUT PROGRAM:
+
+/**
+ * The purpose of this program is to illustrate the use of keyboard
+ * input methods of the Scanner class.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;         //imports Scanner methods
+
+public class KeyboardInput
+{
+    public static void main(String[] args)
+    {
+        //construct a Scanner object with two lines
+        Scanner in;
+        in = new Scanner(System.in);
+        
+        //construct a Scanner object with one line
+        //Scanner in = new Scanner(System.in);
+        
+        //use the nextInt() method to enter an integer value
+        System.out.print("Please enter an integer value:  ");
+        int intValue = in.nextInt();
+        System.out.println("You entered: " + intValue);
+        System.out.println();
+        
+        //use the nextDouble() method to enter a decimal value
+        /*System.out.print("Please enter a decimal value:  ");
+        double decimalValue = in.nextDouble();
+        System.out.println("You entered: " + decimalValue);
+        System.out.println();
+        */
+        
+        //use the next() method to enter a word
+        /*System.out.print("Please enter a single word:  ");
+        String word = in.next();
+        System.out.println("You entered: " + word);
+        System.out.println();
+        */
+        
+        //use the next() method to enter three words on a single line
+        /*System.out.print("Enter three words separated by spaces: ");
+        String word1 = in.next();
+        String word2 = in.next();
+        String word3 = in.next();
+        System.out.println("Printing in reverse order");
+        System.out.println(word3 + " " + word2 + " " + word1);
+        */
+        
+        //use the nextLine() method to enter a sentence
+        /*System.out.println("Please enter a sentence:  ");
+        String firstWord = in.next();
+        String restOfLine = in.nextLine();
+        System.out.println("First word: " + firstWord);
+        System.out.println("Rest of sentence: " + restOfLine);
+        String sentence = firstWord + restOfLine;
+        System.out.println("Whole sentence: " + sentence);
+        System.out.println();
+        */
+        
+    } //end main method
+}//end class
+
+===================================================================================
+
+IMPORTING CLASSES
+-----------------
+
+The Scanner class is a member of Java's utility package, NOT the standard 
+java.lang package, so it must be IMPORTED.
+
+IMPORT STATEMENT PLACEMENT:
+Import statements should immediately precede the class declaration, as shown below:
+
+import java.util.Scanner;    //imports Scanner methods
+
+public class KeyboardInput
+{
+    //…body of program between the curly braces.
+}
+
+DECLARING OBJECTS - TWO OPTIONS:
+
+Objects can be declared on one line or two; the choice depends on the context of 
+the program.
+
+OPTION 1: TWO-LINE DECLARATION
+To declare an object in two lines, you would use the following general pattern:
+
+ClassName objectName;
+objectName = new ClassName(parameter list);
+
+EXPLANATION:
+- The first statement declares that there will be an object of some specific type
+- Substitute the name of the Class for ClassName
+- Substitute the name you want to use for the object for the objectName identifier
+- The second statement actually constructs the new object using any parameters 
+  that may be in the parentheses
+
+OPTION 2: ONE-LINE DECLARATION
+These two statements can also be combined into a single statement as follows:
+
+ClassName objectName = new ClassName(parameter list);
+
+This statement accomplishes the same purpose as the previous two but saves one 
+line of typing. You may use either a one-line or a two-line statement to declare 
+objects unless you are instructed otherwise.
+
+===================================================================================
+
+SCANNER CLASS: nextInt()
+------------------------
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and description
+------------------|------------------------------------------
+int               | nextInt()
+                  | Scans the next token of the input as an int.
+
+DESCRIPTION:
+The nextInt() method allows the user to enter an integer (e.g. -32, 0, 438, 
+32768, etc.) from the keyboard, as illustrated in the following example:
+
+Scanner in;
+in = new Scanner(System.in);
+System.out.print("Please enter an integer value: ");
+int intValue = in.nextInt();
+
+LINE-BY-LINE EXPLANATION:
+
+Line 1: Declares in to be a Scanner object
+
+Line 2: New Scanner object constructed and assigns new Scanner(System.in) so that 
+        the keyboard input methods of the Scanner can be used
+
+Line 3: Prompts the user to enter an integer from the keyboard
+
+Line 4: Assigns the user input to intValue, which is an int primitive data type; 
+        notice the use of dot notation
+
+YOUR TURN:
+
+Compile and run the KeyboardInput.java program to observe how simple it is to use 
+the nextInt() method.
+
+QUESTIONS TO EXPLORE:
+- What happens if you accidentally enter a decimal value or a String when using 
+  the nextInt() method?
+- What happens if you comment out the print statement with the prompt?
+
+IMPORTANT POINT: You do not have to declare a new Scanner object in order to use 
+each method.
+
+===================================================================================
+
+SCANNER CLASS: nextDouble()
+---------------------------
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and description
+------------------|------------------------------------------
+double            | nextDouble()
+                  | Scans the next token of the input as a double.
+
+DESCRIPTION:
+The nextDouble() method allows the user to enter a decimal value (e.g. -43.1567, 
+0.000009231, 1342395.66, etc.) from the keyboard, as illustrated in the following 
+example:
+
+System.out.print("Please enter a decimal value: ");
+double decimalValue = in.nextDouble();
+
+LINE-BY-LINE EXPLANATION:
+
+Line 1: Prompts the user to enter a decimal value
+
+Line 2: Assigns the number entered to the variable called decimalValue, which is 
+        of type double
+
+YOUR TURN:
+
+Uncomment the next portion of the KeyboardInput.java program. Compile and run it. 
+Observe its performance.
+
+QUESTIONS TO EXPLORE:
+- What happens if you accidentally enter an integer value when using the 
+  nextDouble() method?
+- What happens if you accidentally enter a String when using the nextDouble() 
+  method?
+
+IMPORTANT: If you or your user enters a decimal number when using nextInt(), an 
+integer when using nextDouble(), or a String when using either method, Java will 
+give you an InputMismatchException.
+
+===================================================================================
+
+SCANNER CLASS METHODS: PART TWO
+--------------------------------
+
+Using the Scanner class methods nextInt() and nextDouble() is useful when you want 
+your user to enter numeric data. However, if you want your users to enter 
+alphanumeric data, you will need to use the next() method.
+
+SCANNER CLASS: next()
+---------------------
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and description
+------------------|------------------------------------------
+String            | next()
+                  | Finds and returns the next complete token from this 
+                  | scanner.
+
+DESCRIPTION:
+The next() method allows the user to enter one TOKEN. For now, you can think of 
+a token as anything that does not contain a space. The next() method is useful 
+for single words or numbers, although a number stored as a String could no longer 
+be used as an int or a double in an arithmetic expression.
+
+EXAMPLE:
+The following segment of code illustrates the use of the next() method:
+
+System.out.print("Please enter a single word: ");
+String word = in.next();
+
+LINE-BY-LINE EXPLANATION:
+
+Line 1: Prompts the user to enter a word
+
+Line 2: Assigns the user input to a reference variable called word
+
+YOUR TURN:
+
+Uncomment the next portion of the KeyboardInput.java program. Compile and run it. 
+Observe the interactivity and the output.
+
+QUESTIONS TO EXPLORE:
+- What happens if you accidentally enter an integer or a decimal value when using 
+  the next() method?
+- What happens if you enter more than one word before pressing Enter?
+
+USING next() WITH MULTIPLE TOKENS:
+The next() method only accepts one token at a time. A blank space is the default 
+DELIMITER separating tokens.
+
+IMPORTANT: If you ask the user to enter several pieces of information before 
+pressing the Enter key, you will need a separate next() statement for each item 
+of input.
+
+EXAMPLE: Multiple Tokens
+Review the following code segment that allows the user to enter three words, then 
+press the Enter key:
+
+System.out.print("Enter three words separated by spaces: ");
+String word1 = in.next();
+String word2 = in.next();
+String word3 = in.next();
+
+In this example, each word (i.e. token) is assigned to a separate String object 
+(i.e. word1, word2, or word3) because the next() method is used three different 
+times.
+
+YOUR TURN:
+
+Uncomment the next portion of the KeyboardInput.java program. Compile and run it.
+
+QUESTIONS TO EXPLORE:
+- Observe what happens when you type in three words separated by a space and then 
+  press the Enter key
+- What happens if too few or too many words are entered?
+- Run the program again, and this time, instead of pressing the space key, press 
+  the Enter key after typing each word. Are the tokens accepted?
+
+===================================================================================
+
+SCANNER CLASS METHODS: PART THREE
+----------------------------------
+
+Since the next() method only accepts one token, how could you input a sentence 
+that contains many tokens separated by spaces?
+
+YOUR TURN:
+
+Run the KeyboardInput.java program again. When prompted to enter a single word, 
+type in the following sentence:
+
+"Please put plenty of anchovies on my pizza."
+
+You typed in a whole sentence, but only one word (the first token) was printed. 
+What happened to the rest of it? Java ignored everything after the first word! 
+Luckily, we can use the nextLine() method to capture the rest of the input stream.
+
+SCANNER CLASS: nextLine()
+-------------------------
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and description
+------------------|------------------------------------------
+String            | nextLine()
+                  | Advances this scanner past the current line and returns 
+                  | the input that was skipped.
+
+EXAMPLE:
+Review the following code to see how you can use the nextLine() method:
+
+System.out.println("Please enter a sentence: ");
+String firstWord = in.next(); 
+String restOfLine = in.nextLine(); 
+System.out.println("First word: " + firstWord); 
+System.out.println("Rest of sentence: " + restOfLine); 
+String sentence = firstWord + restOfLine; 
+System.out.println("Whole sentence: " + sentence);
+
+Notice the use of concatenation to join the two strings. What do you predict the 
+output of this code segment will be?
+
+YOUR TURN:
+
+Uncomment the last portion of the KeyboardInput.java program. Compile and run it.
+
+QUESTIONS TO EXPLORE:
+- Type in a sentence and then press the Enter key
+- What happens if you only type one word?
+- What's the longest sentence you can enter?
+
+COMBINING next() AND nextLine()
+--------------------------------
+
+Users are often prompted to enter a string of text characters separated by spaces 
+(e.g. a sentence, a first and last name). The previous section shows one way to 
+accept multiple tokens within a string of characters.
+
+SHORTER APPROACH:
+The following code is a slightly shorter way to accomplish the same goal and is a 
+little more sophisticated:
+
+String text = in.next();
+text += in.nextLine();
+
+LINE-BY-LINE EXPLANATION:
+
+Line 1: Declares a String object called text and invokes the next() method
+        The next() accepts only the first token typed in from the keyboard. The 
+        = sign causes the single token to be assigned to the text object.
+
+Line 2: Invokes the nextLine() method, which accepts all of the remaining tokens 
+        typed in from the keyboard once the enter key is pressed
+        The += shortcut assignment operator concatenates the single token in text 
+        with all of the remaining tokens and reassigns the entire input typed in 
+        by the user to the text object.
+
+WHITESPACE HANDLING:
+When coding with the next() and nextLine() methods together, take note that they 
+handle white space differently.
+
+- The next() method will take the next token up to the white space, but NOT 
+  including the white space
+
+- The nextLine() method doesn't notice white space and is only concerned with the 
+  input stream up to the end of the line
+
+UNEXPECTED RESULTS EXAMPLE:
+Because these methods handle white space differently you may see some unexpected 
+results. For example, if you entered "The Canterbury Tales" as input in the 
+following code:
+
+String title = in.next();
+String restOfTitle = in.nextLine();
+System.out.println(title);
+System.out.println(restOfTitle);
+
+OUTPUT:
+The
+ Canterbury Tales
+
+Notice that there is a space before Canterbury Tales on the second line. When 
+combining the next() and the nextLine() methods, programmers may need to adjust 
+their code for how each method handles white space.
+
+IMPORTANT: You will find many uses for these two lines when entering strings of 
+text, so be sure you understand how they work.
+
+===================================================================================
+
+
+
+
+
+

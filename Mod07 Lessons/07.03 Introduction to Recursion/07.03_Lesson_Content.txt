@@ -1,0 +1,242 @@
+================================================================================
+FLVS COMPUTER SCIENCE A - 07.03 INTRODUCTION TO RECURSION (LESSON CONTENT)
+================================================================================
+
+LESSON OBJECTIVES:
+------------------
+- Understand base case and recursive case
+- Explain how recursion works (method calling itself)
+- Trace recursive calls step by step
+
+================================================================================
+DIVIDE ET IMPERA
+================================================================================
+A waiter likes to play a little game with unsuspecting customers. When someone
+asks for cream for their coffee, he places one container on the table and asks
+if they need more. When they say yes, he places another container on top of the
+first and asks again if they need another. Even if the customer tells him
+exactly how many creams they need, he plays this little game. Once the customer
+indicates no additional cream is needed, he opens each container, one at a time
+from the top of the stack to the bottom, and pours it into their coffee.
+
+As he walks off, he says, "And that's recursion," … unless of course they also
+need sugar! Customers who "get it" like to reciprocate and recursively stack
+change for his tip. Once recursion sinks in, it is hard to ignore.
+
+You probably experience recursive procedures frequently, without realizing it.
+For example: Dr. V. greets everyone from the podium as they arrive to take the
+final exam for Computer Science 101. Everyone is seated and ready to begin on
+time. After some brief instructions, Dr. V. hands the first person in the first
+row the stack of tests. The first person takes six test packets and passes the
+rest of the stack to the student to their left. The first person in each row
+takes a test packet from the top of their small stack and passes the remaining
+tests to the student behind them. When time is up, tests are collected in the
+reverse order of distribution.
+
+As you develop a recursive perspective, keep in mind that you want to divide a
+big task into one very simple step, plus the rest of the task.
+
+QUESTIONS TO ASK (keep the big picture in mind)
+-----------------------------------------------
+- Are we there yet?
+- Divide and conquer
+- There and back again
+
+With recursion, the destination and the journey both matter.
+
+THREE RULES FOR RECURSIVE PROBLEMS
+----------------------------------
+1. Know when to stop. This is the destination (the base case).
+2. Decide how to take one step in the direction of the destination (the recursive call).
+3. Break the journey down into one step plus the rest of the journey.
+
+The sooner you ingrain this pattern in your thinking, the sooner you will
+understand recursion and apply divide and conquer to common problems.
+
+DISCUSSION QUESTIONS
+-------------------
+- A high school band is made up of several different sections (e.g., woodwinds,
+  brass, percussion, etc.). Describe how divide and conquer can be used by a
+  band so that everyone learns to play a new piece.
+
+- The computer club is sponsoring a car wash and needs 12 posters. Normally,
+  one officer gets stuck making all the posters. Describe how divide and
+  conquer could be employed to get the posters made.
+
+- Most collegiate dictionaries contain over 100,000 words. Describe how you
+  would use a divide and conquer strategy to efficiently locate a word in the
+  dictionary.
+
+- The U.S. Army is composed of units of different sizes from the squad through
+  the division. Explain how this structure fosters efficient organization.
+
+================================================================================
+RECURSION IN THE REAL WORLD
+================================================================================
+In 1917, during World War I, a group of Dutch artists developed a new style of
+abstract art known as Neoplasticism. They advocated a purification of art
+through abstraction and simplicity: horizontal and vertical lines, primary
+colors (red, blue, yellow), and primary values (black, white, gray). Piet
+Mondrian (1872–1944) was the most famous of the Neoplastic artists.
+
+Because Mondrian's art can be represented as horizontal and vertical geometric
+patterns and simple primary colors, this style was an early favorite of
+computer scientists trying to generate "computer art."
+
+A matryoshka doll (Russian nesting doll) is a set of wooden dolls of decreasing
+size placed one inside the other. Open one matryoshka, and another smaller doll
+is revealed until you arrive at the last doll, which cannot be opened. From
+that base, the set can be reassembled. This is a concrete example of recursion:
+dolls within dolls—and they follow the three rules (know when to stop, one
+step, one step plus the rest).
+
+================================================================================
+MONDRIMAT ART
+================================================================================
+Try your hand at creating a masterpiece with the MondrianGenerator (online).
+Did you notice the pattern for the algorithm? Could you list the steps to follow?
+
+Mondrian-like art uses recursion. There is an infinite variety of rectangles and
+color patterns; the following describes one step-by-step process.
+
+STEP-BY-STEP (RECURSIVE DIVISION)
+---------------------------------
+1. Start with a blank, rectangular canvas.
+
+2. Divide the canvas into two smaller rectangles with either a vertical or a
+   horizontal line. The two rectangles cannot be the same size. (Example: start
+   with a vertical line.)
+
+3. Start with the smaller of the two rectangles. Divide it (e.g., with a
+   horizontal line) into two even smaller rectangles.
+
+4. Take one of those and divide again (e.g., vertical line). Continue dividing
+   until your artistic muse is satisfied.
+
+5. Turn your attention to the other rectangle (e.g., the one at the bottom of
+   the original right side). Draw a vertical line. Continue dividing until
+   satisfied.
+
+6. Follow the sequence of divisions through to the bottom of that series.
+
+7. Once done with the original rectangle on the right, turn to the bigger
+   rectangle on the left. Divide it with a horizontal line.
+
+8. Divide the smaller top rectangle on the left with a vertical line. Continue
+   dividing until satisfied.
+
+9. Follow the sequence of divisions through to the last canvas—detect the
+   pattern: one step (divide this rectangle) plus the rest (handle the two
+   new rectangles recursively).
+
+10. As a final step, apply primary colors to express your concept.
+
+ART, PROGRAMS, AND AI
+---------------------
+What is the purpose of art? Maybe ask instead what artists do: they express
+ideas to stimulate responses in others. A painting is an instance that portrays
+an idea or object in a specific medium. To a certain extent, isn't that also
+what programmers do? A program is a model of an abstract or concrete object.
+Computer scientists are often fascinated by art (structure, form, composition)
+and have programmed computers to create computer art.
+
+Do you think a computer could analyze the characteristics of all the different
+styles of art and devise a completely new style never before seen? Would that
+be a sign of artificial intelligence? Who would the copyright belong to: the
+CPU, the software, or the programmer? As computers increasingly program
+themselves, they may exceed the abilities of carbon-based life forms.
+
+================================================================================
+1. WHAT IS RECURSION? (TECHNICAL FOUNDATION)
+================================================================================
+Recursion is when a method calls ITSELF to solve a smaller version of the same
+problem. Instead of only using loops (iteration), we break the problem down
+until we reach a simple case that we can answer directly.
+
+Key idea: "Solve a small piece, then let the same method solve the rest."
+
+================================================================================
+2. BASE CASE AND RECURSIVE CASE
+================================================================================
+Every recursive method must have:
+
+  BASE CASE (stopping condition)
+  - The situation where we do NOT call the method again.
+  - We return a simple, known answer.
+  - Without a base case, recursion would run forever (infinite recursion →
+    StackOverflowError).
+
+  RECURSIVE CASE
+  - The situation where we call the same method again with a "smaller" or
+    simpler input.
+  - The problem must get closer to the base case each time, or we never stop.
+
+Example structure:
+
+  public static int factorial(int n) {
+      if (n <= 1)           // BASE CASE: we know 0! = 1 and 1! = 1
+          return 1;
+      return n * factorial(n - 1);   // RECURSIVE CASE: n! = n * (n-1)!
+  }
+
+================================================================================
+3. HOW RECURSION WORKS (THE CALL STACK)
+================================================================================
+- When a method is called, the JVM pushes that call onto the "call stack."
+- When a method calls itself, a NEW activation is pushed (with the new
+  parameter values).
+- When a method returns, its activation is popped and control goes back to
+  the caller.
+- Recursion "winds" down to the base case (calls keep stacking), then
+  "unwinds" back up (returns combine to produce the final answer).
+
+Trace factorial(3):
+  factorial(3) → 3 * factorial(2)   ... wait for factorial(2)
+  factorial(2) → 2 * factorial(1)   ... wait for factorial(1)
+  factorial(1) → return 1           ... base case!
+  factorial(2) → 2 * 1 = 2, return 2
+  factorial(3) → 3 * 2 = 6, return 6
+  Result: 6
+
+================================================================================
+4. TRACING RECURSIVE CALLS (STEP BY STEP)
+================================================================================
+Always:
+  1. Identify the base case. When does the method stop calling itself?
+  2. For each call, write the parameter value and whether it hits base case
+     or recursive case.
+  3. When you hit the base case, write the return value.
+  4. "Unwind": use that return value in the previous caller, compute, return
+     up the chain.
+
+Example: countDown(3) prints 3, 2, 1, "Go!"
+
+  void countDown(int n) {
+      if (n <= 0) {           // base case
+          System.out.println("Go!");
+          return;
+      }
+      System.out.println(n);
+      countDown(n - 1);       // recursive case
+  }
+
+Trace:
+  countDown(3) → prints 3, calls countDown(2)
+  countDown(2) → prints 2, calls countDown(1)
+  countDown(1) → prints 1, calls countDown(0)
+  countDown(0) → prints "Go!", returns
+  then each previous call returns (nothing else to do).
+
+================================================================================
+5. COMMON PATTERNS
+================================================================================
+- Single recursive call (e.g., factorial, countDown): one call per step,
+  then combine with current value on the way back.
+- Multiple recursive calls: method may call itself more than once (e.g., on
+  left and right subtrees). You will see this in later lessons.
+
+AP EXAM: You must be able to trace recursive methods and identify base vs
+recursive case. Practice with the examples in this folder.
+
+PRACTICE: See FactorialTrace.java and CountDown.java in this folder.
+================================================================================

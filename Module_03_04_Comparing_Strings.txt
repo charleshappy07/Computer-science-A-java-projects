@@ -1,0 +1,605 @@
+Module 3.04 - Comparing Strings
+================================
+
+COMPARING STRINGS
+-----------------
+
+THE PROBLEM:
+Numbers can be compared with conditional statements and relational operators, but 
+what about strings of characters? For example, what is your prediction about the 
+following code segment?
+
+String courseName = "AP Computer Science A";
+
+if(courseName == "AP Computer Science A")
+     System.out.println("You are in the right class.");
+else
+     System.out.println("Better check your schedule.");
+
+THE ISSUE:
+This is the same pattern used to compare numeric values, so this conditional 
+statement is written to try to determine if the contents of the courseName object 
+contains the String literal in quotes. However, as you will shortly see, 
+appearances can be deceiving because Java does NOT handle primitive data types and 
+String objects in the same way when it comes to issues of equality.
+
+TWO KINDS OF EQUALITY:
+With objects of any type, two kinds of equality comparisons are possible:
+1. IDENTITY EQUALITY
+2. CONTENT EQUALITY
+
+IDENTITY EQUALITY:
+Identity equality refers to whether two objects are actually the same object.
+
+CONTENT EQUALITY:
+Content equality indicates whether two objects contain equal values.
+
+FOCUS OF THIS LESSON:
+This lesson deals primarily with CONTENT EQUALITY, for which relational operators 
+will NOT work. Instead, Java provides a host of String class methods to evaluate 
+and manipulate the contents of String reference variables.
+
+===================================================================================
+
+THE KEY DIFFERENCE
+------------------
+
+PRIMITIVE DATA TYPES:
+Regardless of the number of alternative outcomes involved, writing condition 
+statements with primitive data types is straightforward. One of three structures 
+will apply:
+- if
+- if-else
+- if-else-if
+
+And relational operators give you six different ways to compare:
+- <
+- >
+- <=
+- >=
+- ==
+- !=
+
+STRING OBJECTS:
+However, content equality of String objects must be compared with methods of the 
+String class, NOT with relational operators.
+
+===================================================================================
+
+THE equals() METHOD
+-------------------
+
+THE SIMPLEST WAY:
+The simplest way to evaluate the equality of String objects is with the equals() 
+method, which is summarized in the Java API entry shown below:
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and Description
+------------------|------------------------------------------
+boolean           | equals(Object anObject)
+                  | Compares this string to the specified object.
+
+HOW IT WORKS:
+The equals() method takes one parameter, which will be a String object for now, 
+and returns a boolean value that can only be true or false. Case matters when 
+evaluating Strings, so there are additional methods that deal with uppercase and 
+lowercase information, as well as some methods that simply ignore case altogether.
+
+IMPORTANT: Strings are objects! Always use the String methods to compare their 
+values.
+
+===================================================================================
+
+UNEXPECTED RESULTS WITH RELATIONAL OPERATORS
+---------------------------------------------
+
+THE PROBLEM:
+If relational operators are used to compare String objects, you may get some 
+unexpected results.
+
+EXAMPLE CODE:
+
+String str = "APCS";
+String str1 = str.substring(0,1);
+String str2 = str.substring(0,1);
+
+System.out.println("The string values: " + str1 + " and " + str2);
+System.out.println(" str1 == str2 : " + (str1 == str2) );
+System.out.println(" str1.equals(str2) : " + str1.equals(str2) );
+
+OUTPUT:
+The string values: A and A
+
+str1 == str2 : false
+str1.equals(str2) : true
+
+THE SURPRISE:
+You'll discover str1 and str2 both have a content value of "A", but:
+- Comparison with the relational operator == yields FALSE
+- Comparison with the String method equals() yields TRUE
+
+===================================================================================
+
+USEFUL STRING METHODS
+---------------------
+
+String class methods are frequently necessary to process alphanumeric data, and 
+you will use them throughout the course.
+
+SOME OF THE MOST USEFUL STRING METHODS:
+- equals()
+- equalsIgnoreCase()
+- toUpperCase()
+- toLowerCase()
+- compareTo()
+- compareToIgnoreCase()
+
+The descriptive names give a clue about the purpose of each method, although there 
+may be some surprises. Be sure to examine the Detail and Summary sections of the 
+String class in the Java API for further information about these methods.
+
+YOUR TURN:
+
+1. Create a new project "03.04 Comparing Strings" in the Mod03 Lessons folder
+2. Download each of the following demo programs to the newly created project:
+   - EqualsDemo.java
+   - ToCaseDemo.java
+   - CompareToDemo.java
+3. Open and examine the source code and run the programs
+4. Experiment with each method until you understand how it works
+
+===================================================================================
+
+EQUALSDEMO PROGRAM
+------------------
+
+/**
+ * The purpose of this program is to demonstrate the use of the
+ * equals() and equalsIgnoreCase() methods.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class EqualsDemo
+{
+    public static void main(String[] args)
+    {
+        Scanner in = new Scanner(System.in);
+        
+        // Try different input values such as:
+        //  ap computer science a
+        //  AP Computer Science A
+        //  APCS
+        // Notice the output for each input.
+        
+        System.out.print("Please enter the name of your course: ");
+        String course = in.nextLine();
+        System.out.println();
+        
+        if(course.equals("AP Computer Science A"))
+        {
+            System.out.println("Welcome to " + course);
+            System.out.println("Today we are covering how to compare Strings and");
+            System.out.println("multi-line blocks of code.");
+        }
+        else if(course.equalsIgnoreCase("AP Computer Science A"))
+        {
+            System.out.println("Welcome to " + course);
+            System.out.println("The course name counted as a match even ");
+            System.out.println("though proper capitalization was not used.");
+        }
+        else
+        {
+            System.out.println("Sorry, this is not " + course);
+            System.out.println("Please check your schedule.");
+        }
+    }
+}
+
+===================================================================================
+
+TOCASEDEMO PROGRAM
+------------------
+
+/**
+ * The purpose of this program is to demonstrate the use of the
+ * toUpperCase() and toLowerCase() methods.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class ToCaseDemo
+{
+    public static void main(String[] args)
+    {
+        Scanner in = new Scanner(System.in);
+        
+        //Demonstration of toUpperCase() method
+        System.out.println("Please enter a word or sentence in all lowercase letters. ");
+        String userInput = in.nextLine();
+        System.out.println();
+        
+        String upperCase = userInput.toUpperCase();
+        System.out.println("Original input: " + userInput);
+        System.out.println("In upper case: " + upperCase);
+        System.out.println("\n\n");
+        
+        // Demonstration of toLowerCase() method
+        System.out.println("Please enter a word or sentence in all uppercase letters. ");
+        userInput = in.nextLine();
+        System.out.println();
+        
+        String lowerCase = userInput.toLowerCase();
+        System.out.println("Original input: " + userInput);
+        System.out.println("In lower case: " + lowerCase);
+    }
+}
+
+===================================================================================
+
+COMPARETOEDEMO PROGRAM
+----------------------
+
+/**
+ * The purpose of this program is to demonstrate the use of the
+ * compareTo() and compareToIgnoreCase() methods.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class CompareToDemo
+{
+    public static void main(String[] args)
+    {
+        String myWord = "programming";
+        Scanner in = new Scanner(System.in);
+        
+        System.out.print("Please enter a word: ");
+        String yourWord = in.next();
+        System.out.println();
+        
+        // Try both statements at separate times. How does the output change?
+        int value = yourWord.compareTo(myWord);
+        //int value = yourWord.compareToIgnoreCase(myWord);
+        
+        System.out.println("The value returned after comparing is: " + value );
+        System.out.println();
+        
+        System.out.println("In an alphabetized list of words, our words would be written in this order: ");
+        System.out.println();
+        
+        if(value < 0)
+        {
+            System.out.println("    " + yourWord);
+            System.out.println("    " + myWord);
+        }
+        else if(value > 0)
+        {
+            System.out.println("    " + myWord);
+            System.out.println("    " + yourWord);
+        }
+        else
+        {
+            System.out.println("    " + yourWord);
+            System.out.println("    " + myWord);
+            System.out.println("We chose the same word");
+        }
+    }
+}
+
+===================================================================================
+
+METHOD DETAILS
+--------------
+
+1. equals() and equalsIgnoreCase()
+-----------------------------------
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and Description
+------------------|--------------------------------------------------
+boolean           | equals(Object anObject)
+                  | Compares this string to the specified object.
+                  |
+boolean           | equalsIgnoreCase(String anotherString)
+                  | Compares this String to another String, ignoring 
+                  | case considerations.
+
+HOW TO USE:
+Use the EqualsDemo.java file to test the methods.
+
+RETURNS:
+A Boolean value of true is returned if the content value of the String object the 
+method was invoked on matches the content value of the String object passed as a 
+parameter. Otherwise, false is returned.
+
+IMPORTANT: The equals() method is CASE-SENSITIVE.
+
+2. toUpperCase() and toLowerCase()
+----------------------------------
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and Description
+------------------|--------------------------------------------------
+String            | toUpperCase()
+                  | Converts all of the characters in this String to 
+                  | upper case using the rules of the default locale.
+                  |
+String            | toLowerCase(Locale locale)
+                  | Converts all of the characters in this String to 
+                  | lower case using the rules of the given Locale.
+
+HOW TO USE:
+Use the ToCaseDemo.java file to discover how these methods work.
+
+HOW THEY WORK:
+The toUpperCase() and toLowerCase() methods are pretty straightforward. The String 
+value returned will be the content value of the String object in which the method 
+was invoked with all the characters as all uppercase or all lowercase.
+
+3. compareTo() and compareToIgnoreCase()
+-----------------------------------------
+
+METHOD SUMMARY:
+
+Modifier and Type | Method and Description
+------------------|--------------------------------------------------
+int               | compareTo(String anotherString)
+                  | Compares two strings lexicographically.
+                  |
+int               | compareToIgnoreCase(String str)
+                  | Compares two strings lexicographically, ignoring 
+                  | case differences.
+
+HOW TO USE:
+Time to run the CompareToDemo.java file. Be sure to use different input values 
+and look closely at the output. Do you notice any patterns?
+
+HOW IT WORKS:
+The compareTo() method will test the content value of the String the method is 
+invoked on to the content value of the String passed as a parameter.
+
+RETURN VALUES:
+- If the first String alphabetically comes BEFORE the second String, a NEGATIVE 
+  integer is returned
+- If the first String would be alphabetized AFTER the second String, a POSITIVE 
+  integer is returned
+- If both Strings have the SAME content value, the integer 0 is returned
+
+===================================================================================
+
+USING SELECTION AND STRING METHODS
+-----------------------------------
+
+TEXT-BASED MENUS:
+Single characters are commonly used as input for text-based menus, as illustrated 
+in the first screenshot image shown. An alphanumeric character represents a 
+specific menu option, and choosing the symbol causes the program to execute a 
+specific block of code.
+
+EXAMPLE OUTPUT 1:
+
+This program will perform arithmetic operations on two numbers you enter. 
+Do not enter a 0, please.
+
+Please enter two integers separated by a space: 10 5
+
+Select a letter that corresponds to a menu option
+[A] Addition
+[S] Subtraction
+[M] Multiplication
+[D] Division
+[R] Remainder
+[Q] Quit
+
+Enter A, S, M, D, R, or Q: a
+
+You chose A for addition
+10 plus 5 equals 15
+
+IMPORTANT NOTE:
+Notice what character was entered for the Addition menu choice. Although the user 
+did not follow directions and entered a lowercase letter, the program did not 
+crash.
+
+EXAMPLE OUTPUT 2:
+
+This program will perform arithmetic operations on two numbers you enter. 
+Do not enter a 0, please.
+
+Please enter two integers separated by a space: 10 6
+
+Select a letter that corresponds to a menu option
+[A] Addition
+[S] Subtraction
+[M] Multiplication
+[D] Division
+[R] Remainder
+[Q] Quit
+
+Enter A, S, M, D, R, or Q: z
+
+You did not choose a valid menu option!
+
+HANDLING ERRORS:
+The second screenshot shows a common user entry mistake: incorrect input. Once 
+again, the program did not crash even though one of the menu options was not 
+chosen. Instead, the program simply terminated in a user-friendly way with a 
+notice to the user about the incorrect entry.
+
+===================================================================================
+
+MATHMENU PROGRAM EXERCISE
+--------------------------
+
+YOUR TURN:
+
+1. Download the MathMenu.java file to the 03.04 Comparing Strings project
+2. Open the file, study the source code, and look carefully at the program 
+   comments
+3. After you understand the purpose and design of the program, complete the 
+   missing code so that all menu options work correctly
+4. Include an option to handle incorrect data entry
+
+MATHMENU PROGRAM (INCOMPLETE):
+
+/**
+ * The purpose of this program is to illustrate providing
+ * a menu for the user and the use of methods for String
+ * comparisons.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class MathMenu
+{
+    public static void main(String[] args)
+    {
+        int answer;                                 //variable for answer to arithmetic calculations
+        Scanner in = new Scanner(System.in);        //Scanner class object
+        
+        //Input
+        System.out.println("This program will perform arithmetic operations");
+        System.out.println("on two numbers you enter.  Do not enter a 0, please.");
+        System.out.println();
+        System.out.print("Please enter two integers separated by a space: ");
+        int num1 = in.nextInt();                    //first number entered
+        int num2 = in.nextInt();                    //second number entered
+        System.out.println();
+        
+        //Display menu
+        System.out.println("Select a letter that corresponds to a menu option");
+        System.out.println("[A] Addition");
+        System.out.println("[S] Subtraction");
+        System.out.println("[M] Multiplication");
+        System.out.println("[D] Division");
+        System.out.println("[R] Remainder");
+        System.out.println("[Q] Quit");
+        System.out.print("Enter A, S, M, D, R, or Q: ");
+        String choice = in.next();
+        System.out.println();
+        
+        // Perform requested arithmetic and print answer
+        if(choice.equalsIgnoreCase("A"))              //why isn't the equals() method used here?
+        {
+            System.out.println("You chose A for addition");
+            System.out.print(num1 + " plus " + num2 + " equals ");
+            answer = num1 + num2;
+            System.out.println(answer);
+        }
+        //missing other menu options
+        else
+        {
+             System.out.println("You did not choose a valid menu option!");
+        }
+     }//end of main method
+}//end of class
+
+KEY QUESTION:
+Why isn't the equals() method used here? Why is equalsIgnoreCase() used instead?
+
+ANSWER:
+The equalsIgnoreCase() method is used so that users can enter either uppercase or 
+lowercase letters (A or a), making the program more user-friendly and forgiving of 
+user input variations.
+
+YOUR TASK:
+Complete the missing menu options for:
+- [S] Subtraction
+- [M] Multiplication
+- [D] Division
+- [R] Remainder
+- [Q] Quit
+
+And handle incorrect input with the else statement.
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. STRING COMPARISON
+   - NEVER use == or != to compare String content
+   - Use String class methods instead
+   - == compares object identity (memory location)
+   - String methods compare content
+
+2. equals() METHOD
+   - Returns boolean (true or false)
+   - Case-sensitive comparison
+   - Syntax: string1.equals(string2)
+
+3. equalsIgnoreCase() METHOD
+   - Returns boolean (true or false)
+   - Case-insensitive comparison
+   - More user-friendly for input validation
+   - Syntax: string1.equalsIgnoreCase(string2)
+
+4. toUpperCase() and toLowerCase()
+   - Convert entire String to upper or lower case
+   - Return a new String (original unchanged)
+   - Useful for standardizing input
+   - Syntax: string.toUpperCase() or string.toLowerCase()
+
+5. compareTo() METHOD
+   - Returns int (negative, zero, or positive)
+   - Compares strings lexicographically (alphabetically)
+   - Returns < 0 if first string comes before second
+   - Returns > 0 if first string comes after second
+   - Returns 0 if strings are equal
+   - Case-sensitive
+
+6. compareToIgnoreCase() METHOD
+   - Same as compareTo() but ignores case
+   - Useful for alphabetical sorting
+
+7. IDENTITY VS. CONTENT EQUALITY
+   - Identity: Are they the same object in memory?
+   - Content: Do they contain the same characters?
+   - Use == for identity (rarely needed)
+   - Use .equals() for content (most common)
+
+8. PRACTICAL APPLICATIONS
+   - Menu systems (handling user choices)
+   - Input validation
+   - Password checking
+   - Name comparison
+   - Alphabetical sorting
+
+9. USER-FRIENDLY PROGRAMMING
+   - Use equalsIgnoreCase() for forgiving input
+   - Handle invalid input gracefully
+   - Don't let programs crash on bad input
+   - Provide clear error messages
+
+10. COMMON MISTAKES
+    - Using == instead of .equals()
+    - Forgetting that equals() is case-sensitive
+    - Not handling user input variations
+    - Comparing null strings without checking
+
+11. BEST PRACTICES
+    - Always use String methods for comparison
+    - Use equalsIgnoreCase() for user input
+    - Test with various inputs (upper, lower, mixed case)
+    - Handle invalid input with else statements
+    - Make programs user-friendly
+
+===================================================================================
+
+
+
+
+
+

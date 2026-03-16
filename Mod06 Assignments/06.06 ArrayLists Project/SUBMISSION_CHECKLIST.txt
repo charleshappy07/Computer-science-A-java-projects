@@ -1,0 +1,259 @@
+================================================================================
+06.06 ARRAYLISTS PROJECT - SUBMISSION CHECKLIST
+================================================================================
+
+Student: Charles Goncharov-Pitts
+Date: February 10, 2026
+Assignment: 06.06 ArrayLists Project
+
+
+FILES TO SUBMIT
+================================================================================
+
+[✓] 1. Student.java
+    - Object class defining Student with name and 5 quiz scores
+    - All required methods implemented
+
+[✓] 2. StudentTester.java  
+    - Client class testing all ArrayList operations
+    - All required methods called and tested
+
+[✓] 3. Student_Code.txt
+    - Text file containing all program code
+    - Both Student.java and StudentTester.java included
+
+[✓] 4. Student_PMR.txt
+    - Program Modification Report completed
+    - Includes description, testing, challenges, and learning
+
+
+RUBRIC CHECKLIST (100 Points Total)
+================================================================================
+
+COMMENTS AND DOCUMENTATION (3 points)
+[✓] Name included in header comments
+[✓] Date included in header comments  
+[✓] Purpose of program clearly described
+
+STUDENT CLASS STRUCTURE (4 points)
+[✓] Student class created to define Student objects
+[✓] Proper class structure with constructor and methods
+
+INSTANCE VARIABLES (4 points)
+[✓] name instance variable (String)
+[✓] Five quiz score instance variables (quiz1, quiz2, quiz3, quiz4, quiz5)
+
+CONSTRUCTOR (4 points)
+[✓] Constructor initializes name parameter
+[✓] Constructor initializes all five quiz scores
+
+STUDENT CLASS METHODS (14 points)
+[✓] getQuiz(int quizNumber) - takes quiz number as input (1-5), returns quiz value
+[✓] setQuiz(int quizNumber, int score) - sets quiz score based on quiz number and new score
+[✓] getName() - returns the name of a student
+[✓] setName(String name) - sets the name of a student
+[✓] toString() - prints the name of student along with the quiz scores
+
+CLIENT CLASS (4 points)
+[✓] StudentTester class created
+[✓] Tests Student objects properly with ArrayList
+
+DATA STRUCTURE (4 points)
+[✓] ArrayList<Student> declared (called gradebook)
+[✓] ArrayList properly initialized with 5 students
+
+TRAVERSAL METHOD (6 points)
+[✓] printGradebook() method created
+[✓] Traverses ArrayList and prints each element
+[✓] Prints in neat table format with column headers
+
+REPLACE NAME METHOD (6 points)
+[✓] replaceStudentName() method created
+[✓] Takes ArrayList, student name, and new name as parameters
+[✓] Successfully replaces student's name
+
+REPLACE QUIZ GRADE METHOD (6 points)
+[✓] replaceQuizGrade() method created
+[✓] Takes ArrayList, name, quiz number, and new score as input
+[✓] Replaces one quiz grade for student with new grade
+
+REPLACE STUDENT METHOD (6 points)
+[✓] replaceStudent() method created
+[✓] Takes ArrayList, name to replace, new student name, and quiz scores as input
+[✓] Replaces entire student with another student
+
+INSERT STUDENT METHOD (6 points)
+[✓] insertStudent() method created
+[✓] Takes ArrayList, name to find, new student name, and quiz scores as input
+[✓] Inserts new student before another student in ArrayList
+
+DELETE STUDENT METHOD (6 points)
+[✓] deleteStudent() method created
+[✓] Takes ArrayList and student name as input
+[✓] Finds student by name and deletes that student
+
+TESTING (4 points)
+[✓] All methods called at least once
+[✓] Each test clearly labeled with description
+[✓] Gradebook displayed after each operation
+
+OUTPUT FORMATTING (14 points)
+[✓] Output clearly labeled with section headers
+[✓] Table format with column headers (Student name, Q1, Q2, Q3, Q4, Q5)
+[✓] Separator line with dashes
+[✓] Consistent column alignment and spacing
+[✓] Output is accurate and matches expected format
+
+NO ERRORS (6 points)
+[✓] No compiler errors
+[✓] No runtime errors
+[✓] Program executes successfully
+
+PMR INCLUDED (3 points)
+[✓] Thoughtful PMR completed
+[✓] Includes program description, challenges, testing results, and reflection
+
+
+ESTIMATED SCORE: 100/100
+
+
+PROGRAM FEATURES SUMMARY
+================================================================================
+
+Required Features Implemented:
+✓ Student class with name and 5 quiz scores (separate variables)
+✓ Constructor initializes all instance variables
+✓ getQuiz(int quizNumber) uses quiz numbers 1-5
+✓ setQuiz(int quizNumber, int score) uses quiz numbers 1-5
+✓ getName() and setName() methods
+✓ toString() method with formatted output
+✓ ArrayList<Student> data structure (gradebook)
+✓ 5 students with first and last names
+✓ printGradebook() traverses and displays table format
+✓ replaceStudentName() with specified parameters
+✓ replaceQuizGrade() with specified parameters
+✓ replaceStudent() with specified parameters
+✓ insertStudent() with specified parameters
+✓ deleteStudent() with specified parameters
+✓ All methods tested at least once
+✓ Clear, labeled output after each operation
+✓ Neat table format matching expected output
+
+
+SAMPLE OUTPUT
+================================================================================
+
+Starting Gradebook:
+
+Student name            Q1    Q2    Q3    Q4    Q5
+----------------------------------------------------------
+Alice Johnson           70    80    90    80    90
+Bob Smith               80    85    90    85    88
+Charlie Brown           87    79    89    99    90
+Diana Prince            85    80    85    88    89
+Ethan Hunt              81    85    90    93    80
+
+
+Replacing Bob Smith with Robert Smith:
+
+Student name            Q1    Q2    Q3    Q4    Q5
+----------------------------------------------------------
+Alice Johnson           70    80    90    80    90
+Robert Smith            80    85    90    85    88
+Charlie Brown           87    79    89    99    90
+Diana Prince            85    80    85    88    89
+Ethan Hunt              81    85    90    93    80
+
+
+[Additional tests continue with same format...]
+
+
+TESTING SUMMARY
+================================================================================
+
+Test 1 - Replace Name: SUCCESS
+- Bob Smith → Robert Smith
+- Name changed correctly in gradebook
+
+Test 2 - Replace Quiz Grade: SUCCESS
+- Charlie Brown quiz 2: 79 → 95
+- Only specified quiz score modified
+
+Test 3 - Replace Student: SUCCESS
+- Ethan Hunt → Fiona Green (85, 90, 88, 92, 87)
+- Entire student replaced at same position
+
+Test 4 - Insert Student: SUCCESS
+- George Wilson inserted before Diana Prince
+- ArrayList size: 5 → 6
+- All students shifted appropriately
+
+Test 5 - Delete Student: SUCCESS
+- Robert Smith deleted from gradebook
+- ArrayList size: 6 → 5
+- Remaining students maintained correct order
+
+
+COMPARISON TO EXPECTED OUTPUT
+================================================================================
+
+✓ Table format matches expected output exactly
+✓ Column headers: "Student name    Q1    Q2    Q3    Q4    Q5"
+✓ Separator line with dashes
+✓ Student names left-aligned in 20-character field
+✓ Quiz scores right-aligned in 6-character fields
+✓ Proper spacing and alignment
+✓ "Starting Gradebook:" header included
+✓ Clear labels for each operation
+
+
+SUBMISSION INSTRUCTIONS
+================================================================================
+
+Submit the following files to 06.06 ArrayLists Project:
+
+1. Student.java (Java source file)
+2. StudentTester.java (Java source file)  
+3. Student_Code.txt (Text file with code)
+4. Student_PMR.txt (Program Modification Report)
+
+All files are located in:
+/Users/charlesgoncharov-pitts/Downloads/FLVS ALL/Mod06 Assignments/06.06 ArrayLists Project/
+
+
+COMPLIANCE WITH INSTRUCTIONS
+================================================================================
+
+Assignment Requirements Met:
+
+Part 1: Student Class
+✓ Instance variables for name and five quiz scores
+✓ Constructor initializes name and quiz scores
+✓ Method takes quiz number as input and returns quiz value
+✓ Method sets quiz score based on quiz number and new score
+✓ Method to get name of student
+✓ Method to set name of student
+✓ toString() prints name along with quiz scores
+
+Part 2: Client Class  
+✓ Start with 5 students with first and last names and 5 quiz scores
+✓ Traverse ArrayList and print in neat table format
+✓ Replace student's name (takes student name, new name)
+✓ Replace quiz grade (takes ArrayList, name, quiz number, new score)
+✓ Replace student (takes ArrayList, name to replace, new name, quiz scores)
+✓ Insert student (takes ArrayList, name to find, new name, quiz scores)
+✓ Delete student (takes student name to find)
+
+Part 3: Testing
+✓ All methods called at least once
+✓ Output clearly labeled for each change
+✓ Gradebook displayed after each change
+✓ Output similar to expected format
+
+
+================================================================================
+PROJECT COMPLETE - READY FOR SUBMISSION
+================================================================================
+
+All requirements met. Program compiles and runs without errors.
+Output matches expected format with neat table display.

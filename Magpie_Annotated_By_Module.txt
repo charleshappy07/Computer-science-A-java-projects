@@ -1,0 +1,455 @@
+================================================================================
+MAGPIE.JAVA - ANNOTATED BY MODULE/LESSON
+================================================================================
+Each line is labeled with the FLVS module where that concept was taught
+================================================================================
+
+/**
+ * Magpie - A simple chatbot that responds to user input
+ * 
+ * @author Charles Goncharov-Pitts
+ * @date December 14, 2025
+ * @purpose Chatbot that uses string processing to simulate conversation
+ */
+// Lines 1-7: MODULE 04.02 - Writing Classes
+// Javadoc comments and @author, @purpose tags
+
+
+public class Magpie
+// Line 9: MODULE 04.02 - Getting Started with Objects
+// Creating a class (blueprint for objects)
+
+{
+    /**
+     * Get a default greeting
+     * @return a greeting
+     */
+    public String getGreeting()
+    // Line 15: MODULE 02.05 - Methods
+    // Method header: public return-type methodName()
+    // Also MODULE 04.01 - Procedural Abstraction (methods)
+    
+    {
+        return "Hello, let's talk!";
+        // Line 17: MODULE 02.02 - String Objects
+        // Returning a String literal
+    }
+    
+    /**
+     * Gives a response to a user statement
+     * @param statement the user statement
+     * @return a response based on the rules given
+     */
+    public String getResponse(String statement)
+    // Line 25: MODULE 02.05 - Methods (with parameters)
+    // MODULE 04.01 - Procedural Abstraction
+    
+    {
+        String response = "";
+        // Line 27: MODULE 01.04 - Integers and Variables
+        // Variable declaration and initialization
+        // MODULE 02.02 - String Objects (String type)
+        
+        statement = statement.trim();
+        // Line 28: MODULE 02.02 - String Objects
+        // String method: trim() removes whitespace
+        
+        // Use findPhrase to check for keywords as whole words
+        if (findPhrase(statement, "no", 0) >= 0)
+        // Line 31: MODULE 03.01 - Making Decisions IF Statements
+        // if statement with boolean condition
+        // MODULE 02.05 - Methods (calling a method with parameters)
+        // >= operator from MODULE 01.05 - Programming Expressions
+        
+        {
+            response = "Why so negative?";
+            // Line 33: MODULE 02.02 - String Objects
+            // String assignment
+        }
+        else if (findPhrase(statement, "mother", 0) >= 0
+                || findPhrase(statement, "father", 0) >= 0
+                || findPhrase(statement, "sister", 0) >= 0
+                || findPhrase(statement, "brother", 0) >= 0)
+        // Lines 35-38: MODULE 03.02 - IF ELSE Statements
+        // else if structure
+        // MODULE 03.05 - Logical Operators
+        // || (OR) operator to combine multiple conditions
+        
+        {
+            response = "Tell me more about your family.";
+            // Line 40: MODULE 02.02 - String Objects
+        }
+        // Activity 2: Check for math or science
+        else if (findPhrase(statement, "math", 0) >= 0
+                || findPhrase(statement, "science", 0) >= 0)
+        // Lines 43-44: MODULE 03.03 - IF ELSE IF and Nested IF
+        // Multiple else if statements
+        // MODULE 03.05 - Logical Operators (||)
+        
+        {
+            response = "Is that your favorite class?";
+        }
+        // Activity 2: Check for school name (customize this!)
+        else if (findPhrase(statement, "packer high school", 0) >= 0
+                || findPhrase(statement, "packer", 0) >= 0)
+        {
+            response = "Packer High School is the best school!";
+        }
+        // Activity 2: Custom keyword - video games
+        else if (findPhrase(statement, "video game", 0) >= 0
+                || findPhrase(statement, "gaming", 0) >= 0
+                || findPhrase(statement, "game", 0) >= 0)
+        {
+            response = "I love video games too! What's your favorite?";
+        }
+        // Activity 3: Transform "I want" statements
+        else if (findPhrase(statement, "i want", 0) >= 0)
+        {
+            response = transformIWantStatement(statement);
+            // Line 64: MODULE 02.05 - Methods
+            // Calling a method and assigning its return value
+        }
+        // Activity 3: Transform "Would you like to" statements
+        else if (findPhrase(statement, "would you like to", 0) >= 0)
+        {
+            response = transformWouldYouLikeStatement(statement);
+        }
+        else
+        // Line 71: MODULE 03.02 - IF ELSE Statements
+        // else clause (default case)
+        
+        {
+            response = getRandomResponse();
+        }
+        
+        return response;
+        // Line 76: MODULE 02.05 - Methods
+        // return statement
+    }
+    
+    /**
+     * Search for one word in phrase. The search is not case
+     * sensitive. This method will check that the given goal
+     * is not a substring of a longer string (so, for
+     * example, "I know" does not contain "no").
+     *
+     * @param statement the string to search
+     * @param goal the string to search for
+     * @param startPos the character of the string to begin the search at
+     * @return the index of the first occurrence of goal in
+     *         statement or -1 if it's not found
+     */
+    private int findPhrase(String statement, String goal, int startPos)
+    // Line 91: MODULE 04.04 - Overloading and Encapsulation
+    // private method (encapsulation)
+    // MODULE 02.05 - Methods (parameters and return type)
+    
+    {
+        String phrase = statement.trim().toLowerCase();
+        // Line 93: MODULE 02.02 - String Objects
+        // Chaining methods: trim() then toLowerCase()
+        // toLowerCase() makes search case-insensitive
+        
+        goal = goal.toLowerCase();
+        // Line 94: MODULE 02.02 - String Objects
+        // toLowerCase() method
+        
+        // The only change to indexOf is that it will start at a given position
+        int pos = phrase.indexOf(goal, startPos);
+        // Line 97: MODULE 02.02 - String Objects
+        // indexOf(String, int) - finds string starting at position
+        // MODULE 01.04 - Integers and Variables (int type)
+        
+        // While goal is found in the phrase
+        while (pos >= 0)
+        // Line 100: MODULE 03.06 - Repetition While Loops
+        // while loop with boolean condition
+        
+        {
+            // Check for a space or punctuation before the goal
+            if (pos > 0)
+            // Line 103: MODULE 03.01 - Making Decisions IF Statements
+            // MODULE 01.05 - Programming Expressions (> operator)
+            
+            {
+                String before = phrase.substring(pos - 1, pos);
+                // Line 105: MODULE 02.02 - String Objects
+                // substring(int from, int to) extracts characters
+                // MODULE 01.05 - Programming Expressions (arithmetic: pos - 1)
+                
+                if (before.compareTo("a") >= 0 && before.compareTo("z") <= 0)
+                // Line 106: MODULE 02.02 - String Objects
+                // compareTo() for lexicographic comparison
+                // MODULE 03.05 - Logical Operators
+                // && (AND) operator to combine conditions
+                // MODULE 01.05 - Programming Expressions (>=, <=)
+                
+                {
+                    // It's a letter, so this is part of a word
+                    // Keep looking
+                    pos = phrase.indexOf(goal, pos + 1);
+                    // Line 110: MODULE 01.05 - Programming Expressions
+                    // Arithmetic: pos + 1
+                    
+                    continue;
+                    // Line 111: MODULE 03.06 - While Loops
+                    // continue statement (skip to next iteration)
+                }
+            }
+            
+            // Check for a space or punctuation after the goal
+            int endPos = pos + goal.length();
+            // Line 116: MODULE 02.02 - String Objects
+            // length() returns number of characters
+            // MODULE 01.05 - Programming Expressions (addition)
+            
+            if (endPos < phrase.length())
+            // Line 117: MODULE 03.01 - IF Statements
+            // MODULE 01.05 - Programming Expressions (< operator)
+            
+            {
+                String after = phrase.substring(endPos, endPos + 1);
+                // Line 119: MODULE 02.02 - String Objects
+                // substring() method
+                
+                if (after.compareTo("a") >= 0 && after.compareTo("z") <= 0)
+                // Line 120: MODULE 02.02 - String Objects (compareTo)
+                // MODULE 03.05 - Logical Operators (&&)
+                
+                {
+                    // It's a letter, so this is part of a word
+                    // Keep looking
+                    pos = phrase.indexOf(goal, pos + 1);
+                    continue;
+                    // Line 125: MODULE 03.06 - While Loops (continue)
+                }
+            }
+            
+            // If we made it here, we've found the word!
+            return pos;
+            // Line 130: MODULE 02.05 - Methods (return statement)
+        }
+        
+        return -1;
+        // Line 133: MODULE 02.05 - Methods
+        // Return -1 to indicate "not found"
+    }
+    
+    /**
+     * Take a statement with "I want <something>" and transform it into
+     * "I would like <something>, too!"
+     * @param statement the user statement, assumed to contain "I want"
+     * @return the transformed statement
+     */
+    private String transformIWantStatement(String statement)
+    // Line 142: MODULE 04.04 - Encapsulation
+    // private method
+    {
+        // Find the position of "I want"
+        int pos = findPhrase(statement, "i want", 0);
+        // Line 145: MODULE 02.05 - Methods (calling another method)
+        
+        // Get everything after "I want " (including the space)
+        String restOfStatement = statement.substring(pos + 7).trim();
+        // Line 148: MODULE 02.02 - String Objects
+        // substring(int from) - gets from index to end
+        // trim() removes extra spaces
+        // MODULE 01.05 - Programming Expressions (pos + 7)
+        
+        // Build the response
+        return "I would like " + restOfStatement + ", too!";
+        // Line 151: MODULE 02.02 - String Objects
+        // String concatenation with + operator
+    }
+    
+    /**
+     * Take a statement with "Would you like to <activity> with me?"
+     * and transform it into "When would you like me to <activity> with you?"
+     * @param statement the user statement, assumed to contain "Would you like to"
+     * @return the transformed statement
+     */
+    private String transformWouldYouLikeStatement(String statement)
+    // Line 160: MODULE 04.04 - Encapsulation (private method)
+    
+    {
+        // Find the position of "Would you like to"
+        int posStart = findPhrase(statement, "would you like to", 0);
+        // Line 163: MODULE 02.05 - Methods (method call)
+        
+        // Find the position of "with me"
+        int posEnd = findPhrase(statement, "with me", 0);
+        // Line 166: MODULE 02.05 - Methods
+        
+        // Extract the activity between them
+        String activity = statement.substring(posStart + 18, posEnd).trim();
+        // Line 169: MODULE 02.02 - String Objects
+        // substring(int from, int to) extracts middle portion
+        // trim() removes spaces
+        // MODULE 01.05 - Programming Expressions (posStart + 18)
+        
+        // Build the response
+        return "When would you like me to " + activity + " with you?";
+        // Line 172: MODULE 02.02 - String Objects
+        // String concatenation with +
+    }
+    
+    /**
+     * Pick a default response to use if nothing else fits.
+     * @return a non-committal string
+     */
+    private String getRandomResponse()
+    // Line 179: MODULE 04.04 - Encapsulation (private method)
+    
+    {
+        final int NUMBER_OF_RESPONSES = 6;
+        // Line 181: MODULE 01.04 - Integers and Variables
+        // final keyword makes it a constant
+        
+        double r = Math.random();
+        // Line 182: MODULE 02.01 - Java Classes and APIs
+        // Math.random() returns random double 0.0 to 0.999...
+        // MODULE 01.04 - Variables (double type)
+        
+        int whichResponse = (int)(r * NUMBER_OF_RESPONSES);
+        // Line 183: MODULE 01.06 - Casting
+        // (int) casts double to int
+        // MODULE 01.05 - Programming Expressions (multiplication)
+        
+        String response = "";
+        // Line 185: MODULE 02.02 - String Objects
+        // Empty String initialization
+        
+        if (whichResponse == 0)
+        // Line 187: MODULE 03.01 - Making Decisions IF Statements
+        // MODULE 01.05 - Programming Expressions (== operator)
+        
+        {
+            response = "Interesting, tell me more.";
+        }
+        else if (whichResponse == 1)
+        // Line 191: MODULE 03.02 - IF ELSE Statements (else if)
+        
+        {
+            response = "Hmmm.";
+        }
+        else if (whichResponse == 2)
+        {
+            response = "Do you really think so?";
+        }
+        else if (whichResponse == 3)
+        {
+            response = "You don't say.";
+        }
+        // Activity 2: Added two more responses
+        else if (whichResponse == 4)
+        // Line 204: MODULE 03.03 - IF ELSE IF and Nested IF
+        // Multiple else if statements
+        
+        {
+            response = "That's fascinating! Keep going.";
+        }
+        else if (whichResponse == 5)
+        {
+            response = "I see. What else is on your mind?";
+        }
+        
+        return response;
+        // Line 213: MODULE 02.05 - Methods (return)
+    }
+}
+
+
+================================================================================
+SUMMARY BY MODULE:
+================================================================================
+
+MODULE 01.04 - Integers and Variables:
+- Variable declarations (String, int, double)
+- final keyword for constants
+- Primitive data types (int, double)
+
+MODULE 01.05 - Programming Expressions:
+- Arithmetic operators (+, -, *)
+- Comparison operators (>, <, >=, <=, ==)
+- Order of operations
+
+MODULE 01.06 - Casting:
+- (int) casting from double to int
+
+MODULE 02.01 - Java Classes and APIs:
+- Math.random() method
+
+MODULE 02.02 - String Objects:
+- String methods: indexOf(), substring(), toLowerCase(), trim(), length(), compareTo()
+- String concatenation with +
+- String literals
+
+MODULE 02.05 - Methods:
+- Method headers (public/private, return type, parameters)
+- Method calls
+- return statements
+- Passing parameters
+
+MODULE 03.01 - Making Decisions IF Statements:
+- if statements
+- Boolean conditions
+
+MODULE 03.02 - IF ELSE Statements:
+- else clause
+- else if structure
+
+MODULE 03.03 - IF ELSE IF and Nested IF:
+- Multiple else if statements
+- Complex conditional chains
+
+MODULE 03.05 - Logical Operators:
+- || (OR) operator
+- && (AND) operator
+- Combining boolean expressions
+
+MODULE 03.06 - Repetition While Loops:
+- while loops
+- continue statement
+
+MODULE 04.01 - Procedural Abstraction:
+- Breaking code into methods
+- Helper methods
+
+MODULE 04.02 - Getting Started with Objects:
+- Creating classes (public class ClassName)
+- Javadoc comments
+
+MODULE 04.04 - Overloading and Encapsulation:
+- private methods (encapsulation)
+- Access modifiers (public vs private)
+
+MODULE 04.07 - Magpie Chatbot Lab:
+- findPhrase() algorithm
+- Transform methods
+- Chatbot structure
+
+
+================================================================================
+MOST FREQUENTLY USED MODULES IN THIS CODE:
+================================================================================
+
+1. MODULE 02.02 - String Objects (45+ times)
+   - Core of the chatbot - all about String manipulation
+
+2. MODULE 03.01-03.05 - Conditionals and Logical Operators (35+ times)
+   - Decision-making logic for keyword detection
+
+3. MODULE 02.05 - Methods (20+ times)
+   - Organizing code into reusable methods
+
+4. MODULE 01.04-01.05 - Variables and Expressions (20+ times)
+   - Basic programming fundamentals
+
+5. MODULE 04.04 - Encapsulation (private methods)
+   - Proper object-oriented design
+
+
+================================================================================
+
+
+

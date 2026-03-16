@@ -1,0 +1,64 @@
+COMPUTER SCIENCE A - MODULE 7.01: TWO-DIMENSIONAL ARRAYS
+=========================================================
+
+LESSON OBJECTIVES:
+- Declare and initialize 2D arrays
+- Access elements using row and column indices
+- Traverse 2D arrays with nested loops
+- Understand row-major order
+
+KEY CONCEPTS:
+=============
+
+1. WHAT IS A 2D ARRAY?
+   - An array of arrays (each row is an array)
+   - Think: grid, table, matrix
+   - Rows and columns: grid[row][column]
+
+2. DECLARING 2D ARRAYS
+   - int[][] grid;
+   - double[][] matrix;
+   - String[][] table;
+
+3. INITIALIZATION
+   - With size:
+     int[][] grid = new int[3][4];   // 3 rows, 4 columns
+   - With initial values:
+     int[][] grid = { {1, 2, 3},
+                      {4, 5, 6},
+                      {7, 8, 9} };
+
+4. ACCESSING ELEMENTS
+   - grid[row][col]
+   - Row index first, column index second
+   - Indices start at 0
+   - grid.length       → number of rows
+   - grid[0].length    → number of columns (in first row)
+
+5. TRAVERSING A 2D ARRAY (nested loops)
+   - Row-by-row (standard):
+     for (int r = 0; r < grid.length; r++) {
+         for (int c = 0; c < grid[r].length; c++) {
+             // process grid[r][c]
+         }
+     }
+   - For-each (if you need every element):
+     for (int[] row : grid) {
+         for (int val : row) {
+             // process val
+         }
+     }
+
+6. RECTANGULAR vs RAGGED ARRAYS
+   - Rectangular: every row has the same number of columns
+   - Ragged: rows can have different lengths (use grid[r].length in inner loop)
+
+AP EXAM NOTES:
+- Know row vs column order
+- Nested loops for traversal
+- grid.length and grid[row].length
+
+PRACTICE:
+- Create a 2D array and print all elements
+- Find the number of rows and columns
+- Sum all elements in a 2D array

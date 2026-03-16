@@ -1,0 +1,26 @@
+07.02 Common 2D Array Algorithms Assignment - Submission Checklist
+=====================================================================
+
+Before submitting to your instructor, complete the following:
+
+[ ] Add your name and date in the comment block at the top of BOTH .java files
+      (Replace [Your Name] and [Date] in PetServices.java and PetServicesTester.java)
+
+[ ] Submit the following to 07.02 Common 2D Array Algorithms assignment:
+
+      1. .java files:
+         - PetServices.java
+         - PetServicesTester.java
+
+      2. .txt files (program code):
+         - PetServices_Code.txt
+         - PetServicesTester_Code.txt
+         (Or one combined .txt with both programs if your instructor prefers.)
+
+      3. Your completed PMR:
+         - PetServices_PMR.txt
+         (Edit the PMR with your own reasoning if you wish; ensure it is thoughtful
+          per rubric.)
+
+[ ] Verify: No compiler or runtime errors when you run PetServicesTester.
+[ ] Verify: Output matches expected (Highest Rated Service: Pet Sitting; Highest Rated Branch: Tampa).

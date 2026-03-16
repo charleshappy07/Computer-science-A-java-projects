@@ -1,0 +1,1035 @@
+Module 3.08 - For Loops
+=======================
+
+FOR LOOPS INTRODUCTION
+----------------------
+
+WHILE LOOP: THE GENERALIST
+The while loop is designed to work in any iterative situation; among loops, it is 
+the generalist and always requires three lines to implement. Counting basically 
+consists of the same three separate statements any time you use while loop.
+
+THREE ELEMENTS REQUIRED FOR ANY LOOP:
+1. A statement to initialize the conditional variable
+2. A Boolean statement to test the conditional variable
+3. A statement within the loop block that eventually changes the state of the 
+   conditional variable so the loop will terminate
+
+FOR LOOP: THE SPECIALIST
+Because counting in ascending and descending order is such a common programming 
+task, many languages define a loop specifically for this purpose: the for loop. 
+The for loop is a specialist. All it does is count.
+
+THE KEY DIFFERENCE:
+The performance of the while and for loops is identical, but there is a 
+significant structural difference. Since the for loop just counts, the three 
+elements common to any iterative structure are condensed into a single statement. 
+Also, because the for loop specializes in counting, its Boolean condition is 
+always numeric.
+
+CHOOSING BETWEEN WHILE AND FOR:
+The context of any programming situation will help you determine when to use a for 
+loop and when to use a while loop for counting.
+
+===================================================================================
+
+COMPARING WHILE AND FOR LOOPS
+------------------------------
+
+COUNTING LOOP FLOWCHART:
+The familiar structure of a counting loop is shown in the following flowchart 
+accompanied by a simple while loop that counts from 0 to 99 by increments of one.
+
+WHILE LOOP EXAMPLE:
+
+int counter = 0; 
+while(counter <= 99)
+{ 
+     System.out.println(counter);
+     counter++; 
+}
+
+THREE ELEMENTS IN WHILE LOOP:
+Every counting loop must include the same three elements:
+1. Initialization of the counter variable
+2. Evaluation of a Boolean condition
+3. Change value of the counter variable
+
+The while loop places these three elements in SEPARATE STATEMENTS.
+
+---
+
+FOR LOOP EXAMPLE:
+Whereas, a for loop can be designed to count from 0 to 99:
+
+for(int counter = 0; counter <= 99; counter++)
+{
+     System.out.println(counter);
+}
+
+THREE ELEMENTS IN FOR LOOP:
+The performance of a counting loop implemented with while or for is exactly the 
+same, so the user would not be able to tell the difference. However, the syntax of 
+a for loop is much more concise because:
+- The counter initialization
+- The Boolean test
+- The counter change value
+...are all combined in a SINGLE STATEMENT separated by semicolons.
+
+AUTOMATION:
+In effect, the for loop automates the process of counting.
+
+CURLY BRACES:
+Since the loop only repeats one statement, the curly braces are not required. If 
+the block of code within a for loop consists of more than one statement, it must 
+be enclosed within a pair of opening and closing curly braces.
+
+SUMMARY:
+The for loop is the simplest of Java's three iterative structures; it specializes 
+in counting.
+
+---
+
+ETEXTBOOK READING:
+Complete the following eTextbook reading and practice:
+
+• 2.8: For Loops
+• 2.8.1: Three Parts of a For Loop
+• 2.8.2: Decrementing Loops
+
+For other practice options, contact your instructor.
+
+===================================================================================
+
+2.8 FOR LOOPS (90 minutes)
+---------------------------
+
+DEFINITION:
+Another type of loop (or iteration) in Java is a for loop. It is usually used 
+when you know how many times you want the loop to execute, as a simple counter-
+controlled loop to do the loop body a set number of times.
+
+COMPARISON TO OTHER LANGUAGES:
+If you took AP CSP with a block programming language like App Inventor, you 
+probably used a for loop block like below that looks very similar to Java for 
+loops. If you have used a language like Scratch or Snap!, you may remember the 
+repeat(n) block where you type in a number of times you want the code to be 
+repeated, just like the AP pseudocode REPEAT block. In fact, almost every 
+programming language has a for or repeat loop.
+
+===================================================================================
+
+2.8.1 THREE PARTS OF A FOR LOOP
+--------------------------------
+
+THE STRUCTURE:
+A for-loop combines all 3 parts of writing a loop in one line to initialize, test, 
+and update the loop control variable. The 3 parts are separated by semicolons (;). 
+Each of the three parts of a for loop declaration is optional (initialization; 
+Boolean expression; update), but the semicolons are not optional.
+
+SYNTAX:
+
+for (initialize; test; update)
+{
+   loop body
+}
+
+THE SHORTCUT:
+The for-loop is almost a shortcut way to write a while loop with all three steps 
+that you need in one line. A for loop can be rewritten into an equivalent while 
+loop (and vice versa).
+
+MAPPING FOR TO WHILE:
+
+FOR LOOP:
+for (int i = 0; i < 10; i++)
+{
+    System.out.println(i);
+}
+
+EQUIVALENT WHILE LOOP:
+int i = 0;                    // initialize
+while (i < 10)                // test
+{
+    System.out.println(i);
+    i++;                      // update
+}
+
+===================================================================================
+
+2.8.2 DECREMENTING LOOPS
+-------------------------
+
+COUNTING BACKWARDS:
+You can also count backwards in a loop starting from the last number and 
+decrementing down to 0 or 1. All 3 parts of the loop must change to count 
+backwards including the test of when to stop.
+
+EXAMPLE:
+For example, for (int i=5; i > 0; i--) counts from 5 down to 1.
+
+PRACTICAL EXAMPLE:
+The method printPopSong prints the words to a song. It initializes the value of 
+the variable i equal to 5 and then checks if i is greater than 0. Since 5 is 
+greater than 0, the body of the loop executes. Before the condition is checked 
+again, i is decreased by 1. When the value in i is equal to 0 the loop stops 
+executing.
+
+===================================================================================
+
+COUNTING WITH A FOR LOOP
+-------------------------
+
+THE TASK:
+It is often necessary to execute a loop a specific number of times. When a loop 
+counts from a low number to a higher number, it is referred to as ASCENDING. This 
+is easily accomplished, as indicated in the following example.
+
+Follow the steps below to see how the for loop works in a program.
+
+YOUR TURN:
+
+STEP 1:
+Create a project called "03.08 More Loops" in the Mod03 Lessons folder.
+
+STEP 2:
+Download the CountingWithForLoops.java file to the newly created project.
+
+STEP 3:
+Download and run the program.
+
+STEP 4:
+Observe the output.
+
+STEP 5:
+Carefully study the following line-by-line explanation of the program:
+
+===================================================================================
+
+COUNTINGWITHFORLOOPS PROGRAM
+-----------------------------
+
+public class CountingWithForLoops
+{
+   public static void main(String [] args)
+   {
+      int theTerminator = 10; //initialize the terminating value
+
+      for(int counter = 0; counter < theTerminator; counter++)
+      {
+         System.out.println("counter = " + counter);
+
+      }//end of for loop
+   }//end of main method
+}//end of class
+
+---
+
+LINE-BY-LINE EXPLANATION:
+
+Line(s) | Purpose of Statement
+--------|----------------------------------------------------------------
+   1    | Declares a class name CountingWithForLoops
+--------|----------------------------------------------------------------
+   2    | Opening curly brace to start the class (matches with closing 
+        | curly brace on line 13)
+--------|----------------------------------------------------------------
+   3    | The main() method where program execution begins
+--------|----------------------------------------------------------------
+   4    | Opening curly brace to start the main() method (matches up 
+        | with line 12)
+--------|----------------------------------------------------------------
+   5    | Declares and initializes theTerminator variable for the loop
+--------|----------------------------------------------------------------
+   6    | White space to improve program readability
+--------|----------------------------------------------------------------
+   7    | The for loop, which initializes the counter to 0, tests the 
+        | terminating condition, and increments the counter value by 1 
+        | after each pass through the loop
+--------|----------------------------------------------------------------
+   8    | Opening curly brace starting the for loop code block (matches 
+        | up with line 11)
+--------|----------------------------------------------------------------
+   9    | Prints the value of the counter variable
+--------|----------------------------------------------------------------
+  10    | White space to improve program readability
+--------|----------------------------------------------------------------
+  11    | Closing curly brace ending the for loop code block (matches 
+        | up with line 8)
+--------|----------------------------------------------------------------
+  12    | Closing curly brace to end the main() method (matches up with 
+        | line 4)
+--------|----------------------------------------------------------------
+  13    | Closing curly brace to end the class (matches with opening 
+        | curly brace on line 2)
+
+===================================================================================
+
+UNDERSTANDING THE FOR LOOP SYNTAX
+----------------------------------
+
+Study the syntax of the for loop carefully. Notice that one statement on line 7 
+handles the three elements of every iterative structure:
+
+THREE PARTS:
+
+1. int counter = 0
+   → Initializes the counter variable
+
+2. counter < theTerminator
+   → Tests the boolean condition to determine when to stop the loop
+
+3. counter++
+   → Increments the counter variable each time through the loop
+
+===================================================================================
+
+EXPERIMENTS WITH FOR LOOPS
+---------------------------
+
+EXPERIMENT 1: SPEED TESTING
+Run the program again after changing the initial value of the theTerminator 
+variable to various larger numbers. Observe the amount of time (in seconds or 
+minutes) a for loop takes to count to 100, 1,000, 10,000, etc.
+
+EXPERIMENT 2: DIFFERENT STARTING VALUES
+Programmers often start loop counting variables at 0, but there are many times 
+when you will need to start at a different number.
+- What happens if you change the initial value of the counter variable to a higher 
+  number or a lower (negative) number?
+- What happens if you accidentally start the counter variable at a number larger 
+  than theTerminator variable?
+
+EXPERIMENT 3: COUNTING BACKWARD
+Modify the program so that it counts backward. Remember −− is the shortcut 
+operator for decrementing by 1.
+
+EXPERIMENT 4: DIFFERENT INCREMENTS
+Modify the program so that it increments/decrements by a different integer (e.g., 
+2, 3, 15, etc.) value. You will no longer be able to use a shortcut increment 
+operator, but what about the += or -= operators?
+
+EXPERIMENT 5: DECIMAL COUNTING
+Change the counter and theTerminator variables to doubles and the values to 
+decimals. Also, change the incrementation to a small decimal value (e.g., 0.5, 
+0.1, 0.01). Be aware that sometimes counting with decimals can lead to problems 
+due to the way double values may be approximated.
+
+EXPERIMENT 6: REMOVING CURLY BRACES
+What happens if you delete the curly braces around the block of code within the 
+for loop?
+
+EXPERIMENT 7: REMOVING PARENTHESES
+What happens if you delete the parentheses around the condition in the for 
+statement?
+
+EXPERIMENT 8: REMOVING SEMICOLONS
+What happens if you delete one or more semicolon(s) within the for statement?
+
+EXPERIMENT 9: ADDING A SEMICOLON
+What happens if you add a semicolon to the end of the for statement, after the 
+closing parentheses?
+
+EXPERIMENT 10: MISSING TYPE DECLARATION
+What happens if you don't declare the type of the counter variable?
+
+===================================================================================
+
+NESTED LOOPS INTRODUCTION
+--------------------------
+
+THE PSEUDOCODE EXAMPLE:
+From your programmer's perspective, picture yourself completing this task based on 
+the algorithm represented by the following pseudocode:
+
+PSEUDOCODE STRUCTURE:
+1. Initialize variables
+2. Outer loop: while the number of coins does not equal 0
+   3. Inner loop: count by 1's from 1 to 100
+      - Put a penny in a coin roll
+   4. Increment the dollars by 1
+5. Report the amount of money raised
+
+THE CONCEPT:
+Nesting one loop inside of the other allowed the task to be efficiently completed. 
+Notice that it is implied that the outside loop uses while and the inside loop 
+uses for. Nested loops may be implemented with any combination of Java's iterative 
+structures.
+
+QUESTION:
+Have you seen any nested loops today?
+
+===================================================================================
+
+NESTED LOOPS EVERYWHERE
+------------------------
+
+THE ODOMETER EXAMPLE:
+Nested loops are everywhere. For example, the place values in a number system 
+represent nested loops. Next time you ride in a car, notice that the odometer 
+registers the number of miles driven.
+
+HOW IT WORKS:
+- Only the digits 0–9 can be displayed at any position on the odometer
+- But because the place values of decimal numbers increase by a power of 10 from 
+  right to left, it is possible to represent numbers larger than 0–9
+- When the number in the first position reaches 9, it loops back to 0 and 
+  increments the number to its left by one
+- When the digit in the tens position reaches 9, it loops back to 0 and increments 
+  the number to its left by one
+
+THE CODE:
+A four-place odometer could be represented as follows. (Notice that there is never 
+a semicolon on a line with a for statement.)
+
+for(int pos4 = 0; pos4 <= 9; pos4++)    //loop in 1000s position
+  for(int pos3 = 0; pos3 <= 9; pos3++)    //loop in 100s position
+    for(int pos2 = 0; pos2 <= 9; pos2++)    //loop in 10s position
+      for(int pos1 = 0; pos1 <= 9; pos1++)    //loop in 1s position
+        System.out.println(pos4 + "" + pos3 + "" + pos2 + "" + pos1);
+
+CAUTION:
+Multilevel nesting is not uncommon in programs; however, nesting to the depth 
+shown in the odometer example increases the likelihood of logical errors in 
+program design, so be cautious.
+
+STRUCTURE NOTE:
+In the example above, each statement down the chain represents the block of code 
+to be repeated. If more than one statement is used within a block, opening and 
+closing curly braces are required. Notice that the last print statement prints the 
+results by calculating the sum of each position variable times its place value.
+
+---
+
+ETEXTBOOK READING:
+2.11 Nested Iteration (90 minutes)
+
+DEFINITION:
+Nested iteration statements (or nested loops) are iteration statements that appear 
+in the body of another iteration statement. Or in simpler terms, a loop inside of 
+another loop.
+
+TYPICAL USE:
+Nested loops are typically used for working with two dimensions, for example 
+printing a rectangle of stars in rows and columns.
+
+HOW THEY WORK:
+When a loop is nested inside another loop, the inner loop runs many times inside 
+the outer loop. In each iteration of the outer loop, the inner loop will be 
+re-started. The inner loop must finish all of its iterations before the outer loop 
+can continue to its next iteration.
+
+===================================================================================
+
+NESTED LOOPS CONTINUED
+-----------------------
+
+PRACTICAL APPLICATIONS:
+Nested loops are very useful in many programming situations.
+
+COMMON ERROR:
+A common error involves which is the inner loop and which is the outer loop.
+
+THE KEY QUESTION:
+Thinking in terms of the odometer example, which loop turns over faster, the ones 
+position or the tens position? The ones!
+
+THE CODE:
+
+for(int pos4 = 0; pos4 <= 9; pos4++)    //loop in 1000s position
+  for(int pos3 = 0; pos3 <= 9; pos3++)    //loop in 100s position
+    for(int pos2 = 0; pos2 <= 9; pos2++)    //loop in 10s position
+      for(int pos1 = 0; pos1 <= 9; pos1++)    //loop in 1s position
+        System.out.println(pos4 + "" + pos3 + "" + pos2 + "" + pos1);
+
+THE RULE:
+The variable that turns over fastest is always the inner loop and should be 
+indented the farthest.
+
+ANALYSIS:
+- The ones position turns over the fastest and is indented farther, so it must be 
+  the inner loop
+- The tens position turns over the second fastest, so it must be within the loop 
+  for position three, the hundreds position
+- The thousands position turns over the slowest and is indented the least, so it 
+  is the outer loop
+
+YOUR TURN:
+
+1. Download the Odometer.java file and save to the 03.08 More Loops project in the 
+   Mod03 Lessons folder
+
+2. Run the program and observe the output. Activate Unlimited Buffering on the 
+   Options menu to see all of the output
+
+3. Play with the program a little before moving on, by adding loops for the fifth 
+   and sixth positions of an odometer. If your car has a digital odometer, it is 
+   probably controlled by a series of nested loops
+
+---
+
+ODOMETER PROGRAM:
+
+/**
+ * The purpose of this program is to demonstrate nested
+ * for loops.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+public class Odometer
+{
+    public static void main(String[] args)
+    {
+        for(int pos4 = 0; pos4 <= 9; pos4++) //loop for 1000s position
+            for(int pos3 = 0; pos3 <= 9; pos3++) //loop for 100s position
+                for(int pos2 = 0; pos2 <= 9; pos2++) //loop for 10s position
+                    for(int pos1 = 0; pos1 <= 9; pos1++) //loop for 1s position
+                        System.out.println(pos4 + "" + pos3 + "" + pos2 + "" + pos1);
+    } //end main
+}//end class
+
+===================================================================================
+
+TRACING LOOPS
+-------------
+
+THE PURPOSE:
+Programmers trace loops to determine if the output they get is what they expected. 
+This process can help validate and debug programs.
+
+EXAMPLE 1: SIMPLE WHILE LOOP
+Review the code below to determine the values of x, y, and count when the loop 
+terminates.
+
+int x = 0;
+int y = 10;
+int count = 0;
+
+while (x < 5 && y > 5)
+{
+   count++;
+   x++;
+   y -=2;
+}
+
+THE TRACING TABLE:
+To help you solve this problem, you can create a tracing table like the one below. 
+This table helps you record each variable's value for each loop iteration.
+
+Iteration | x | y  | count
+----------|---|----|---------
+Initial   | 0 | 10 | 0
+    1     | 1 | 8  | 1
+    2     | 2 | 6  | 2
+    3     | 3 | 4  | 3
+
+RESULT:
+You record the variable values for each iteration until the loop stops. The loop 
+stops after the third iteration because y = 4, which causes 
+while(x < 5 && y > 5) to evaluate to false.
+
+---
+
+EXAMPLE 2: NESTED LOOPS
+You can also use code tracing to determine how many times a nested loop will 
+execute. Using a tracing table, find out how many times the code below will 
+execute, and then check your answer.
+
+int counter = 0;
+for(int i = 0; i < 2; i++)
+{
+   for(int j = i; j <= 3; j++)
+   {
+      counter++;
+   }
+}
+
+ANSWER:
+The loop executes 7 times.
+
+TRACING TABLE:
+
+Iteration | i | j | counter
+----------|---|---|----------
+Initial   | 0 | 0 | 0
+    1     | 0 | 0 | 1
+    2     | 0 | 1 | 2
+    3     | 0 | 2 | 3
+    4     | 0 | 3 | 4
+    5     | 1 | 1 | 5
+    6     | 1 | 2 | 6
+    7     | 1 | 3 | 7
+
+===================================================================================
+
+STANDARD NUMERIC ALGORITHMS
+----------------------------
+
+INTRODUCTION:
+There are several common algorithms that programmers will use involving numeric 
+data or outcomes. Review the code, output, and explanations for these algorithms 
+below. Make sure you understand how to use and write these algorithms in programs.
+
+===================================================================================
+
+ALGORITHM 1: DETERMINING MINIMUM AND MAXIMUM VALUES
+----------------------------------------------------
+
+THE PURPOSE:
+Finding the smallest or largest number in a set of numbers is a common programming 
+task. For example, you can use this algorithm to find the highest and lowest 
+grades on a list of test scores in a text file.
+
+THE CODE:
+
+int min = Integer.MAX_VALUE;
+int max = Integer.MIN_VALUE;
+int numGrade = 0;
+File numFile= new File("numericgrades.txt");
+Scanner inputFile = new Scanner(numFile);
+
+while (inputFile.hasNextInt())  
+{
+     numGrade = inputFile.nextInt();
+     if (numGrade < min)
+     {
+         min = numGrade;
+     }
+     else if (numGrade > max)
+     {
+         max = numGrade;
+     }
+}
+
+System.out.println("The max value is: " + max);
+System.out.println("The min value is: " + min);
+
+OUTPUT:
+The max value is: 98
+The min value is: 68
+
+EXPLANATION:
+This code uses a file named numericgrades.txt and creates a File object named 
+numFile and a Scanner object named inputFile. The variables for min and max have 
+been declared and initialized.
+
+KEY INSIGHT:
+Notice that max has been set equal to Integer.MIN_VALUE, which is the smallest 
+number Java can store. Also, min has been set equal to Integer.MAX_VALUE, which is 
+the largest number Java can store.
+
+HOW IT WORKS:
+The loop will compare each value in the file to the values of min or max. If a 
+value is smaller than the current min or larger than the current max, the code 
+will assign that value to the corresponding variable. By initializing max with the 
+smallest possible number, the code is sure to capture any number larger than that. 
+The opposite is true for the min variable by using the largest possible number.
+
+===================================================================================
+
+ALGORITHM 2: FINDING A DIGIT IN A NUMBER
+-----------------------------------------
+
+THE PURPOSE:
+Finding a digit within a number can be useful to validate a number. For example, 
+suppose a business requires employee IDs to contain the number 6. A program that 
+uses employee IDs could use an algorithm to check that the data entered is a valid 
+ID.
+
+THE CODE:
+
+int employeeID= 265478;
+int digitToFind = 6;
+int digit = 0;
+boolean containsDigit = false;
+
+while ((employeeID > 0) && (containsDigit == false))
+{
+     digit = employeeID % 10;
+     if (digit == digitToFind)
+     {
+          containsDigit = true;
+     }
+     employeeID = employeeID / 10;
+}
+
+if (containsDigit == true)         
+{
+     System.out.println("The employee ID contains the digit " + digitToFind);
+}
+else  
+{
+     System.out.println("The employee ID does not contain the digit " + digitToFind);
+}
+
+OUTPUT:
+The employee ID number contains the digit 6
+
+EXPLANATION:
+This code isolates each digit to check by using modulus (%). It starts with the 
+ones place to see if it matches the variable digitToFind. If the digit matches 
+digitToFind, then the program assigns the variable containsDigit to true and the 
+loop will stop. If the digit does not match digitToFind, then the program will 
+divide the employeeID by 10 to remove the last digit from the sequence of numbers.
+
+===================================================================================
+
+ALGORITHM 3: CHECKING IF A NUMBER IS EVENLY DIVISIBLE
+------------------------------------------------------
+
+THE PURPOSE:
+Checking if a number is evenly divisible by another number is useful to check if 
+something will have any leftovers. For example, if a warehouse needs to distribute 
+1,000 items evenly across 8 shelves, checking if 1,000 is divisible by 8 helps 
+ensure an even distribution without leftovers.
+
+THE CODE:
+
+boolean isDivisible;
+int numProducts = 1000;
+int shelves = 8;
+
+isDivisible = (numProducts % shelves == 0);
+
+System.out.println(numProducts + " is evenly divisible by " + shelves + " : " + isDivisible);
+
+OUTPUT:
+1000 is evenly divisible by 8 : true
+
+EXPLANATION:
+This code checks if the result of the modulus expression is equal to 0. When the 
+modulus is 0, then the first number is evenly divisible by the second number.
+
+===================================================================================
+
+ALGORITHM 4: COMPUTING A SUM OR AVERAGE
+----------------------------------------
+
+THE PURPOSE:
+Computing a sum or average of numbers is a common task in computer science. For 
+example, a teacher may want to find the test average for their class.
+
+THE CODE:
+
+File numFile= new File("numericgrades.txt");
+Scanner inputFile = new Scanner(numFile);
+int total = 0;
+int count = 0;
+double avg = 0.0;
+
+while (inputFile.hasNextInt())  
+{
+    numGrade = inputFile.nextInt();
+    total += numGrade;  
+    count++;
+}
+
+avg = total / count;
+System.out.println("The average is: " + avg);
+
+OUTPUT:
+The average is: 86.0
+
+EXPLANATION:
+This code creates a File object named numFile that uses the text file 
+numericgrades.txt as argument. It also creates a Scanner object named inputFile, 
+which takes numFile as an argument.
+
+HOW IT WORKS:
+The code will read each grade in the text file as an integer and add it to the 
+total variable. It will also increase the count variable in each iteration. 
+Lastly, the program calculates the average using the total and count variables.
+
+===================================================================================
+
+ALGORITHM 5: DETERMINING FREQUENCY
+-----------------------------------
+
+THE PURPOSE:
+Counting how often a specific criterion occurs is another common algorithm in 
+computer science. For example, suppose a teacher wants to find out the frequency 
+or how many students earned an A on the last exam. An A is defined as a score 
+greater than or equal to 90.
+
+THE CODE:
+
+int numA = 0;
+int grade = 0;
+File textFile = new File("numericgrades.txt");
+Scanner inFile = new Scanner(textFile);
+
+while (inFile.hasNext())
+{
+      grade = inFile.nextInt();
+      if(grade >= 90)
+      {
+                numA++;  
+      }
+}
+
+System.out.println("There are " + numA + " A's in the file.");
+
+OUTPUT:
+There are 5 A's in the file.
+
+EXPLANATION:
+This code creates and initializes a File object name textFile and a Scanner object 
+named inFile. Next, it will loop through the file and check each value to see if 
+it is greater than or equal to 90. When this condition is true, numA is 
+incremented.
+
+===================================================================================
+
+STANDARD STRING ALGORITHMS
+---------------------------
+
+INTRODUCTION:
+There are several common algorithms that programmers use involving String data. 
+Review the code, output, and explanations for these algorithms below. Make sure 
+you understand how to use and write these algorithms in programs.
+
+===================================================================================
+
+ALGORITHM 1: FINDING IF SUBSTRINGS HAVE A PARTICULAR PROPERTY
+--------------------------------------------------------------
+
+THE PURPOSE:
+Checking if one or more substrings have a particular property is useful for 
+validating that Strings are formatted correctly. For example, an email has an at 
+sign (@) and a dot (.) in the address. For this code example, let's check if a 
+password has repeating characters.
+
+THE CODE:
+
+String password = "happy";
+String foundLetter = "";
+
+for (int i = 0; i < password.length() - 1; i++)
+{
+  String checkLetter = password.substring(i, i + 1);
+  String checkNextLetter = password.substring(i + 1, i + 2);
+  if (checkLetter.equals(checkNextLetter))
+  {
+    foundLetter = checkLetter;                
+  }
+}
+
+System.out.println("The letter " + foundLetter + " is repeated in the password " + password);
+
+OUTPUT:
+The letter p is repeated in the password happy
+
+EXPLANATION:
+This code will loop through the length of the word initialized in the variable 
+named password. In each iteration, the code will check a character of the word 
+using the substring() method and also the following character. If the current 
+character equals the following character, the code will set the variable 
+foundLetter equal to that character.
+
+===================================================================================
+
+ALGORITHM 2: COUNTING SUBSTRINGS THAT MEET CRITERIA
+----------------------------------------------------
+
+THE PURPOSE:
+Another common algorithm with Strings is determining the number of substrings that 
+meet specific criteria. This algorithm can be useful for checking how often an 
+error code appears in an internet server's log files in order to detect suspicious 
+activity. The code example below checks for the number of times a letter appears 
+in a word.
+
+THE CODE:
+
+String checkWord = "Mississippi";
+String checkLetter = "s";
+int countLetter = 0;
+
+for(int i = 0; i < checkWord.length(); i++)
+{
+  String letter = checkWord.substring(i, i + 1);
+  if (letter.equalsIgnoreCase(checkLetter) == true)
+  {
+    countLetter++;
+  }
+}
+
+System.out.println("The letter " + checkLetter + " is in the word " + checkWord + " " + countLetter + " times");
+
+OUTPUT:
+The letter s is in the word Mississippi 4 times
+
+EXPLANATION:
+This code loops through the word, character-by-character, using the substring() 
+method. If a character equals the letter you are checking for, it will increment 
+the variable countLetter.
+
+===================================================================================
+
+ALGORITHM 3: REVERSING A STRING
+--------------------------------
+
+THE PURPOSE:
+Some encryption algorithms may reverse characters in text to make the data harder 
+for unauthorized parties to understand it. This code example will reverse the 
+letters of a word.
+
+THE CODE:
+
+String word = "part";
+String newWord = "";
+
+for(int i = 0; i < word.length(); i++)
+{
+  String letter = word.substring(i, i + 1);
+  newWord = letter + newWord;
+}
+
+System.out.println(word + " in reverse is " + newWord);
+
+OUTPUT:
+part in reverse is trap
+
+EXPLANATION:
+This code loops through a word, character-by-character, using the substring() 
+method and appends it to the beginning of the variable named newWord.
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. FOR LOOP BASICS
+   - Specialist loop designed for counting
+   - Combines three elements in one line
+   - More concise than while loop for counting
+   - Performance identical to while loop
+
+2. FOR LOOP SYNTAX
+   for (initialization; test; update)
+   {
+       loop body
+   }
+   
+   Example:
+   for (int i = 0; i < 10; i++)
+   {
+       System.out.println(i);
+   }
+
+3. THREE PARTS OF A FOR LOOP
+   - Initialization: int i = 0
+   - Test condition: i < 10
+   - Update: i++
+   - Separated by semicolons (required)
+
+4. WHEN TO USE FOR VS. WHILE
+   - Use for: When you know how many iterations
+   - Use while: When iterations depend on a condition
+   - Both can be converted to each other
+
+5. DECREMENTING LOOPS
+   - Count backwards from high to low
+   - All three parts must change
+   - Example: for (int i = 5; i > 0; i--)
+
+6. NESTED LOOPS
+   - Loop inside another loop
+   - Inner loop completes all iterations before outer advances
+   - Used for two-dimensional tasks
+   - Faster-changing variable is inner loop
+   - Common error: confusing inner and outer loops
+
+7. TRACING LOOPS
+   - Create a table with columns for each variable
+   - Record values for each iteration
+   - Helps validate and debug
+   - Essential skill for AP exam
+
+8. STANDARD NUMERIC ALGORITHMS
+   
+   a) Min/Max:
+      - Initialize min to Integer.MAX_VALUE
+      - Initialize max to Integer.MIN_VALUE
+      - Compare each value and update
+   
+   b) Finding a digit:
+      - Use modulus (%) to isolate digits
+      - Divide by 10 to remove last digit
+      - Loop until number becomes 0
+   
+   c) Divisibility:
+      - Use modulus: (a % b == 0)
+      - Result of 0 means evenly divisible
+   
+   d) Sum/Average:
+      - Initialize total and count to 0
+      - Add each value to total
+      - Increment count for each item
+      - Calculate: average = total / count
+   
+   e) Frequency:
+      - Initialize counter to 0
+      - Loop through data
+      - Increment counter when criterion is met
+
+9. STANDARD STRING ALGORITHMS
+   
+   a) Finding substring properties:
+      - Use substring() method
+      - Compare adjacent characters
+      - Loop through string length
+   
+   b) Counting substrings:
+      - Use substring() to extract characters
+      - Use equals() or equalsIgnoreCase()
+      - Increment counter when match found
+   
+   c) Reversing strings:
+      - Loop through original string
+      - Prepend each character to new string
+      - Result is reversed
+
+10. CURLY BRACES
+    - Optional for single statement
+    - Required for multiple statements
+    - Best practice: always use them
+
+11. COMMON ERRORS
+    - Adding semicolon after for statement
+    - Forgetting semicolons between parts
+    - Off-by-one errors
+    - Wrong inner/outer loop structure
+    - Not declaring variable type
+
+12. BEST PRACTICES
+    - Use meaningful variable names
+    - Comment complex nested loops
+    - Trace loops to verify correctness
+    - Test with various values
+    - Use for loops for counting
+    - Use while loops for conditions
+
+13. ODOMETER ANALOGY
+    - Place values are nested loops
+    - Ones place changes fastest (inner loop)
+    - Thousands place changes slowest (outer loop)
+    - Each outer iteration resets inner loop
+
+14. PRACTICAL APPLICATIONS
+    - Processing files
+    - Calculating statistics
+    - Validating data
+    - Pattern detection
+    - Encryption/decryption
+    - Game mechanics
+    - Scientific simulations
+
+===================================================================================
+
+
+
+
+
+

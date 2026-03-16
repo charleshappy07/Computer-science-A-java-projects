@@ -1,0 +1,48 @@
+06.02 ArrayLists II - Hurricane Project
+Program Modification Record (PMR)
+
+Student: Charles Goncharov-Pitts
+Date: February 1, 2026
+Assignment: Hurricane ArrayLists II Project
+
+==================================================
+PROGRAM PURPOSE
+==================================================
+This program reads hurricane data from a text file and uses ArrayLists to 
+analyze Atlantic hurricanes within a user-specified year range. It calculates
+statistics including average category, pressure, and wind speed, as well as
+minimum and maximum values for each metric. The program also provides a summary
+count of hurricanes in each category (1-5) using the Saffir-Simpson scale.
+
+
+==================================================
+WHAT WENT WELL
+==================================================
+
+Understanding the Saffir-Simpson scale categorization with the cascading if-else if structure starting from Category 5
+
+Using parallel arrays to read all the hurricane data from the file then transferring to ArrayList - keeping related data together at same indices
+
+The Integer.MIN_VALUE and Integer.MAX_VALUE pattern for finding min/max values clicked after seeing it in the demo
+
+
+==================================================
+WHAT I STRUGGLED WITH
+==================================================
+
+Remembering to initialize min variables to MAX_VALUE and max variables to MIN_VALUE (backwards from what feels natural!)
+
+Figuring out the correct String.format() spacing to align all the columns properly in the output
+
+Passing all 6 parameters to the Hurricane constructor in the right order (year, name, month, category, pressure, windspeed)
+
+
+==================================================
+WHAT I WOULD DO DIFFERENTLY
+==================================================
+
+Add input validation to make sure the user enters valid years within the data range
+
+Create a method to handle the min/max finding instead of repeating similar code for category, pressure, and windspeed
+
+Add a search feature to find specific hurricanes by name or include monthly statistics

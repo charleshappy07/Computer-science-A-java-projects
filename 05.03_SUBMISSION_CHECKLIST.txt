@@ -1,0 +1,162 @@
+════════════════════════════════════════════════════════════════════
+    05.03 ARRAYS OF OBJECTS PROJECT - SUBMISSION CHECKLIST
+════════════════════════════════════════════════════════════════════
+
+ASSIGNMENT: Student Quiz Tracker
+DUE: [Check your course calendar]
+POINTS: 20 Points
+
+════════════════════════════════════════════════════════════════════
+FILES TO SUBMIT (Check each one!)
+════════════════════════════════════════════════════════════════════
+
+☑ Student.java              - The object class
+☑ StudentTester.java        - The client/tester class
+☑ Student_Code.txt          - Text file with program code
+☑ Student_PMR.txt           - Program Modification Report
+
+════════════════════════════════════════════════════════════════════
+RUBRIC VERIFICATION (20 Points Total)
+════════════════════════════════════════════════════════════════════
+
+☑ Comments include name, date, and purpose (1 pt)
+   - Student.java has header comment
+   - StudentTester.java has header comment
+
+☑ Two separate classes in two separate files (1 pt)
+   - Student.java (object class)
+   - StudentTester.java (client class)
+
+☑ Private instance variables declared (1 pt)
+   - private String name
+   - private int quiz1
+   - private int quiz2
+
+☑ Constructor correctly written (1 pt)
+   - Takes 3 parameters (name, quiz1, quiz2)
+   - Initializes all instance variables
+
+☑ Method headers and bodies correctly written (3 pts)
+   - calcDifference() - calculates quiz2 - quiz1
+   - calcAverage() - calculates (quiz1 + quiz2) / 2.0
+   - hasImproved() - checks if quiz2 > quiz1
+   - All getter methods (getName, getQuiz1, getQuiz2)
+   - All setter methods (setName, setQuiz1, setQuiz2)
+
+☑ toString() method provided (1 pt)
+   - Returns formatted String with printf format specifiers
+
+☑ At least five instances created (2 pts)
+   - Aaron, Devin, Denise, Eli, Jasmine (5 students)
+
+☑ Data stored as array of objects (4 pts)
+   - Student[] students = {...}
+   - Array contains 5 Student objects
+
+☑ At least two methods invoked on objects (2 pts)
+   - calcAverage() called on each student
+   - calcDifference() called on each student
+   - getName() called for display
+   - hasImproved() called for counting
+
+☑ All calculations accurate (1 pt)
+   - Difference: quiz2 - quiz1
+   - Average: (quiz1 + quiz2) / 2.0
+   - Class average: sum of averages / 5
+   - Most improved: highest difference
+
+☑ Output formatted with printf() (1 pt)
+   - Header uses printf
+   - toString() uses String.format (which is printf)
+   - All additional output uses printf or String.format
+
+☑ No compiler or runtime errors (1 pt)
+   - Program compiles successfully
+   - Program runs without errors
+   - All output displays correctly
+
+☑ Thoughtful PMR included (1 pt)
+   - What went well section
+   - What I struggled with section
+   - What I would do differently section
+
+════════════════════════════════════════════════════════════════════
+PROGRAM OUTPUT VERIFICATION
+════════════════════════════════════════════════════════════════════
+
+Your output should match:
+
+Name         Quiz1          Quiz2        Difference        Average
+================================================================
+Aaron           92             88              -4.0           90.0
+Devin           78             85               7.0           81.5
+Denise          93             80             -13.0           86.5
+Eli             92             95               3.0           93.5
+Jasmine         91             97               6.0           94.0
+
+Plus additional statistics:
+- Student with highest average
+- Most improved student
+- Class average
+- Number of students who improved
+
+════════════════════════════════════════════════════════════════════
+CODE FEATURES IMPLEMENTED
+════════════════════════════════════════════════════════════════════
+
+OBJECT CLASS (Student.java):
+✓ 3 private instance variables
+✓ 1 constructor with 3 parameters
+✓ 3 getter methods
+✓ 3 setter methods
+✓ 3 calculation methods (calcDifference, calcAverage, hasImproved)
+✓ 1 toString method
+
+CLIENT CLASS (StudentTester.java):
+✓ Array of 5 Student objects
+✓ For-each loop to display all students
+✓ Algorithm to find highest average
+✓ Algorithm to find most improved
+✓ Algorithm to calculate class average
+✓ Algorithm to count students who improved
+
+ALGORITHMS DEMONSTRATED:
+1. Find maximum (highest average)
+2. Find maximum (most improvement)
+3. Calculate average (class average)
+4. Count matching (students who improved)
+5. Traverse and display (all students)
+
+════════════════════════════════════════════════════════════════════
+FINAL STEPS BEFORE SUBMISSION
+════════════════════════════════════════════════════════════════════
+
+1. ☑ Update author name to YOUR name in both .java files
+2. ☑ Update student name and date in PMR
+3. ☑ Run program one final time to verify output
+4. ☑ Check that all 4 files are ready for upload
+5. ☑ Verify output matches expected format
+6. ☑ Submit to 05.03 Arrays of Objects assignment dropbox
+
+════════════════════════════════════════════════════════════════════
+EXPECTED GRADE: 20/20 Points
+════════════════════════════════════════════════════════════════════
+
+All rubric requirements met:
+✓ Proper header comments
+✓ Two separate class files
+✓ Private instance variables
+✓ Working constructor
+✓ Multiple methods implemented
+✓ toString() method
+✓ 5+ object instances
+✓ Array of objects
+✓ Methods invoked on objects
+✓ Accurate calculations
+✓ printf() formatting
+✓ No errors
+✓ Complete PMR
+
+════════════════════════════════════════════════════════════════════
+READY TO SUBMIT! 🎉
+════════════════════════════════════════════════════════════════════

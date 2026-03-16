@@ -1,0 +1,353 @@
+MODULE 4 DBA - AVATAR PROGRAM
+HOW I MADE IT
+================================================================================
+Student: Charles Goncharov-Pitts
+Date: December 14, 2025
+================================================================================
+
+PART A: Avatar.java (Implementation Class)
+================================================================================
+
+STEP 1: INSTANCE VARIABLES
+----------------------------
+Used concepts from: MODULE 01.04 - Integers and Variables
+                   MODULE 04.04 - Overloading and Encapsulation
+
+private String myName;
+private int myLevel;
+
+WHY:
+- Declared as PRIVATE for encapsulation (Module 04.04)
+- String to store avatar name (Module 02.02)
+- int to store level (Module 01.04)
+- Used "my" prefix following standard naming convention from the Student class
+
+
+STEP 2: CONSTRUCTOR
+----------------------------
+Used concepts from: MODULE 04.03 - Constructing Objects
+                   MODULE 02.05 - Methods
+
+public Avatar(String name, int level)
+{
+    myName = name;
+    myLevel = level;
+}
+
+WHY:
+- Constructor name MUST match class name (Module 04.03)
+- Takes two parameters: name and level
+- NO return type (not even void) - constructor rule from Module 04.03
+- Initializes both instance variables
+- Pre-condition: level >= 0 (documented in Javadoc)
+
+
+STEP 3: GETTER METHODS
+----------------------------
+Used concepts from: MODULE 04.04 - Overloading and Encapsulation
+                   MODULE 02.05 - Methods
+
+public String getName()
+{
+    return myName;
+}
+
+public int getLevel()
+{
+    return myLevel;
+}
+
+WHY:
+- PUBLIC so other classes can access the data (Module 04.04)
+- Return the value of the private instance variable
+- getName() returns String (Module 02.02)
+- getLevel() returns int (Module 01.04)
+- Follows "get" naming convention from Module 04.04
+
+
+STEP 4: SETTER METHOD FOR NAME
+----------------------------
+Used concepts from: MODULE 04.04 - Overloading and Encapsulation
+
+public void setName(String name)
+{
+    myName = name;
+}
+
+WHY:
+- PUBLIC so other classes can modify the name
+- Takes String parameter (new name)
+- void return type - doesn't return anything (Module 02.05)
+- Simply replaces old name with new name
+- Follows "set" naming convention from Module 04.04
+
+
+STEP 5: UPDATE LEVEL METHOD
+----------------------------
+Used concepts from: MODULE 04.04 - Overloading and Encapsulation
+                   MODULE 03.01 - Making Decisions IF Statements
+                   MODULE 01.05 - Programming Expressions
+
+public void updateLevel(int levelChange)
+{
+    myLevel = myLevel + levelChange;
+    
+    // Level cannot go below zero
+    if (myLevel < 0)
+    {
+        myLevel = 0;
+    }
+}
+
+WHY:
+- Takes int parameter (can be positive or negative)
+- Uses += operator to add levelChange to current level (Module 01.05)
+- IF statement checks if level went below 0 (Module 03.01)
+- If below 0, set it back to 0 (requirement from instructions)
+- This handles the example: player2 at level 1, updateLevel(-2) should result in 0
+
+
+================================================================================
+PART B: AvatarTester.java (Client Class)
+================================================================================
+
+STEP 1: IMPORT SCANNER
+----------------------------
+Used concepts from: MODULE 02.03 - Scanner Class
+
+import java.util.Scanner;
+
+WHY:
+- Need Scanner to get user input (Module 02.03)
+
+
+STEP 2: CREATE MAIN METHOD
+----------------------------
+Used concepts from: MODULE 04.03 - Constructing Objects
+
+public static void main(String[] args)
+
+WHY:
+- Every Java program needs main() to run
+- This is the client class (tester) with main() method
+
+
+STEP 3: GET AVATAR NAME FROM USER
+----------------------------
+Used concepts from: MODULE 02.03 - Scanner Class
+                   MODULE 02.02 - String Objects
+
+Scanner in = new Scanner(System.in);
+System.out.print("Enter the name of your avatar: ");
+String avatarName = in.nextLine();
+
+WHY:
+- Create Scanner object to read from keyboard (System.in)
+- Prompt user for avatar name
+- nextLine() reads the entire line as a String (Module 02.03)
+- Store in avatarName variable
+
+
+STEP 4: CREATE AVATAR OBJECT
+----------------------------
+Used concepts from: MODULE 04.03 - Constructing Objects
+
+Avatar player = new Avatar(avatarName, 0);
+
+WHY:
+- Creates new Avatar object using the constructor
+- Pass avatarName from user input
+- Pass 0 as starting level (per instructions)
+- Store object reference in variable called "player"
+- Uses "new" keyword to instantiate object (Module 04.03)
+
+
+STEP 5: LOOP FOR 3 GAMES
+----------------------------
+Used concepts from: MODULE 03.08 - For Loops
+                   MODULE 02.03 - Scanner Class
+
+for (int i = 1; i <= 3; i++)
+{
+    System.out.print("Enter the level for game " + i + ": ");
+    int gameLevel = in.nextInt();
+    
+    player.updateLevel(gameLevel);
+}
+
+WHY:
+- for loop runs exactly 3 times (Module 03.08)
+- i starts at 1 and goes to 3 for display purposes
+- Prompt shows which game number (1, 2, or 3)
+- nextInt() reads integer from user (Module 02.03)
+- Call updateLevel() method on player object
+- Each call updates the level (can be positive or negative)
+
+
+STEP 6: DISPLAY FINAL RESULTS
+----------------------------
+Used concepts from: MODULE 04.03 - Constructing Objects (calling methods)
+                   MODULE 02.02 - String Objects (concatenation)
+
+System.out.println("\nAvatar Name: " + player.getName());
+System.out.println("Current Level: " + player.getLevel());
+
+WHY:
+- Call getName() method to get the avatar's name
+- Call getLevel() method to get the current level
+- Use String concatenation with + (Module 02.02)
+- \n adds blank line before output for readability
+
+
+================================================================================
+EXAMPLE EXECUTION (as required in instructions)
+================================================================================
+
+Test Case 1: Starting at level 0, levels of 4, -5, 8
+-----------------------------------------------------
+Input:
+  Avatar name: "Blitz"
+  Game 1 level: 4
+  Game 2 level: -5
+  Game 3 level: 8
+
+What happens:
+  Start: level = 0
+  After game 1: level = 0 + 4 = 4
+  After game 2: level = 4 + (-5) = -1, but can't go below 0, so level = 0
+  After game 3: level = 0 + 8 = 8
+
+Output:
+  Avatar Name: Blitz
+  Current Level: 8
+
+This matches the example from the instructions!
+
+
+Test Case 2: Starting at level 0, levels of 2, -2, 0
+-----------------------------------------------------
+Input:
+  Avatar name: "Cosmo"
+  Game 1 level: 2
+  Game 2 level: -2
+  Game 3 level: 0
+
+What happens:
+  Start: level = 0
+  After game 1: level = 0 + 2 = 2
+  After game 2: level = 2 + (-2) = 0
+  After game 3: level = 0 + 0 = 0
+
+Output:
+  Avatar Name: Cosmo
+  Current Level: 0
+
+
+================================================================================
+MODULES USED IN THIS PROGRAM
+================================================================================
+
+MODULE 01.04 - Integers and Variables
+- int myLevel variable
+- Variable declarations
+
+MODULE 01.05 - Programming Expressions
+- Addition: myLevel + levelChange
+- Comparison: myLevel < 0
+
+MODULE 02.02 - String Objects
+- String myName variable
+- String concatenation in output
+
+MODULE 02.03 - Scanner Class
+- Scanner for user input
+- nextLine() for String input
+- nextInt() for integer input
+
+MODULE 02.05 - Methods
+- Method headers with parameters and return types
+- return statements
+- void methods
+
+MODULE 03.01 - Making Decisions IF Statements
+- if statement to check if level < 0
+
+MODULE 03.08 - For Loops
+- for loop to repeat 3 times
+
+MODULE 04.03 - Constructing Objects
+- Constructor with parameters
+- Creating objects with "new"
+- Calling methods on objects
+
+MODULE 04.04 - Overloading and Encapsulation
+- private instance variables
+- public methods (getter/setter)
+- Encapsulation principles
+
+
+================================================================================
+AP CSA JAVA QUICK REFERENCE METHODS USED
+================================================================================
+
+From Scanner class:
+- nextLine() - reads a line of text
+- nextInt() - reads an integer
+
+From String class (implicit):
+- String concatenation with + operator
+
+
+================================================================================
+WHY THIS DESIGN WORKS
+================================================================================
+
+1. ENCAPSULATION:
+   - Instance variables are private
+   - Only accessible through public getter/setter methods
+   - Protects data from invalid modifications
+
+2. CONSTRUCTOR:
+   - Initializes object in valid state
+   - Takes parameters to customize each object
+   - Pre-condition documented for level >= 0
+
+3. UPDATELEVEL METHOD:
+   - Flexible - accepts positive or negative values
+   - Enforces business rule: level cannot go below 0
+   - Updates existing level rather than replacing it
+
+4. SEPARATION OF CONCERNS:
+   - Avatar class: handles data and logic
+   - AvatarTester class: handles user interaction
+   - Clear implementation vs. client design
+
+5. USER-FRIENDLY:
+   - Clear prompts for input
+   - Shows which game number
+   - Displays final results clearly
+
+
+================================================================================
+FILES SUBMITTED
+================================================================================
+
+1. Avatar.java - Implementation class (Part A)
+2. AvatarTester.java - Client/Tester class (Part B)
+
+
+================================================================================
+READY FOR DBA!
+================================================================================
+
+This solution:
+✓ Uses only concepts from Modules 01-04
+✓ Uses only methods from AP CSA Quick Reference
+✓ Follows all requirements from the instructions
+✓ Compiles without errors
+✓ Produces correct output
+✓ Well-documented with comments
+✓ Follows Java naming conventions
+✓ Demonstrates understanding of OOP principles
+
+================================================================================

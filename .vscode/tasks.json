@@ -1,0 +1,16 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "compile 07.05 Fibonacci",
+            "type": "shell",
+            "command": "javac FibonacciRunner.java",
+            "options": {
+                "cwd": "${workspaceFolder}/Mod07 Assignments/07.05 Fibonacci",
+                "env": {}
+            },
+            "group": "build",
+            "presentation": { "reveal": "silent" }
+        }
+    ]
+}

@@ -1,0 +1,311 @@
+════════════════════════════════════════════════════════════════════
+        MODULE 5.01: ARRAYS - QUICK REFERENCE CARD
+════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ARRAY DECLARATION & INITIALIZATION                             │
+└─────────────────────────────────────────────────────────────────┘
+
+// DECLARE AND CREATE (Two steps)
+    String[] names;                     int[] scores;
+    names = new String[10];             scores = new int[5];
+
+// DECLARE AND CREATE (One step)
+    String[] names = new String[10];    
+    int[] scores = new int[5];
+    double[] grades = new double[20];
+
+// DECLARE AND INITIALIZE (With values)
+    String[] colors = {"red", "blue", "green"};
+    int[] nums = {10, 20, 30, 40, 50};
+    double[] prices = {9.99, 19.99, 29.99};
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ARRAY ACCESS & MODIFICATION                                    │
+└─────────────────────────────────────────────────────────────────┘
+
+// ACCESS element at index i
+    value = array[i];                   // Read
+    array[i] = newValue;                // Write
+
+// GET array length (NO PARENTHESES!)
+    int size = array.length;            // ✓ Correct
+    int size = array.length();          // ✗ WRONG!
+
+// FIRST and LAST elements
+    first = array[0];                   // First element
+    last = array[array.length - 1];     // Last element
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ARRAY TRAVERSAL PATTERNS                                       │
+└─────────────────────────────────────────────────────────────────┘
+
+// STANDARD FOR LOOP (Most common)
+    for(int i = 0; i < array.length; i++) {
+        System.out.println(array[i]);
+    }
+
+// REVERSE TRAVERSAL
+    for(int i = array.length - 1; i >= 0; i--) {
+        System.out.println(array[i]);
+    }
+
+// PRINT ALL ELEMENTS
+    for(int i = 0; i < array.length; i++) {
+        System.out.printf("%s ", array[i]);
+    }
+    System.out.println();  // Newline at end
+
+┌─────────────────────────────────────────────────────────────────┐
+│ ASSIGNING VALUES TO ARRAYS                                     │
+└─────────────────────────────────────────────────────────────────┘
+
+// FROM KEYBOARD (User input)
+    Scanner in = new Scanner(System.in);
+    for(int i = 0; i < array.length; i++) {
+        System.out.print("Enter value " + (i+1) + ": ");
+        array[i] = in.next();           // For String
+        // array[i] = in.nextInt();     // For int
+        // array[i] = in.nextDouble();  // For double
+    }
+
+// FROM FILE (Fixed size)
+    File file = new File("data.txt");
+    Scanner inFile = new Scanner(file);
+    int index = 0;
+    while(inFile.hasNext() && index < array.length) {
+        array[index] = inFile.next();
+        index++;
+    }
+    inFile.close();
+
+// FROM FILE (Unknown size - count first)
+    // Pass 1: Count elements
+    Scanner inFile = new Scanner(new File("data.txt"));
+    int count = 0;
+    while(inFile.hasNext()) {
+        inFile.next();
+        count++;
+    }
+    inFile.close();
+    
+    // Pass 2: Create array and read data
+    int[] array = new int[count];
+    inFile = new Scanner(new File("data.txt"));
+    int index = 0;
+    while(inFile.hasNext()) {
+        array[index] = inFile.nextInt();
+        index++;
+    }
+    inFile.close();
+
+┌─────────────────────────────────────────────────────────────────┐
+│ COMMON ARRAY ALGORITHMS                                        │
+└─────────────────────────────────────────────────────────────────┘
+
+// SUM of all elements
+    int sum = 0;
+    for(int i = 0; i < array.length; i++) {
+        sum += array[i];
+    }
+
+// AVERAGE
+    double sum = 0;
+    for(int i = 0; i < array.length; i++) {
+        sum += array[i];
+    }
+    double average = sum / array.length;
+
+// MINIMUM value
+    int min = array[0];  // Start with first element
+    for(int i = 1; i < array.length; i++) {
+        if(array[i] < min) {
+            min = array[i];
+        }
+    }
+
+// MAXIMUM value
+    int max = array[0];  // Start with first element
+    for(int i = 1; i < array.length; i++) {
+        if(array[i] > max) {
+            max = array[i];
+        }
+    }
+
+// COUNT occurrences of value
+    int count = 0;
+    for(int i = 0; i < array.length; i++) {
+        if(array[i] == targetValue) {
+            count++;
+        }
+    }
+
+// SEARCH for value (return index)
+    int index = -1;  // -1 means not found
+    for(int i = 0; i < array.length; i++) {
+        if(array[i] == target) {
+            index = i;
+            break;  // Found it, stop searching
+        }
+    }
+
+┌─────────────────────────────────────────────────────────────────┐
+│ printf() FORMATTING                                            │
+└─────────────────────────────────────────────────────────────────┘
+
+FORMAT SPECIFIER: %[flags][width][.precision]converter
+
+CONVERTERS:
+    %s  = String              %d  = int (decimal integer)
+    %S  = String (uppercase)  %f  = double/float
+    %n  = newline             %e  = scientific notation
+
+FLAGS:
+    -   = left justify        +   = show sign (+ or -)
+    ,   = use comma separator
+
+EXAMPLES:
+    System.out.printf("%s%n", "Hello");
+    → Hello
+
+    System.out.printf("%10s%n", "Hello");
+    →      Hello    (right justified, width 10)
+
+    System.out.printf("%-10s%n", "Hello");
+    → Hello         (left justified, width 10)
+
+    System.out.printf("%d%n", 42);
+    → 42
+
+    System.out.printf("%10d%n", 42);
+    →         42    (right justified, width 10)
+
+    System.out.printf("%,10d%n", 12345);
+    →     12,345    (with comma separator)
+
+    System.out.printf("%f%n", 3.14159);
+    → 3.141590      (6 decimals default)
+
+    System.out.printf("%10.2f%n", 3.14159);
+    →       3.14    (width 10, 2 decimals)
+
+    System.out.printf("$%6.2f%n", 19.5);
+    → $ 19.50       (currency format)
+
+COMMON PATTERNS:
+    // Table header
+    System.out.printf("%-10s%10s%10s%n", "Name", "Score", "Grade");
+    
+    // Table rows
+    System.out.printf("%-10s%10d%10s%n", "Alice", 95, "A");
+    System.out.printf("%-10s%10d%10s%n", "Bob", 87, "B");
+
+    // Money
+    System.out.printf("Total: $%,10.2f%n", 1234.56);
+
+┌─────────────────────────────────────────────────────────────────┐
+│ split() METHOD                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+// SYNTAX
+    String[] array = string.split("delimiter");
+
+// EXAMPLES
+    String sentence = "one two three four";
+    String[] words = sentence.split(" ");
+    // words = {"one", "two", "three", "four"}
+
+    String csv = "Alice,95,A";
+    String[] data = csv.split(",");
+    // data = {"Alice", "95", "A"}
+
+    String colors = "red, blue, green";
+    String[] colorArray = colors.split(", ");
+    // colorArray = {"red", "blue", "green"}
+
+// READING CSV FILE
+    File file = new File("data.csv");
+    Scanner inFile = new Scanner(file);
+    
+    while(inFile.hasNext()) {
+        String line = inFile.nextLine();
+        String[] fields = line.split(",");
+        // Process fields
+        String name = fields[0];
+        String grade = fields[1];
+        int score = Integer.parseInt(fields[2]);
+    }
+    inFile.close();
+
+┌─────────────────────────────────────────────────────────────────┐
+│ COMMON ERRORS & SOLUTIONS                                      │
+└─────────────────────────────────────────────────────────────────┘
+
+ERROR: ArrayIndexOutOfBoundsException
+CAUSE: Accessing index < 0 or >= array.length
+FIX:   Use: for(int i = 0; i < array.length; i++)
+       NOT: for(int i = 0; i <= array.length; i++)
+       NOT: for(int i = 1; i <= array.length; i++)
+
+ERROR: NullPointerException
+CAUSE: Array declared but not created
+FIX:   String[] arr;           // ✗ Not initialized
+       arr = new String[10];    // ✓ Now initialized
+
+ERROR: Cannot find symbol - length()
+CAUSE: Using length() instead of length
+FIX:   array.length            // ✓ Correct (no parentheses!)
+       array.length()           // ✗ WRONG!
+
+ERROR: Type mismatch
+CAUSE: Assigning wrong type to array
+FIX:   int[] nums = new int[5];
+       nums[0] = 3.14;          // ✗ Can't assign double to int
+       nums[0] = 10;            // ✓ Correct
+
+LOGIC ERROR: Wrong min/max
+CAUSE: Initializing to 0 instead of first element
+FIX:   int min = 0;            // ✗ Wrong if all values > 0
+       int min = array[0];     // ✓ Correct
+
+┌─────────────────────────────────────────────────────────────────┐
+│ MEMORY AID: ARRAY INDEX RULES                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+    If array.length = 5, then:
+    
+    Valid indices:   0, 1, 2, 3, 4
+    First index:     0
+    Last index:      array.length - 1  (which is 4)
+    Number of elements: array.length   (which is 5)
+    
+    Loop from 0 to array.length - 1:
+        for(int i = 0; i < array.length; i++)
+                    ↑             ↑
+                  Start        Use < not <=
+
+┌─────────────────────────────────────────────────────────────────┐
+│ DEFAULT VALUES                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+    int[] numbers = new int[5];       // All elements = 0
+    double[] prices = new double[5];  // All elements = 0.0
+    boolean[] flags = new boolean[5]; // All elements = false
+    String[] names = new String[5];   // All elements = null
+
+┌─────────────────────────────────────────────────────────────────┐
+│ CHECKLIST BEFORE RUNNING                                       │
+└─────────────────────────────────────────────────────────────────┘
+
+    ✓ Array declared and initialized?
+    ✓ Loop starts at 0?
+    ✓ Loop uses < (not <=)?
+    ✓ Accessing array[i] within loop where i < array.length?
+    ✓ Using array.length (not array.length())?
+    ✓ Min/max initialized to array[0] (not 0)?
+    ✓ File closed after reading?
+    ✓ All array elements same type?
+
+════════════════════════════════════════════════════════════════════
+Print this page and keep it handy while coding!
+════════════════════════════════════════════════════════════════════

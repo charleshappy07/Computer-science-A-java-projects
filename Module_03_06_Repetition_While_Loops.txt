@@ -1,0 +1,1088 @@
+Module 3.06 - Repetition (While Loops)
+=======================================
+
+INTRODUCTION TO REPETITION
+---------------------------
+
+TWO TYPES OF REPETITION:
+1. ITERATION: The process of repeating instructions a specified number of times 
+   or until a condition has been met
+2. RECURSION: A function that calls itself
+
+FOCUS OF THIS LESSON:
+In this lesson, you will learn about ITERATION, which is also called a LOOP.
+
+WHAT IS A LOOP?
+A loop implies a repetitive circle or cycle; once it ends, it starts over again. 
+An ITERATION is one complete execution of a loop.
+
+JAVA'S THREE LOOP STRUCTURES:
+1. while loop (covered on AP exam)
+2. do-while loop (NOT covered on AP exam)
+3. for loop (covered on AP exam)
+
+KEY INSIGHT:
+Loops alter the flow of control in a program by allowing blocks of code to be 
+repeatedly executed until some condition changes, terminating the loop. Actually, 
+the while loop can handle any repetitive situation, but the for and do-while loops 
+are more convenient in some specific situations.
+
+===================================================================================
+
+LOOPS IN EVERYDAY LIFE
+-----------------------
+
+Your life is full of repetitive activities, but you may not think of them as 
+loops. For example, consider the following list:
+
+Activity                    | Condition                      | Action
+----------------------------|--------------------------------|---------------------------
+Counting backwards to 0     | while the number is greater    | keep subtracting by 1
+(counting loop)             | than 0                         |
+----------------------------|--------------------------------|---------------------------
+Blowing out candles         | while there are still candles  | keep blowing out any lit
+                            | burning                        | candles
+----------------------------|--------------------------------|---------------------------
+Sleeping                    | while the alarm has not gone   | continue sleeping
+                            | off                            |
+----------------------------|--------------------------------|---------------------------
+Doing 25 crunches          | while the number of crunches   | keep doing crunches
+(counting loop)             | is less than or equal to 25    |
+----------------------------|--------------------------------|---------------------------
+Washing dishes              | while there are still dirty    | continue washing dishes
+                            | dishes in the sink             |
+
+Each of these activities shares characteristics with Java's while loop; an action 
+is repeated while some specific condition is true.
+
+CATEGORIZATION:
+Can you categorize these activities into two groups?
+1. Those that are repeated until some condition changes
+2. Those that repeat while you count to a terminal value
+
+===================================================================================
+
+WHILE LOOPS - PART ONE
+----------------------
+
+CONCEPT:
+Like condition statements, loops alter the flow of control within a program; 
+however, unlike if statements, iterative structures repeat a block of code.
+
+THE WHILE LOOP FLOWCHART:
+The characteristic repetitive structure of a while loop is shown in a flowchart:
+
+[Start] → [Is Condition True?]
+              ↓ True          ↓ False
+         [Block of Code]    [Continue]
+              ↓
+         [Return to Condition]
+
+HOW IT WORKS:
+While the Boolean condition is true, the block of code is executed, and then the 
+program tests the condition again. But once the condition becomes false, the while 
+loop exits.
+
+THE DANGER:
+There is a potential problem with a loop: it may be endless (infinite loop).
+
+AVOIDING INFINITE LOOPS:
+To avoid an infinite loop, the state of the condition must eventually change from 
+true to false.
+
+WHAT CAUSES THE CHANGE?
+What causes a change in the Boolean condition? Examining the list of activities 
+and events gives a clue. How does counting backward to 0 or doing 25 crunches 
+differ from blowing out candles, sleeping, or washing dishes?
+
+TWO TYPES OF TERMINATION:
+1. COUNTER-BASED: The first two conditions terminate based on a counter reaching a 
+   specific terminal value (e.g., 0 and 25)
+2. EVENT-BASED: The remaining conditions do not terminate based on a counter, but 
+   instead when some action, event, or process changes
+
+KEY INSIGHT:
+So while loops continue to execute as long as a condition remains true. Be careful 
+because soon you will begin recognizing loops everywhere as you develop a 
+programmer's perspective!
+
+EXAMPLE:
+For example, while there is more information to learn in this lesson, keep reading.
+
+---
+
+ETEXTBOOK READING:
+Complete the following eTextbook reading and practice:
+
+• 2.7: While Loops
+• 2.7.1: Three Steps to Writing a Loop
+• 2.7.2: Tracing Loops
+• 2.7.3: Common Errors with Loops
+
+For other practice options, contact your instructor.
+
+===================================================================================
+
+2.7 WHILE LOOPS (90 minutes)
+-----------------------------
+
+THE SONG ANALOGY:
+When you play a song, you can set it to loop, which means that when it reaches the 
+end it starts over at the beginning.
+
+DEFINITION:
+A loop in programming, also called ITERATION or REPETITION, is a way to repeat one 
+or more statements. If you didn't have loops to allow you to repeat code, your 
+programs would get very long very quickly!
+
+THE POWER OF CONTROL STRUCTURES:
+Using a sequence of code, selection (ifs), and repetition (loops), the control 
+structures in programming, you can construct an algorithm to solve almost any 
+programming problem!
+
+HOW WHILE LOOPS WORK:
+A while loop executes the body of the loop as long as (or while) a boolean 
+condition is true. When the condition is false, we exit the loop and continue with 
+the statements that are after the body of the while loop. If the condition is 
+false the first time you check it, the body of the loop will not execute.
+
+COMPARING IF AND WHILE:
+Notice the while statement looks a lot like an if statement, but it runs more than 
+once. The curly braces ({}) are optional when there is just 1 statement following 
+the condition, but required if there are more than 1 statement in the loop. In the 
+AP exam, they will always use curly braces, which is a good practice to follow.
+
+SYNTAX COMPARISON:
+
+// The statements in an if run one time if the condition is
+// is true and zero times if it is false.
+if (condition)
+{
+    statements;
+}
+
+// The statements in a while loop run zero or more times,
+// determined by how many times the condition is true
+while (condition)
+{
+    statements;
+}
+
+COMPARISON TO OTHER LANGUAGES:
+- APP INVENTOR: If you took AP CSP with a block programming language like App 
+  Inventor, you may have used a loop block that looks very similar to Java while 
+  loops (or you may have used a for loop which will be covered in the next lesson). 
+  Almost every programming language has a while loop.
+
+- SNAP!/SCRATCH: If you're used to a language like Snap! or Scratch, you may be 
+  familiar with the Repeat Until loop. However, you have to be very careful 
+  comparing repeat until to while loops. The while test is the OPPOSITE of the 
+  repeat until test. For example, if you are repeatedly moving until reaching x 
+  position 100, you must create a Java while loop that repeatedly moves while it 
+  has not yet reached x position 100 or is less than 100.
+
+===================================================================================
+
+2.7.1 THREE STEPS TO WRITING A LOOP
+------------------------------------
+
+COUNTER-CONTROLLED LOOPS:
+The simplest loops are counter-controlled loops, where the loop control variable 
+is a counter that controls how many times to repeat the loop.
+
+THREE STEPS OF WRITING A LOOP:
+There are 3 steps to writing a loop using this loop control variable as seen below 
+in a loop that counts from 1 to 10:
+
+STEP 1: INITIALIZE the loop variable
+STEP 2: TEST the loop condition
+STEP 3: CHANGE the loop variable
+
+EXAMPLE:
+
+int counter = 1;              // Step 1: Initialize
+while (counter <= 10)         // Step 2: Test
+{
+    System.out.println(counter);
+    counter++;                // Step 3: Change
+}
+
+===================================================================================
+
+2.7.2 TRACING LOOPS
+-------------------
+
+IMPORTANT SKILL:
+A really important skill to develop is the ability to trace the values of 
+variables and how they change during each iteration of a loop.
+
+TRACING TABLE:
+You can create a tracing table that keeps track of the variable values each time 
+through the loop as shown below. This is very helpful on the exam.
+
+EXAMPLE TRACE TABLE:
+
+Iteration | counter | output
+----------|---------|--------
+    0     |    1    | (before loop)
+    1     |    1    | 1
+    2     |    2    | 2
+    3     |    3    | 3
+    ...   |   ...   | ...
+   10     |   10    | 10
+  after   |   11    | (loop ends)
+
+Note: Iteration 0 means before the loop.
+
+RESEARCH FINDING:
+Studies have shown that students who create tables like this do much better on 
+code tracing problems on multiple choice exams.
+
+TRACING TECHNIQUE:
+When you are tracing through code, pretend to be the computer running the code 
+line by line, repeating the code in the loop, and keeping track of the variable 
+values and output.
+
+===================================================================================
+
+2.7.3 COMMON ERRORS WITH LOOPS
+-------------------------------
+
+ERROR 1: INFINITE LOOPS
+------------------------
+
+DEFINITION:
+An infinite loop is one that never stops because the Boolean condition is always 
+true.
+
+INTENTIONAL INFINITE LOOPS:
+Sometimes we will write an infinite loop on purpose like this:
+
+while (true)
+{
+    System.out.println("This is a loop that never ends");
+}
+
+ACCIDENTAL INFINITE LOOPS:
+But if we create an infinite loop by accident, our program may seem to get stuck. 
+For example look at this loop:
+
+int i = 0;
+while (i < 10)
+{
+    System.out.println(i);
+}
+
+That loop looks a lot like loops earlier in this chapter but it is actually an 
+infinite loop. Can you see why?
+
+THE PROBLEM:
+The problem in this loop—and a common way to accidentally create an infinite while 
+loop—is that although it includes steps 1 and 2 (initializing the loop variable 
+and testing it) it forgot step 3 and never changes the loop variable. The loop 
+variable, i, starts at 0 and the loop loops as long as i < 10 which will always be 
+true because there's no code in the loop that changes i.
+
+THE FIX:
+The simple fix is to add a line that increments i:
+
+int i = 0;
+while (i < 10)
+{
+    System.out.println(i);
+    i++;
+}
+
+---
+
+ERROR 2: OFF-BY-ONE ERRORS (OBOE)
+----------------------------------
+
+DEFINITION:
+Another common error with loops is an off-by-one error where the loop runs one too 
+many or one too few times. This is usually a problem with step 2 the test 
+condition and using the incorrect relational operator < or <=.
+
+---
+
+ERROR 3: LOOP NEVER EXECUTES
+-----------------------------
+
+PROBLEM:
+Another possible error is not realizing that the loop body of an iterative 
+statement will not execute if the Boolean expression initially evaluates to false. 
+This is often a problem with the initial value of the loop control variable.
+
+EXAMPLE:
+For example, if you initialize the loop variable to 10 and test if it is less than 
+10, the loop body will not execute at all.
+
+int i = 10;
+while (i < 10)  // This loop will never run!
+{
+    System.out.println(i);
+    i++;
+}
+
+===================================================================================
+
+WHILE LOOPS - PART TWO
+-----------------------
+
+THE GAS PUMP SCENARIO:
+Imagine that you are driving around in your car and notice that it is time to fill 
+up; however, you only have enough money for $10 worth of gas.
+
+THE PROBLEM:
+- The computer operating the pump's shut-off switch is broken
+- Consequently, you have to watch the meter very carefully to avoid going over the 
+  $10 amount
+- The meter is initially set at $0.00 and the cost increments by $0.01 while you 
+  pump the gas
+- The numbers whiz by, so you decide to stop when the cost reaches $9.99 in the 
+  display
+
+FLOWCHART:
+The accompanying flowchart segment illustrates this situation from a programmer's 
+perspective:
+
+[Start] → cost equals 0.00
+       → cost is less than or equal to 9.99?
+              ↓ True          ↓ False
+         [Pump gas]        [Continue]
+         [cost += 0.01]
+              ↓
+         [Return to test]
+
+EXAMPLE CODE:
+Moving from the flowchart to code, the following program is an example of a while 
+loop that stops based on comparing a counter to a terminal value (e.g., $9.99). 
+Enter the program and observe the output.
+
+double costOfGas = 0.0;
+while(costOfGas <= 9.99)
+{
+   costOfGas += 0.01;
+   System.out.println("Cost: " + ((int)(costOfGas * 100)) / 100.0);
+}
+
+===================================================================================
+
+WRITING BOOLEAN EXPRESSIONS FOR WHILE LOOPS
+--------------------------------------------
+
+THE STRATEGY:
+Writing a valid Boolean condition for a while statement is sometimes tricky, but 
+there is a very simple strategy that works every time:
+
+DECIDE WHAT WILL BE TRUE WHEN THE LOOP IS OVER, AND THEN NEGATE IT.
+
+GAS PUMP EXAMPLE:
+In the gas pump example, if the value pumped was greater than $9.99, then you 
+would run the risk of not stopping right on $10.00, so to negate the condition, 
+you decide to stop pumping when the amount is less than or equal to $9.99.
+
+NEGATION OPERATORS:
+Negating a simple Boolean expression is easy using the following operator 
+relationships. The operator in the left column negates to the operator in the 
+right column, and vice versa. You might want to think of them as opposites.
+
+Negates to
+-----------
+==  ⟶  !=
+>   ⟶  <=
+>=  ⟶  <
+<   ⟶  >=
+<=  ⟶  >
+
+IMPORTANCE OF NEGATION:
+Negation is important when you write the condition to terminate a while loop. For 
+example, what do you want to be true after you finish pumping gas in the earlier 
+example?
+
+Re-examine the conditions for each of the following activities and determine what 
+would be true when each loop is finished:
+
+Activity                      | Condition
+------------------------------|------------------------------------------
+Counting backward to 0        | while the number is greater than 0
+                              | number > 0
+------------------------------|------------------------------------------
+Doing 25 crunches            | while the number of crunches is less than
+                              | or equal to 25
+                              | numCrunches <= 25
+------------------------------|------------------------------------------
+Blowing out candles           | while there are still candles burning
+                              | isBurning == true
+------------------------------|------------------------------------------
+Sleeping                      | while the alarm has not gone off
+                              | alarmOff == true
+------------------------------|------------------------------------------
+Washing dishes                | while there are still dirty dishes in sink
+                              | sinkFull == true
+
+===================================================================================
+
+WHILE LOOPS IN PRACTICE
+------------------------
+
+COUNTING LOOPS:
+It is often necessary to execute a loop a specific number of times. This is easily 
+accomplished, as indicated in the following example. When a loop counts from a 
+lower number to a higher number, it is referred to as ASCENDING.
+
+Now it's your turn to see how while loops work within a program.
+
+YOUR TURN:
+
+1. Create a project called "03.06 While Loops" in the Mod03 Lessons folder
+
+2. Download the CountingWithWhileLoops.java file to the newly created project
+
+3. Follow the instructions in both Step 1 and 2
+
+4. Compile and run the program, observing the output
+
+5. Carefully study the following line-by-line explanation of the program
+
+---
+
+COUNTINGWITHWHILELOOPS PROGRAM
+-------------------------------
+
+/**
+ * The purpose of this program is to illustrate the use of the
+ * while loop as a counter.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+public class CountingWithWhileLoops
+{
+    public static void main(String[] args)
+    {
+        int counter = 0;
+        int theTerminator = 10;          //initialize the terminating value
+        
+        while(counter < theTerminator)   //test the terminating condition
+        {
+            System.out.println("counter = " + counter);
+            counter++;
+        }//end of while loop
+    }//end of main method
+}//end of class
+
+---
+
+LINE-BY-LINE EXPLANATION:
+
+Line(s) | Purpose of Statement
+--------|----------------------------------------------------------
+   1    | Declares a class name CountingWithWhileLoops
+   2    | Opening curly brace to start the class (matches line 15)
+   3    | The main() method where program execution begins
+   4    | Opening curly brace to start main() method (matches line 14)
+   5    | Declares and initializes the counter variable for the loop
+   6    | Declares and initializes theTerminator variable for the loop
+   7    | White space to improve program readability
+   8    | Beginning of the while loop with boolean condition in parentheses
+   9    | Opening curly brace starting while loop code block (matches line 12)
+  10    | Prints the value of the counter variable
+  11    | Increments the counter variable
+  12    | Closing curly brace ending while loop code block (matches line 9)
+  13    | White space to improve program readability
+  14    | Closing curly brace to end the main() method (matches line 4)
+  15    | Closing curly brace to end the class (matches line 2)
+
+===================================================================================
+
+STEP 2: FURTHER EXPERIMENTS
+----------------------------
+
+BLUEJ TERMINAL WINDOW SETTINGS:
+
+1. CLEAR SCREEN OPTION:
+   The default option for the BlueJ Terminal Window does not clear the screen 
+   before each new execution. Go to Options and select "Clear screen at method 
+   call" to start with a fresh, uncluttered screen each time the program runs.
+
+2. UNLIMITED BUFFERING:
+   The Terminal Window is initially set to display about 25 rows of output. If 
+   your output scrolls off the top of the screen, go to Options and select 
+   "Unlimited buffering" from the menu.
+
+EXPERIMENTS TO TRY:
+
+1. Run the program several more times. Each time, change the initial value of the 
+   counter variable to various larger numbers. Observe how much time a while loop 
+   takes to count to 100, 1,000, 10,000, etc.
+
+2. Programmers often start loop counting variables at 0, but there are many times 
+   when you will need to start at a different number.
+   - What happens if you change the initial value of the counter variable to a 
+     higher number, or a lower (negative) number?
+   - What happens if you accidentally start the counter variable at a number 
+     larger than theTerminator variable?
+
+3. Modify the program so that it counts backward. What is the shortcut operator 
+   for decrement?
+
+4. Modify the program so that it increments/decrements by a different integer 
+   (e.g., 2, 3, 15, etc.). You will no longer be able to use a shortcut increment 
+   operator, but what about the += or -= operators?
+
+5. Change the counter and theTerminator variables to doubles and the values to 
+   decimals. Also, change the incrementation to a small decimal value (e.g., .5, 
+   .1, .01). Be aware that sometimes counting with decimals can lead to problems 
+   due to the way double values may be approximated.
+
+6. What happens if you delete the curly braces around the block of code within the 
+   while loop?
+
+7. What happens if you delete the parentheses around the condition in the while 
+   statement?
+
+---
+
+WARNING: INFINITE LOOP EXERCISE
+--------------------------------
+
+WARNING! You are about to create an infinite loop that will tie up your processor 
+unless you are careful! If you enter an infinite loop without the Debugger open, 
+you may have to shut down BlueJ or your entire computer in order to regain 
+control. Better to be safe than sorry when working with loops, so it is a good 
+idea to always activate the Debugger.
+
+ACTIVATING THE DEBUGGER:
+
+1. Select View on the BlueJ menu bar and choose the "Show Debugger" option
+2. A large window for the BlueJ Debugger will appear on the screen
+3. In the bottom right corner, there will be a big red X labeled "Terminate"
+4. If the Debugger is open and your program enters an infinite loop, simply click 
+   on the red X and the program will terminate
+
+THE EXPERIMENT:
+With the Debugger open, delete counter++;. Run the program again. Why does 
+deleting this line send the program into an infinite loop?
+
+===================================================================================
+
+LOOPING WITH USER INPUT
+------------------------
+
+THE WHILE LOOP STRUCTURE:
+The performance of the while loop is always the same: as long as the condition is 
+true, the block of code within the loop continues to execute. The block of code is 
+almost always two or more statements, one of which eventually changes the 
+condition from true to false in order to terminate the loop.
+
+DESIGN IMPLICATIONS:
+The structure of the while loop has important design implications for programs. 
+The condition is always tested first; consequently, it is possible that the block 
+of code within a loop may not be executed. The flowchart clearly illustrates this 
+alternate flow of control when the condition is false.
+
+FLOWCHART:
+
+[Start] → [isCondition?]
+              ↓ True          ↓ False
+         [Block of Code]    [Continue]
+              ↓
+         [Return to isCondition]
+
+---
+
+EXAMPLE: LENGTH CONVERSION FLOWCHART
+-------------------------------------
+
+Step 1: convertAnother = "Y"
+Step 2: !convertAnother = "N"?
+            ↓ True (not "N")    ↓ False ("N")
+       [Prompt to enter feet]  [Continue]
+       [Assign input to feet]
+       [Calculate inches]
+       [Print Results]
+       [Prompt for more input]
+       [Assign response to convertAnother]
+            ↓
+       [Return to Step 2]
+
+---
+
+USER INPUT TERMINATION:
+The while loop often terminates based on user input, which may be either numeric 
+or alphanumeric. Frequently a user will be asked whether they want to continue or 
+quit an iterative process.
+
+PSEUDOCODE EXAMPLE:
+
+1. Initialize the loop control variable to "Y"
+2. while the control variable does not equal "N" execute the loop; otherwise jump 
+   to the statement following the loop
+3. Prompt user to enter feet
+4. Accept value entered
+5. Calculate the inches
+6. Print the inches
+7. Prompt user whether to continue
+8. Accept response
+9. Shift flow of control to test condition again, at top of loop
+10. Execute code following the while loop block
+
+KEY INSIGHT:
+This program segment allows a user to convert feet to inches for as long as they 
+want to continue entering values. Notice that this while loop does not use a 
+counter; instead it terminates based on whether the user enters "Y" or "N". 
+Consequently, the String class method equalsIgnoreCase() is used in the while 
+statement condition. Writing the Boolean statement for the while condition 
+involves negation.
+
+===================================================================================
+
+EXAMPLE: FEET TO INCHES CONVERTER
+----------------------------------
+
+This program segment implements the flowchart and pseudocode to convert feet to 
+inches. A user is allowed to continue entering values as long as they respond to 
+the prompt with a "Y" or "y."
+
+CODE SEGMENT:
+
+String convertAnother = "Y";
+while(!convertAnother.equalsIgnoreCase("N"))
+{
+     System.out.print("Enter Feet: ");
+     feetStr = in.nextLine();
+     feet = Double.parseDouble(feetStr);
+     inches = 12 * feet;
+     System.out.println("Inches: " + inches);
+     System.out.println();
+     System.out.print("Convert another (Y or N): "); 
+     convertAnother = in.nextLine();
+}
+System.out.println("Thank you!");
+
+EXPLANATION:
+Instead of a counter, this loop terminates based on whether the user enters either 
+case of "Y" or "N." When the loop is over, the value of convertAnother should be 
+equal to "N" (or "n"), so the condition is negated by adding the exclamation point 
+(!) to the statement.
+
+INTERPRETATION:
+This condition means ... while it is not true that convertAnother is equal to "N", 
+regardless of the case, keep executing the loop. Therefore, if convertAnother is 
+not equal to "N" (or "n"), it must be equal to anything else including "Y" or "y." 
+Until you learn about error traps, anything the user enters other than "N" or "n" 
+will allow the loop to continue.
+
+YOUR TURN:
+
+1. Download the ConvertFeetToInches.java file to the 03.06 While Loops project in 
+   the Mod03 Lessons folder
+
+2. Carefully study the source code and examine the details of the while loop 
+   implementation
+
+3. Run the program and observe its performance and output
+
+4. Loops of this type are frequently used to create simple interactivity
+
+---
+
+CONVERTFEETTOINCHES PROGRAM
+----------------------------
+
+/**
+ * This program converts feet to inches and illustrates the use of a while
+ * loop terminated by a user's response (N or n).
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class ConvertFeetToInches
+{
+    public static void main(String[] args)
+    {
+        // Declare and initialize variables
+        String feetStr = "";
+        double feet = 0;
+        double inches = 0;
+        Scanner in = new Scanner(System.in);
+        String convertAnother = "Y";
+        
+        //notice the use of negating the equalsIgnoreCase() method
+        //to terminate the loop
+        while(!convertAnother.equalsIgnoreCase("N"))
+        {
+            System.out.print("Enter Feet: ");
+            feetStr = in.nextLine();     //What happens if a user enters an int, a double, or a String?
+            feet = Double.parseDouble(feetStr);  
+            inches = 12 * feet;
+            System.out.println("Inches: " + inches);
+            System.out.println();
+            System.out.print("Convert another measurement (Y or N): ");
+            convertAnother = in.nextLine();   //What happens if you enter a letter other than Y or N?
+        }//end while
+        
+        System.out.println("Thank you!");
+    }
+}
+
+===================================================================================
+
+EXAMPLE: FISH POPULATION SIMULATION
+------------------------------------
+
+THE SCENARIO:
+Iterative structures frequently terminate based on a change in the value of a 
+variable within a loop, which toggles the Boolean condition in the while statement 
+from true to false.
+
+For example, imagine that a lake was initially stocked to carrying capacity with 
+12,500 bass in 2025. Wildlife biologists have determined that due to fishing and 
+natural causes, the fish population decreases by 22.4% each year. If the 
+management plan requires restocking the lake when the population decreases below 
+1,500, when will the lake need to be restocked?
+
+THE SOLUTION:
+The following program simulates the annual decline in the fish population and 
+indicates when restocking should begin.
+
+CODE:
+
+int year = 0;            
+int fishPop = 12500;         
+double decreaseRate = .224;  
+Scanner in = new Scanner(System.in);
+
+System.out.print("Enter a year to start the simulation: ");
+year = in.nextInt();
+
+while(fishPop >= 1500)
+{
+   fishPop -= (int)(fishPop * decreaseRate);
+   year++;
+}
+
+System.out.print("In " + year + " the fish population will decrease to " + fishPop + ".");
+
+KEY OBSERVATION:
+Notice in this program that although year is used as a counter, the fishPop 
+variable is what eventually affects the Boolean condition in the while statement.
+
+YOUR TURN:
+
+1. Download the Restock.java file to the 03.06 While Loops project in the Mod03 
+   Lessons folder
+
+2. Carefully study the source code and examine the details of the while loop 
+   implementation
+
+3. Run the program and observe its performance and output
+
+4. When do you predict this lake will need to be restocked? Observe the effects 
+   when you change the value of the variables for year, fishPop, and decreaseRate
+
+---
+
+RESTOCK PROGRAM
+---------------
+
+/**
+ * This program simulates the fish population within a pond and predicts
+ * when to restock based on the growth delay formula. The while loop
+ * terminates when the population goes below a desired value.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class Restock
+{
+    public static void main(String[] args)
+    {
+        int year = 0;             
+        int fishPop = 12500;         
+        double decreaseRate = .224;  
+        Scanner in = new Scanner(System.in);
+        
+        System.out.print("Enter a year to start the simulation: ");
+        year = in.nextInt();
+        
+        while(fishPop >= 1500)
+        {
+            fishPop -= (int)(fishPop * decreaseRate);
+            year++;
+        }
+        
+        System.out.print("In " + year + " the fish population will decrease to " + fishPop + ".");
+    }
+}
+
+===================================================================================
+
+IMPORTANT REMINDER
+------------------
+
+Remember that the Boolean condition in an iterative structure can be based on:
+1. COUNTERS
+2. USER INPUT
+3. A VARIABLE CHANGE WITHIN THE LOOP
+
+However, the pattern is always the same: As long as the condition is true, the 
+loop will continue to execute.
+
+---
+
+ETEXTBOOK READING:
+Complete the following eTextbook reading and practice:
+
+• 2.7.4: Input-Controlled Loops
+
+For other practice options, contact your instructor.
+
+===================================================================================
+
+2.7.4 INPUT-CONTROLLED LOOPS
+-----------------------------
+
+COUNTER-CONTROLLED VS. INPUT-CONTROLLED:
+You can use a while loop to repeat the body of the loop a certain number of times 
+in counter-controlled loop as we saw above. However, a while loop is typically 
+used when you don't know how many times the loop will execute. It is often used 
+for an input-controlled loop where the user's input indicates when to stop.
+
+THE SENTINEL VALUE:
+The stopping value is often called the SENTINEL VALUE for the loop.
+
+EXAMPLE: MAGPIE CHATBOT LAB:
+For example, in the Magpie chatbot lab code below, the while loop stops when you 
+type in "Bye".
+
+Scanner in = new Scanner(System.in);
+String statement = in.nextLine();
+
+while (!statement.equals("Bye"))
+{
+    System.out.println(getResponse(statement));
+    statement = in.nextLine();
+}
+
+IMPORTANT OBSERVATION:
+Notice that if you type in "Bye" right away, the loop will never run. If the loop 
+condition evaluates to false initially, the loop body is not executed at all.
+
+PREMATURE TERMINATION:
+Another way to stop the loop prematurely is to put in a return statement that 
+makes it immediately return from the method.
+
+===================================================================================
+
+SOME LOOPING CONSIDERATIONS
+----------------------------
+
+THE THREE PROGRAMMING CONSTRUCTS:
+You have now used the three programming constructs for algorithms:
+1. SEQUENCE
+2. SELECTION
+3. REPETITION
+
+ORDER MATTERS:
+The order in which you use the constructs can impact the output. Review the two 
+code segments and their output.
+
+---
+
+EXAMPLE ONE:
+
+int counter = 0;
+while (counter < 5)
+{
+      System.out.println("Counter value is: " + counter);
+      counter++;
+}
+
+OUTPUT:
+Counter value is: 0
+Counter value is: 1
+Counter value is: 2
+Counter value is: 3
+Counter value is: 4
+
+---
+
+EXAMPLE TWO:
+
+int counter = 0;
+while (counter < 5)
+{
+     counter++;
+     System.out.println("Counter value is: " + counter);
+}
+
+OUTPUT:
+Counter value is: 1
+Counter value is: 2
+Counter value is: 3
+Counter value is: 4
+Counter value is: 5
+
+---
+
+THE DIFFERENCE:
+The two sets of code are nearly identical, with only one small change. The 
+counter++ statement has been moved to before the println statement in the second 
+code segment. This small change produces different outputs.
+
+===================================================================================
+
+OFF-BY-ONE ERRORS (OBOE)
+-------------------------
+
+DEFINITION:
+Sometimes, programmers make a mistake in logic called an off-by-one error, or 
+OBOE. OBOEs happen when the programmer expects a value to be n, but it turns out 
+to be n-1 or n+1.
+
+INTERPRETATION:
+Both code examples could represent an off-by-one error, depending on the 
+situation. For example, if the programmer had intended for the code to create a 
+list of values 1-5, then Example One is "off by one."
+
+WHO IS AFFECTED:
+Off-by-one errors can affect beginner and advanced programmers alike. If you 
+aren't getting the results you expect, check your logic!
+
+===================================================================================
+
+PROBLEMS STARTING OR STOPPING LOOPS
+------------------------------------
+
+Review the following code segments:
+
+---
+
+EXAMPLE A:
+
+boolean loop = false;
+int num = 0;
+while( loop == true)
+{
+    num ++;
+}
+
+PROBLEM:
+The statements in the body of the while loop will never be executed because the 
+variable loop is initially set to false and never set to true. Since the while 
+loop will only execute the statements within its body when loop is equal to true, 
+it never runs.
+
+IMPORTANT NOTE:
+It's important to note that the statements within the while loop are not executed. 
+The while statement does get executed; it just evaluates to false, and the code 
+stops since it has nothing left to execute.
+
+---
+
+EXAMPLE B:
+
+boolean loop = true;
+int num = 0;
+while( loop == true)
+{
+    num ++;
+}
+
+PROBLEM:
+The code will never stop and creates an infinite loop. The variable loop is set to 
+true; therefore, the while loop will be executed. But there are no additional 
+statements to set the loop to false. Therefore, the while loop will never stop.
+
+---
+
+KEY LESSON:
+When writing while loops, make sure your code can start and stop them.
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. ITERATION VS. RECURSION
+   - Iteration: Repeating instructions with loops
+   - Recursion: Function calls itself (covered later)
+
+2. JAVA'S LOOP STRUCTURES
+   - while loop (on AP exam)
+   - for loop (on AP exam, covered next lesson)
+   - do-while loop (NOT on AP exam)
+
+3. THREE STEPS TO WRITING A LOOP
+   - Step 1: Initialize the loop variable
+   - Step 2: Test the loop condition
+   - Step 3: Change the loop variable
+
+4. WHILE LOOP SYNTAX
+   while (condition)
+   {
+       statements;
+   }
+
+5. LOOP TERMINATION CONDITIONS
+   - Counter-based (counting to terminal value)
+   - Event-based (condition changes)
+   - User input (sentinel values)
+
+6. COMMON ERRORS
+   - Infinite loops (forgot to change loop variable)
+   - Off-by-one errors (OBOE)
+   - Loop never executes (initial condition false)
+
+7. NEGATION FOR WHILE CONDITIONS
+   - Strategy: Decide what is true when loop ends, then negate it
+   - == negates to !=
+   - < negates to >=
+   - > negates to <=
+   - <= negates to >
+   - >= negates to <
+
+8. TRACING LOOPS
+   - Create trace tables
+   - Track variable values each iteration
+   - Helps with debugging and understanding
+
+9. INPUT-CONTROLLED LOOPS
+   - Use sentinel values to stop
+   - Often use String comparisons
+   - Use equalsIgnoreCase() for user-friendly input
+
+10. LOOP CONSIDERATIONS
+    - Order of statements matters
+    - Print before increment vs. increment before print
+    - Always ensure loop can start and stop
+    - Use debugger to safely test infinite loops
+
+11. PRACTICAL APPLICATIONS
+    - Counting operations
+    - User-driven repetition
+    - Simulations (fish population)
+    - Conversions (feet to inches)
+    - Processing until condition met
+
+12. BEST PRACTICES
+    - Always use curly braces (AP exam style)
+    - Initialize loop variables properly
+    - Test termination conditions carefully
+    - Use meaningful variable names
+    - Comment your loops
+    - Trace loops with tables when debugging
+
+===================================================================================
+
+
+
+
+
+

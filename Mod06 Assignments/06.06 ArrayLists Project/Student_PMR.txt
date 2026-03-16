@@ -1,0 +1,53 @@
+================================================================================
+06.06 ARRAYLISTS PROJECT - PROGRAM MODIFICATION REPORT (PMR)
+================================================================================
+
+Author: Charles Goncharov-Pitts
+Date: February 10, 2026
+Course: AP Computer Science A
+Assignment: 06.06 ArrayLists Project
+
+
+==================================================
+WHAT WENT WELL
+==================================================
+
+Understanding how to use five separate instance variables (quiz1, quiz2, quiz3, quiz4, quiz5) instead of an ArrayList for the quiz scores since we always need exactly 5 quizzes
+
+The for-each loop pattern for traversing the ArrayList and printing each student clicked after practicing with the TestInventory2 examples from lesson 06.03
+
+Using String.format() in the toString() method to create the neat table format with %-20s for left-aligned names and %6d for right-aligned quiz scores
+
+The search pattern from the InventoryItem lessons made sense - loop through ArrayList, use .equals() to find the matching name, then perform the operation
+
+Understanding that add(index, element) inserts and shifts everything right, while set(index, element) replaces without changing ArrayList size
+
+
+==================================================
+WHAT I STRUGGLED WITH
+==================================================
+
+Remembering that getQuiz() and setQuiz() should use quiz numbers 1-5 (not 0-4 like array indices) so I had to map them with if-else statements
+
+Getting the String.format() spacing right in both the toString() method and the printGradebook() header to make all the columns line up properly - took several tries!
+
+Figuring out when to use a for-each loop (when only accessing elements) versus a traditional for loop with index (when using set(), add(index), or remove())
+
+Keeping track of which methods needed the ArrayList parameter and which just worked on individual Student objects
+
+The replaceStudent() method was confusing at first because I had to pass all 5 quiz scores as separate parameters instead of just passing a Student object
+
+
+==================================================
+WHAT I WOULD DO DIFFERENTLY
+==================================================
+
+Add a method to calculate and display each student's average quiz score so the output would show more useful information
+
+Create a getGrade() method that returns a letter grade (A, B, C, etc.) based on the average of the 5 quiz scores
+
+Add input validation to make sure quiz scores are between 0-100 when creating Student objects
+
+Make the program interactive with Scanner so the user could choose which operations to perform instead of running all tests automatically
+
+Add a feature to sort the gradebook alphabetically by student name or by average score before displaying

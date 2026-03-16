@@ -1,0 +1,47 @@
+================================================================================
+INTRODUCTION TO RECURSION PROJECT – DISCUSSION DOCUMENT
+================================================================================
+Copy these answers into your word processing document (.docx) and edit as needed.
+
+--------------------------------------------------------------------------------
+1. Explain how the principle of recursion was used to create the image.
+--------------------------------------------------------------------------------
+
+Recursion was used by repeatedly applying the same “divide” step to the canvas. Start with one large rectangle (the whole image). The recursive algorithm does one step: split that rectangle with either a horizontal or a vertical line into two smaller rectangles. Then the same process is applied to each of those rectangles—divide each with a line, then divide each of the new pieces again—until a base case is reached (e.g., rectangles become too small to split). So the design is “one step (divide this rectangle) plus the rest (do the same to each new rectangle).” The recursion builds the layout of lines and rectangular regions; then some regions are filled with Neoplasticism colors (red, yellow, blue, black, white, gray). No loop is used to count “how many splits”; the structure comes from the recursive calls themselves.
+
+
+--------------------------------------------------------------------------------
+2. Briefly describe a plan for how a program might be written to produce Mondrian art.
+--------------------------------------------------------------------------------
+
+A program could work like this:
+
+(1) Start with a rectangle representing the full canvas (e.g., x, y, width, height).
+
+(2) Base case: If the rectangle is too small (e.g., width or height below a minimum), stop dividing and fill the region with a color chosen from red, yellow, blue, black, white, or gray (with most regions left white to keep the 2:1 whitespace-to-color ratio).
+
+(3) Recursive case: Choose at random whether to split with a horizontal or vertical line. Pick a split position so the two new rectangles are not the same size (to avoid symmetry). Draw the line (black), then call the same method once for the left/top rectangle and once for the right/bottom rectangle.
+
+(4) The method therefore calls itself once per “child” rectangle. Drawing and color choices use only horizontal and vertical lines and the allowed colors so the result fits Neoplasticism rules.
+
+
+--------------------------------------------------------------------------------
+3. Who should get the copyright credit for a piece of computer art—the CPU, the software, or the programmer? Explain your reasoning.
+--------------------------------------------------------------------------------
+
+The copyright should belong to the programmer (or the person or organization who commissioned or employed the programmer). The CPU only executes instructions; it does not make creative choices. The software is a tool the programmer designed and wrote; it has no legal personhood and does not “create” in the sense copyright law protects. The programmer chose the algorithm, the style (e.g., Neoplasticism), the rules (colors, shapes, ratios), and the way randomness or inputs are used. So the creative and expressive decisions that make the work original come from the human programmer. Copyright is meant to protect human authorship; the programmer is the author of the computer art, with the computer as the medium.
+
+
+--------------------------------------------------------------------------------
+4. If a computer, with no human intervention, produced Mondrian art indistinguishable from an original masterpiece, would it be a sign of artificial intelligence?
+--------------------------------------------------------------------------------
+
+It would not necessarily be a sign of artificial intelligence in the full sense. Producing art that looks like a masterpiece could mean the program is very good at imitating a fixed set of rules (e.g., Neoplasticism) and randomness, not that it understands meaning, intention, or context. Strong AI usually implies understanding, reasoning, and general problem-solving, not just pattern reproduction. So “indistinguishable output” could result from a well-designed algorithm and lots of trials, without the machine having goals, appreciating art, or knowing what a “masterpiece” is. It might be a sign of narrow, task-specific ability—closer to advanced automation than to human-like intelligence—unless the system also showed understanding, creativity in the sense of novel concepts, or the ability to explain or justify its choices.
+
+
+--------------------------------------------------------------------------------
+5. If a computer, with no human intervention, produced Mondrian art indistinguishable from an original masterpiece, would it diminish the accomplishments of a human?
+--------------------------------------------------------------------------------
+
+
+It would not diminish a human's accomplishments. The concepts of the style (e.g., Neoplasticism), the history of art, the artist's program and decision, and the piece's cultural meaning are all part of human accomplishment. A computer that simulates the appearance of a master piece is not replicating that context, intention, or history. The success of the human artist, therefore, in the establishment of a new style, in choosing wisely, in shaping culture, has always been separate. On the contrary, to have a machine capable of imitating it may remind us of the extent to which a part of art is about human sense and human choice and not merely visual arrangement. People can appreciate the authorship and context of human-made art. What humans created may not diminish in importance, even if the outcome of the computer's work is impressive in a technical sense, and the two may be evaluated differently.

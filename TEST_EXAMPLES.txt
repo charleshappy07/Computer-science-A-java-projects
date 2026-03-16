@@ -1,0 +1,235 @@
+================================================================================
+MAGPIE CHATBOT - TEST EXAMPLES
+================================================================================
+Use these test inputs to demonstrate all features to your instructor
+================================================================================
+
+
+TESTING RANDOM RESPONSES:
+--------------------------------------------------------------------------------
+Input: "Hello there"
+Expected: One of 6 random responses:
+  - "Interesting, tell me more."
+  - "Hmmm."
+  - "Do you really think so?"
+  - "You don't say."
+  - "That's fascinating! Keep going."
+  - "I see. What else is on your mind?"
+
+Input: "The weather is nice today"
+Expected: Random response (different from above if lucky)
+
+
+TESTING KEYWORD: "no"
+--------------------------------------------------------------------------------
+Input: "I don't know"
+Expected: "Why so negative?"
+
+Input: "No, I disagree"
+Expected: "Why so negative?"
+
+Input: "I have no idea"
+Expected: "Why so negative?"
+
+
+TESTING KEYWORD: Family words
+--------------------------------------------------------------------------------
+Input: "My mother is very kind"
+Expected: "Tell me more about your family."
+
+Input: "I have a father"
+Expected: "Tell me more about your family."
+
+Input: "My sister is annoying"
+Expected: "Tell me more about your family."
+
+Input: "My brother plays soccer"
+Expected: "Tell me more about your family."
+
+
+TESTING KEYWORD: Math and Science
+--------------------------------------------------------------------------------
+Input: "I love math"
+Expected: "Is that your favorite class?"
+
+Input: "Science is interesting"
+Expected: "Is that your favorite class?"
+
+Input: "Do you like math and science?"
+Expected: "Is that your favorite class?"
+
+
+TESTING KEYWORD: School Name
+--------------------------------------------------------------------------------
+Input: "I go to Packer High School"
+Expected: "Packer High School is the best school!"
+
+Input: "Packer is my school"
+Expected: "Packer High School is the best school!"
+
+
+TESTING CUSTOM KEYWORD: Video Games
+--------------------------------------------------------------------------------
+Input: "Do you like video games?"
+Expected: "I love video games too! What's your favorite?"
+
+Input: "I love gaming"
+Expected: "I love video games too! What's your favorite?"
+
+Input: "My favorite game is Minecraft"
+Expected: "I love video games too! What's your favorite?"
+
+
+TESTING TRANSFORM: "I want" statements
+--------------------------------------------------------------------------------
+Input: "I want to go to the park"
+Expected: "I would like to go to the park, too!"
+
+Input: "I want some ice cream"
+Expected: "I would like some ice cream, too!"
+
+Input: "I want a new computer"
+Expected: "I would like a new computer, too!"
+
+
+TESTING TRANSFORM: "Would you like to" statements
+--------------------------------------------------------------------------------
+Input: "Would you like to go hiking with me?"
+Expected: "When would you like me to go hiking with you?"
+
+Input: "Would you like to play basketball with me?"
+Expected: "When would you like me to play basketball with you?"
+
+Input: "Would you like to study together with me?"
+Expected: "When would you like me to study together with you?"
+
+
+TESTING findPhrase() - Whole Word Detection
+--------------------------------------------------------------------------------
+Input: "Listen to your conscience"
+Expected: Random response (NOT family response)
+Reason: "science" is part of "conscience", not a standalone word
+
+Input: "I don't know anyone"
+Expected: "Why so negative?" (detects "no" in "know" - wait, it shouldn't!)
+Expected: Random response
+Reason: findPhrase() should detect "no" is inside "know"
+
+Input: "I have no homework today"
+Expected: "Why so negative?"
+Reason: "no" is a standalone word here
+
+
+TESTING CASE INSENSITIVITY:
+--------------------------------------------------------------------------------
+Input: "MATH is fun"
+Expected: "Is that your favorite class?"
+
+Input: "My MOTHER is great"
+Expected: "Tell me more about your family."
+
+Input: "I WANT pizza"
+Expected: "I would like pizza, too!"
+
+All keywords should work regardless of capitalization!
+
+
+TESTING PROGRAM TERMINATION:
+--------------------------------------------------------------------------------
+Input: "Bye" (capital B)
+Expected: "Thanks for chatting with me! Goodbye!"
+Program exits
+
+Input: "bye" (lowercase b)
+Expected: Continues running (does NOT exit)
+Reason: equals() is case-sensitive
+
+
+COMPREHENSIVE TEST CONVERSATION:
+--------------------------------------------------------------------------------
+Copy and paste these lines one at a time to test everything:
+
+Hello Magpie!
+My name is Charles
+I go to Packer High School
+I love math and science
+Do you like video games?
+I want to learn programming
+My mother is a teacher
+My father works hard
+Would you like to go hiking with me?
+I have no idea what to say
+This is a test
+Bye
+
+
+EXPECTED OUTPUT PATTERN:
+--------------------------------------------------------------------------------
+Hello, let's talk!
+> Hello Magpie!
+[Random response]
+> My name is Charles
+[Random response]
+> I go to Packer High School
+Packer High School is the best school!
+> I love math and science
+Is that your favorite class?
+> Do you like video games?
+I love video games too! What's your favorite?
+> I want to learn programming
+I would like to learn programming, too!
+> My mother is a teacher
+Tell me more about your family.
+> My father works hard
+Tell me more about your family.
+> Would you like to go hiking with me?
+When would you like me to go hiking with you?
+> I have no idea what to say
+Why so negative?
+> This is a test
+[Random response]
+> Bye
+Thanks for chatting with me! Goodbye!
+
+
+EDGE CASES TO TEST:
+--------------------------------------------------------------------------------
+Empty statement: (just press Enter)
+Expected: Random response
+
+Multiple keywords: "My mother loves science"
+Expected: "Tell me more about your family." (first match wins)
+
+No matching keywords: "The sky is blue"
+Expected: Random response
+
+All caps: "I WANT PIZZA"
+Expected: "I would like PIZZA, too!" (preserves original case in output)
+
+Mixed punctuation: "I want pizza!!!"
+Expected: "I would like pizza!!!, too!"
+
+
+DEMONSTRATION TIPS FOR INSTRUCTOR:
+--------------------------------------------------------------------------------
+1. Run StringExplorer first to show String method understanding
+2. Run MagpieRunner for interactive chatbot
+3. Start with simple inputs to show random responses
+4. Test each keyword category systematically
+5. Demonstrate transform methods with clear examples
+6. Show edge case handling (conscience vs science)
+7. Show case insensitivity working
+8. End with "Bye" to show proper termination
+
+This demonstrates mastery of:
+- String processing methods
+- Object-oriented programming
+- Conditional logic
+- Algorithm implementation (findPhrase)
+- Natural language processing basics
+- Code organization and documentation
+
+
+================================================================================
+END OF TEST EXAMPLES
+================================================================================

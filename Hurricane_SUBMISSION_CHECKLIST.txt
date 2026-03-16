@@ -1,0 +1,213 @@
+06.02 ArrayLists II - Hurricane Project
+SUBMISSION CHECKLIST
+
+Student: Charles Goncharov-Pitts
+Date: February 1, 2026
+
+==================================================
+FILES TO SUBMIT
+==================================================
+
+☑ Hurricane.java
+   - Complete Hurricane object class
+   - All getters and setters implemented
+   - toString() method completed
+
+☑ HurricaneTester.java
+   - Complete tester class
+   - Reads hurricanedata.txt file
+   - Converts wind speeds from knots to mph
+   - Categorizes hurricanes using Saffir-Simpson scale
+   - Creates ArrayList of Hurricane objects
+   - Calculates and displays statistics
+
+☑ Hurricane_Code.txt
+   - Text file containing all program code
+   - Includes both Hurricane.java and HurricaneTester.java
+   - Properly formatted and readable
+
+☑ Hurricane_PMR.txt
+   - Program Modification Record
+   - Documents all changes and implementations
+   - Explains algorithms and data structures used
+   - Includes testing results
+
+☑ hurricanedata.txt
+   - Data file with hurricane information
+   - Required for program to run
+
+==================================================
+PROGRAM REQUIREMENTS COMPLETED
+==================================================
+
+☑ Object-Oriented Programming
+   - Hurricane class properly structured
+   - Private instance variables
+   - Public getters and setters
+   - Constructor with parameters
+
+☑ File Reading
+   - Reads hurricanedata.txt successfully
+   - Counts lines in file
+   - Populates parallel arrays
+
+☑ Parallel Arrays
+   - years[], months[], pressures[], windSpeeds[], names[], categories[]
+   - All arrays properly sized and populated
+
+☑ Wind Speed Conversion
+   - Converts knots to mph using factor 1.15078
+   - Applied to all wind speed values
+
+☑ Saffir-Simpson Categorization
+   - Category 5: >= 157 mph
+   - Category 4: 130-156 mph
+   - Category 3: 111-129 mph
+   - Category 2: 96-110 mph
+   - Category 1: 74-95 mph
+
+☑ User Input
+   - Prompts for starting year
+   - Prompts for ending year
+   - Validates year range
+
+☑ ArrayList Creation
+   - ArrayList<Hurricane> properly declared
+   - Objects added only within user's year range
+   - Uses for loop to create objects from parallel arrays
+
+☑ Display Results
+   - Formatted table header
+   - All hurricanes displayed with proper formatting
+   - toString() method used
+
+☑ Statistics Calculations
+   - Average category, pressure, wind speed
+   - Minimum category, pressure, wind speed
+   - Maximum category, pressure, wind speed
+   - Count of hurricanes in each category (1-5)
+
+☑ Use of Integer.MIN_VALUE and Integer.MAX_VALUE
+   - Properly initialized min/max variables
+   - Used for finding minimum and maximum values
+
+☑ Code Quality
+   - Proper comments and documentation
+   - Meaningful variable names
+   - Proper indentation and formatting
+   - String.format() used for output alignment
+
+==================================================
+TESTING COMPLETED
+==================================================
+
+☑ Test Case 1: Years 2021-2023
+   - Input: 2021, 2023
+   - Result: 11 hurricanes found
+   - Statistics calculated correctly
+   - Output formatted properly
+
+☑ Program compiles without errors
+☑ Program runs without runtime errors
+☑ Output matches expected format
+☑ All calculations verified as accurate
+
+==================================================
+DOCUMENTATION COMPLETED
+==================================================
+
+☑ Header comments in all .java files
+   - @author
+   - @version
+   - @purpose
+
+☑ Inline comments explaining:
+   - Data structures
+   - Algorithms
+   - Calculations
+   - Logic flow
+
+☑ PMR includes:
+   - Program purpose
+   - Key modifications
+   - Data structures used
+   - Algorithms explained
+   - Testing results
+   - Challenges and solutions
+   - Concepts demonstrated
+
+==================================================
+SAMPLE OUTPUT (2021-2023)
+==================================================
+
+Please enter a starting year within the range: 2021
+Please enter an ending year within the range: 2023
+
+                Hurricanes 2021 - 2023
+
+Year   Hurricane       Category   Pressure (mb)     Wind Speed (mph)
+======================================================================================
+2021   Elsa            2      991             98.97          
+2021   Grace           4      962             146.15         
+2021   Henri           1      986             86.31          
+2021   Ida             5      929             172.62         
+2021   Larry           4      955             146.15         
+2022   Danielle        2      972             105.87         
+2022   Ian             5      937             178.37         
+2022   Martin          2      951             98.97          
+2023   Lee             5      926             192.18         
+2023   Fifteen         3      971             112.78         
+2023   Tammy           3      965             119.68         
+
+Average:             3.3   
+Minimum:             1     
+Maximum:             5     
+
+                     958.6 
+                     926   
+                     991   
+
+                     132.55
+                     86.31 
+                     192.18
+
+Summary of Categories
+Cat 1: 1
+Cat 2: 3
+Cat 3: 2
+Cat 4: 2
+Cat 5: 3
+
+==================================================
+SUBMISSION INSTRUCTIONS
+==================================================
+
+Submit the following files to 06.02 ArrayLists II assignment:
+
+1. Hurricane.java (Java source file)
+2. HurricaneTester.java (Java source file)
+3. Hurricane_Code.txt (Text file with code)
+4. Hurricane_PMR.txt (Program Modification Record)
+
+Note: The hurricanedata.txt file should also be in the same directory
+for the program to run, but check with your instructor if it needs
+to be submitted.
+
+==================================================
+GRADING RUBRIC CHECKLIST
+==================================================
+
+☑ Hurricane class properly implemented (20 points)
+☑ HurricaneTester reads file and creates arrays (15 points)
+☑ Wind speed conversion and categorization (20 points)
+☑ ArrayList created and populated correctly (15 points)
+☑ Statistics calculated accurately (20 points)
+☑ Output formatted professionally (5 points)
+☑ Code quality and documentation (5 points)
+
+Total: 100 points
+
+==================================================
+ALL REQUIREMENTS COMPLETED ✓
+READY FOR SUBMISSION ✓
+==================================================

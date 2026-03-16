@@ -1,0 +1,133 @@
+════════════════════════════════════════════════════════════════════
+    05.01 DATA AND ARRAYS PROJECT - SUBMISSION CHECKLIST
+════════════════════════════════════════════════════════════════════
+
+ASSIGNMENT: City Weather Program
+DUE: [Check your course calendar]
+POINTS: 20 Points
+
+════════════════════════════════════════════════════════════════════
+FILES TO SUBMIT (Check each one!)
+════════════════════════════════════════════════════════════════════
+
+☑ CityWeather.java              - The object class file
+☑ CityWeatherTester.java        - The client/tester class file
+☑ CityWeather_Code.txt          - Text file with program code
+☑ CityWeather_PMR.txt           - Program Modification Report
+
+════════════════════════════════════════════════════════════════════
+PRE-SUBMISSION CHECKLIST
+════════════════════════════════════════════════════════════════════
+
+PROGRAM REQUIREMENTS:
+☑ Program compiles without errors
+☑ Program runs without errors
+☑ Uses three arrays (months, temperature, precipitation)
+☑ Constructor accepts all three arrays as parameters
+☑ Includes setter and getter methods for each instance variable
+☑ Method to calculate average temperature
+☑ Method to calculate total precipitation
+☑ Method to convert temperature to Celsius
+☑ Method to convert precipitation to centimeters
+☑ Static method to print formatted output
+☑ User can choose temperature scale (F or C)
+☑ User can choose precipitation scale (i or c)
+☑ Output table is properly formatted with printf()
+☑ String data is left-aligned
+☑ Numeric data is right-aligned with 1 decimal place
+☑ Average and total displayed with 2 decimal places
+
+CODE QUALITY:
+☑ Proper indentation throughout
+☑ Meaningful variable names
+☑ Comments explain complex logic
+☑ Header comments at top of each class
+☑ Author name updated to yours
+
+TESTING:
+☑ Tested with F and i (Fahrenheit and inches)
+☑ Tested with C and c (Celsius and centimeters)
+☑ Tested with F and c (mixed units)
+☑ Tested with C and i (mixed units)
+☑ All calculations are correct
+☑ Output matches expected format
+
+DOCUMENTATION:
+☑ PMR includes program description
+☑ PMR lists major skills demonstrated
+☑ PMR explains program logic
+☑ PMR includes test results
+☑ PMR discusses challenges and solutions
+
+════════════════════════════════════════════════════════════════════
+PROGRAM OUTPUT VERIFICATION
+════════════════════════════════════════════════════════════════════
+
+For Miami, Florida with F and i, your output should show:
+- Average: 76.68
+- Total: 58.60
+- Properly formatted table with asterisk line separator
+
+For Miami, Florida with C and c, your output should show:
+- Average: 24.82
+- Total: 148.84
+- All values converted correctly
+
+════════════════════════════════════════════════════════════════════
+FINAL STEPS BEFORE SUBMISSION
+════════════════════════════════════════════════════════════════════
+
+1. ☑ Update author name to YOUR name in both .java files
+2. ☑ Update author name in PMR document
+3. ☑ Run program one final time to verify it works
+4. ☑ Check that all 4 files are ready for upload
+5. ☑ Review rubric to ensure all criteria are met
+6. ☑ Submit to 05.01 Data and Arrays assignment dropbox
+
+════════════════════════════════════════════════════════════════════
+RUBRIC CRITERIA (Typical FLVS Grading)
+════════════════════════════════════════════════════════════════════
+
+Functionality (12 points):
+- Program compiles and runs (3 pts)
+- Arrays properly declared and initialized (2 pts)
+- Constructor and methods work correctly (3 pts)
+- Conversions accurate (2 pts)
+- Calculations correct (2 pts)
+
+Code Quality (4 points):
+- Proper formatting and indentation (1 pt)
+- Meaningful variable names (1 pt)
+- Appropriate comments (1 pt)
+- Follows OOP principles (1 pt)
+
+Documentation (4 points):
+- Complete PMR included (2 pts)
+- Testing documented (1 pt)
+- Challenges/solutions discussed (1 pt)
+
+════════════════════════════════════════════════════════════════════
+IMPORTANT NOTES
+════════════════════════════════════════════════════════════════════
+
+✓ Your program uses Miami, Florida data
+✓ All temperature data is in Fahrenheit originally
+✓ All precipitation data is in inches originally
+✓ Conversions happen AFTER user input
+✓ The program will be tested with different input choices
+
+════════════════════════════════════════════════════════════════════
+QUESTIONS FOR YOUR INSTRUCTOR
+════════════════════════════════════════════════════════════════════
+
+If you're unsure about:
+- Whether to use a different city
+- Format of the PMR document
+- Specific formatting requirements
+- Additional testing scenarios
+
+Contact your instructor BEFORE submitting!
+
+════════════════════════════════════════════════════════════════════
+ALL SET! READY TO SUBMIT! 🎉
+════════════════════════════════════════════════════════════════════

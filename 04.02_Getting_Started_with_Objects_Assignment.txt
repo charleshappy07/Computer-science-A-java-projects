@@ -1,0 +1,175 @@
+04.02 Getting Started with Objects Assignment
+==============================================
+Name: Charles Goncharov-Pitts
+Date: December 4, 2025
+
+================================================================================
+PART II: Creating Categories and Objects
+================================================================================
+
+1. Pick one of the listed categories and name three more objects that it might include.
+
+   Category: Animal objects
+
+   Object 1: hamster
+   Object 2: parrot
+   Object 3: turtle
+
+--------------------------------------------------------------------------------
+
+2. Think of an unlisted category and identify five objects that it might include.
+
+   New Category: Sports Equipment
+
+   Object 1: basketball
+   Object 2: tennis racket
+   Object 3: hockey stick
+   Object 4: soccer ball
+   Object 5: baseball glove
+
+--------------------------------------------------------------------------------
+
+3. Pick any object and list five "sub-objects" the category might contain.
+
+   Object: Dog
+
+   Sub-Object 1: Golden Retriever
+   Sub-Object 2: German Shepherd
+   Sub-Object 3: Bulldog
+   Sub-Object 4: Poodle
+   Sub-Object 5: Beagle
+
+--------------------------------------------------------------------------------
+
+4. Pick any object and list four physical characteristics (attributes) and two 
+   things it can do (behaviors).
+
+   Object: Dog
+
+   Attribute 1: breed
+   Attribute 2: age
+   Attribute 3: weight
+   Attribute 4: color
+
+   Behavior 1: bark
+   Behavior 2: fetch
+
+--------------------------------------------------------------------------------
+
+5. In your own words, given what you know now, how do you define an object?
+
+   An object is anything that has attributes (characteristics that describe what 
+   it is) and behaviors (actions it can perform). In programming, an object is 
+   an instance of a class, created from a blueprint that defines its attributes 
+   as variables and its behaviors as methods. Objects can represent real-world 
+   things like cars, dogs, or people, as well as virtual things like bank 
+   accounts or user profiles.
+
+================================================================================
+PART IV: Creating an Implementation Class
+================================================================================
+
+1. Insert your category name from Part II. Class names should be capitalized.
+
+   public class Dog
+   {
+
+2. Declare a variable type and name for two of your object's attributes.
+
+   private String myBreed;
+   private int myAge;
+
+3. Insert the class name for the constructor. Include two parameters.
+
+   public Dog(String breed, int age)
+   {
+
+4. Set the instance variable equal to the local variable (parameter).
+
+   myBreed = breed;
+   myAge = age;
+   }
+
+5. Complete the method headers for your object's behaviors.
+
+   public void bark()
+   {
+       //some code;
+   }
+
+   public void fetch()
+   {
+       //some code;
+   }
+   }
+
+--------------------------------------------------------------------------------
+COMPLETE IMPLEMENTATION CLASS:
+--------------------------------------------------------------------------------
+
+public class Dog
+{
+    private String myBreed;
+    private int myAge;
+
+    public Dog(String breed, int age)
+    {
+        myBreed = breed;
+        myAge = age;
+    }
+
+    public void bark()
+    {
+        //some code;
+    }
+
+    public void fetch()
+    {
+        //some code;
+    }
+}
+
+================================================================================
+PART V: Creating a Client Class
+================================================================================
+
+1. Enter your class name above.
+
+   public class DogTester
+   {
+       public static void main(String[]args)
+       {
+
+2. Create three new objects from your class using the parameters in your constructor.
+
+   Dog buddy = new Dog("Golden Retriever", 3);
+   Dog max = new Dog("German Shepherd", 5);
+   Dog bella = new Dog("Beagle", 2);
+
+3. Create two calls to one of your object's methods.
+
+   buddy.bark();
+   max.fetch();
+
+       }
+   }
+
+--------------------------------------------------------------------------------
+COMPLETE CLIENT CLASS:
+--------------------------------------------------------------------------------
+
+public class DogTester
+{
+    public static void main(String[]args)
+    {
+        Dog buddy = new Dog("Golden Retriever", 3);
+        Dog max = new Dog("German Shepherd", 5);
+        Dog bella = new Dog("Beagle", 2);
+
+        buddy.bark();
+        max.fetch();
+    }
+}
+
+================================================================================
+

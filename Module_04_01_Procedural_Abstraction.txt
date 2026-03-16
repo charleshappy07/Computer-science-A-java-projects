@@ -1,0 +1,334 @@
+Module 04.01: Procedural Abstraction
+=====================================
+AP Computer Science A - Object-Oriented Programming
+
+ABSTRACTION
+-----------
+Abstraction reduces complexity by focusing on the main idea of something.
+
+Real-world example: Ordering pizza through an app
+- You select pizza, add address, payment, and process order
+- You don't need to know HOW the app processes each step
+- You understand abstractly how the process works
+
+Two fundamental types of abstraction in programming:
+1. Procedural Abstraction
+2. Data Abstraction
+
+
+PROCEDURAL ABSTRACTION
+----------------------
+Definition: When programmers reuse methods without knowing the details of how they work.
+
+To use a prebuilt method, programmers only need to know:
+- What the method DOES
+- What INPUTS or PARAMETERS it takes
+- What OUTPUT to expect
+
+Examples you've already used:
+- String class methods
+- Scanner class methods
+- File class methods
+- Math class methods (Math.random(), etc.)
+
+Advantages of Procedural Abstraction:
+1. Don't need to rewrite code - just call the method again
+2. Helps manage complexity of programs
+3. Methods can be updated without affecting programs that use them
+   (as long as method signature and behavior stay the same)
+
+
+DATA ABSTRACTION
+----------------
+Definition: A simplified way of representing data in programs.
+
+Example:
+    int x = 100;
+    double y = Math.pow(x, 2);
+
+- Variable x isn't descriptive, but you know it holds an integer
+- You don't need to know what x represents in the real world to use it
+- x could represent 100 cars, cookies, or pets
+- You only need to know what x represents ABSTRACTLY
+
+You use data abstraction every time you use a variable!
+
+
+TYPES OF METHODS
+----------------
+
+1. CLASS METHODS (Static Methods)
+---------------------------------
+- Associated with the CLASS, not an instance
+- Include the keyword "static" in their header
+- Do NOT require an object to be created
+- Called using: ClassName.methodName()
+
+Example - Math class methods:
+    Math.sqrt(x);
+    Math.random();
+    Math.abs(-21);
+
+Example - Creating a class method:
+    public class Calculations 
+    {
+        public static int addition(int x, int y)
+        {
+            return x + y;
+        }
+    }
+
+Calling from outside the class:
+    int total = Calculations.addition(1, 2);
+
+Calling from WITHIN the same class (no dot notation needed):
+    int additionTimesTwo = addition(1, 2) * 2;
+
+
+2. INSTANCE METHODS
+-------------------
+- Created from an INSTANCE of a class
+- Require creating an object FIRST
+- Called using: objectName.methodName()
+
+Example - Scanner class:
+    Scanner in = new Scanner(System.in);  // Create object first
+    String text = in.next();              // Then call method on object
+
+
+METHOD EXECUTION
+----------------
+Methods should be:
+- Concise
+- Structured
+- Limited to doing only ONE small task
+
+Example - HelloWorldV2:
+    public class HelloWorldV2
+    {
+        public static void printTwoLines()
+        {
+            System.out.println("Hello, Virtual World!");
+            System.out.println("It is a great day for programming.");
+        }
+
+        public static void main(String[] args)
+        {
+            printTwoLines();
+        }
+    }
+
+Program execution ALWAYS begins from main() method!
+
+
+CYLINDER VOLUME EXAMPLE
+-----------------------
+    public class CylinderVolume
+    {
+        // Calculate the area of a circle
+        public static double calcCircleArea(double r)
+        {
+            return Math.PI * Math.pow(r, 2);
+        }
+
+        // Calculate the volume of a cylinder
+        public static double calcCylinderVol(double a, double h)
+        {
+            return a * h;
+        }
+
+        public static void main(String[] args)
+        {
+            double radius = 1.0;
+            double height = 10.0;
+
+            double area = calcCircleArea(radius);
+            double cylinderVol = calcCylinderVol(area, height);
+
+            System.out.println("Area of Circle = " + area);
+            System.out.println("Cylinder Volume = " + cylinderVol);
+        }
+    }
+
+BlueJ Testing Feature:
+- Right-click on class to see all methods
+- Can test individual methods by entering parameter values
+- Useful for debugging during development
+
+
+DATE FORMAT CONVERTER EXAMPLE
+-----------------------------
+Purpose: Convert dates between ISO, US, and European formats
+
+Date Format Differences:
+- US: MM/DD/YYYY (02/04/2003 = February 4, 2003)
+- European: DD/MM/YYYY (02/04/2003 = April 2, 2003)
+- ISO Standard: YYYY-MM-DD (2003-02-04 = February 4, 2003)
+
+Program Structure (Top-Down Design):
+                    Main Method
+                         |
+    -------------------------------------------------
+    |           |                |                  |
+ Read Data   Convert to      Convert to         Print
+ from ISO    US format    European format    the Results
+
+    public class DateFormatConverter
+    {
+        public static String convertToUS(String date)
+        {
+            int pos1 = date.indexOf("-");
+            String year = date.substring(0, pos1);
+            String temp = date.substring(pos1 + 1);
+            int pos2 = temp.indexOf("-");
+            String month = temp.substring(0, pos2);
+            String day = temp.substring(pos2 + 1);
+            return month + "/" + day + "/" + year;
+        }
+
+        public static String convertToEuropean(String date)
+        {
+            int pos1 = date.indexOf("-");
+            String year = date.substring(0, pos1);
+            String temp = date.substring(pos1 + 1);
+            int pos2 = temp.indexOf("-");
+            String month = temp.substring(0, pos2);
+            String day = temp.substring(pos2 + 1);
+            return day + "/" + month + "/" + year;
+        }
+
+        public static void main(String[] args)
+        {
+            Scanner in = new Scanner(System.in);
+            System.out.println("Enter the ISO formatted date YYYY-MM-DD");
+            String isoDate = in.nextLine();
+
+            String usDate = convertToUS(isoDate);
+            String euroDate = convertToEuropean(isoDate);
+
+            System.out.println("ISO Date: " + isoDate);
+            System.out.println("US Date: " + usDate);
+            System.out.println("European Date: " + euroDate);
+        }
+    }
+
+Flow of Control:
+1. Execution begins at main() method
+2. Read ISO date input
+3. Call convertToUS() → control jumps to that method → returns to main()
+4. Call convertToEuropean() → control jumps to that method → returns to main()
+5. Print results
+6. Program ends
+
+
+PRECONDITIONS AND POSTCONDITIONS
+--------------------------------
+PRECONDITION: What must be TRUE BEFORE a method executes
+POSTCONDITION: What must be TRUE AFTER a method executes
+
+Example:
+    public static double divideThese(int x, int y)
+    {
+        return (x / y);
+    }
+
+Preconditions:
+- y != 0 (cannot divide by zero)
+- x and y must be integers
+
+Postcondition:
+- Returns a double that is the result of x / y
+
+AP EXAM TIP: Preconditions and postconditions may appear as comments.
+Read them carefully to help write methods correctly!
+
+Example with comments:
+    /**
+     * Outputs the square root of an integer
+     * Precondition: x must be integer and greater than 0
+     * Postcondition: A double is output to the screen,
+     * which is the square root of x.
+     */
+    public static void squareRoot(int x)
+    {
+        double sr = Math.sqrt(x);
+        System.out.println(sr);
+    }
+
+
+SCOPE
+-----
+Definition: Where a variable is declared determines how it can be used.
+
+LOCAL VARIABLE: A variable declared inside a code block (belongs only to that block)
+
+Problem Example:
+    for (int i = 0; i < 10; i++)
+    {
+        int x = i;
+    }
+    System.out.println(x);  // ERROR! x is not accessible here
+
+Why? Variable x is LOCAL to the for loop - println() can't access it.
+
+Solution - Declare variable OUTSIDE the loop:
+    int x = 0;
+    for (int i = 0; i < 10; i++)
+    {
+        x = i;
+    }
+    System.out.println(x);  // Works! x is accessible
+
+
+SCOPE IN METHODS
+----------------
+Parameters and variables defined in a method are LOCAL to that method.
+
+To make a variable available outside the method: use a RETURN statement.
+
+Example:
+    public static int loop()
+    {
+        int x = 0;
+        for (int i = 0; i < 10; i++)
+        {
+            x = i;
+        }
+        return x;  // Makes x available to caller
+    }
+
+    public static void main(String[] args)
+    {
+        int output = loop();  // Receives the returned value
+        System.out.println(output);
+    }
+
+The main() method can ONLY access x by calling the loop() method.
+
+
+KEY VOCABULARY
+--------------
+- Abstraction: Reducing complexity by focusing on main idea
+- Procedural Abstraction: Reusing methods without knowing implementation details
+- Data Abstraction: Simplified way of representing data
+- Class Method (Static): Method belonging to class, called with ClassName.method()
+- Instance Method: Method requiring object creation first
+- Precondition: What must be true BEFORE method executes
+- Postcondition: What must be true AFTER method executes
+- Scope: Where a variable can be accessed in code
+- Local Variable: Variable only accessible within its code block
+- Return Statement: Makes method's local variable available to caller
+
+
+AP CSA QUICK REFERENCE METHODS USED
+-----------------------------------
+- String.indexOf(String str) - find position of substring
+- String.substring(int from, int to) - extract portion of string
+- String.substring(int from) - extract from position to end
+- Math.PI - constant for pi
+- Math.pow(double base, double exponent) - raise to power
+- Math.sqrt(double x) - square root
+
+
+
+

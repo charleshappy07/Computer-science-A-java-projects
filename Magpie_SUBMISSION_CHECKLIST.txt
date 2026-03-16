@@ -1,0 +1,156 @@
+════════════════════════════════════════════════════════════════════
+    05.05 MAGPIE CHATBOT LAB PART TWO - FINAL SUBMISSION
+════════════════════════════════════════════════════════════════════
+
+ASSIGNMENT: Magpie Chatbot Lab—Part Two
+POINTS: 100 Points (MAJOR PROJECT!)
+Date: January 13, 2026
+
+════════════════════════════════════════════════════════════════════
+FILES TO SUBMIT - CHECK EACH ONE!
+════════════════════════════════════════════════════════════════════
+
+☑ 1. Magpie_Worksheet.txt       - Worksheet with Activity 4 & 5 code
+☑ 2. Magpie.java                - Your updated Magpie chatbot
+☑ 3. Magpie_Program_Code.txt    - Text file with complete program code
+☑ 4. Magpie_PMR.txt             - Program Modification Report
+
+NOTE: You also have MagpieRunner.java for testing (don't submit)
+
+════════════════════════════════════════════════════════════════════
+FILES TO OPEN TO RUN THE PROGRAM
+════════════════════════════════════════════════════════════════════
+
+TO RUN MAGPIE:
+1. Make sure both Magpie.java and MagpieRunner.java are in the same folder
+2. Open MagpieRunner.java
+3. Click the "Run" button (or run "java MagpieRunner")
+4. The chatbot will start!
+
+DO NOT open or run Magpie.java directly - it has no main() method!
+RUN MagpieRunner.java instead!
+
+════════════════════════════════════════════════════════════════════
+RUBRIC VERIFICATION (100 Points Total)
+════════════════════════════════════════════════════════════════════
+
+☑ Header comments (name, date, purpose) - 2 pts
+   ✓ Complete in Magpie.java
+
+☑ Activity 4: "I dislike" response - 15 pts
+   ✓ transformIDislikeStatement() implemented
+   ✓ Called from getResponse()
+   ✓ Response: "You said 'I dislike X'? What do you dislike about it?"
+
+☑ Activity 4: "You dislike" response - 15 pts
+   ✓ transformYouDislikeStatement() implemented
+   ✓ Called from getResponse()
+   ✓ Response: "I don't dislike X! Why do you think I do?"
+
+☑ Activity 4: Worksheet completed - 15 pts
+   ✓ transformIDislikeStatement() code pasted
+   ✓ transformHomeworkStatement() code pasted (custom school phrase)
+   ✓ Explanations included
+
+☑ Activity 5: Array in getRandomResponse() - 15 pts
+   ✓ String[] responses array created with 6 responses
+   ✓ Random index selection implemented
+   ✓ Returns responses[randomIndex]
+
+☑ Activity 5: split() method used - 15 pts
+   ✓ transformHighSchoolStatement() implemented
+   ✓ Uses classes.split(",") to create array
+   ✓ Returns random class name
+   ✓ Response: "That's a great school! Are you in [class]?"
+
+☑ Activity 5: Worksheet completed - 15 pts
+   ✓ getRandomResponse() code pasted
+   ✓ transformHighSchoolStatement() code pasted
+
+☑ Code runs properly - 4 pts
+   ✓ Compiles without errors
+   ✓ Runs without errors
+   ✓ All transformations work correctly
+
+☑ Thoughtful PMR - 4 pts
+   ✓ What went well (10 items)
+   ✓ What I struggled with (9 items)
+   ✓ What I would do differently (12 items)
+
+════════════════════════════════════════════════════════════════════
+WHAT YOUR MAGPIE CAN DO NOW
+════════════════════════════════════════════════════════════════════
+
+FROM PART 1:
+✓ Responds to "no" → "Why so negative?"
+✓ Responds to family keywords → "Tell me more about your family"
+✓ Responds to "math" or "science" → "Is that your favorite class?"
+✓ Responds to school name → Custom response
+✓ Responds to "video game" → Custom response
+
+FROM PART 2 - ACTIVITY 4:
+✓ "I want pizza" → "I would like pizza, too!"
+✓ "Would you like to dance with me?" → "When would you like me to dance with you?"
+✓ "I dislike apples" → "You said 'I dislike apples'? What do you dislike about it?"
+✓ "You dislike homework" → "I don't dislike homework! Why do you think I do?"
+✓ "I hate homework" → "I hear you about homework! It can be challenging..."
+
+FROM PART 2 - ACTIVITY 5:
+✓ Random responses from array (6 different responses)
+✓ "I go to high school" → "That's a great school! Are you in [random class]?"
+
+════════════════════════════════════════════════════════════════════
+TEST THESE CONVERSATIONS
+════════════════════════════════════════════════════════════════════
+
+1. Type: I dislike apples
+   Expected: You said 'I dislike apples'? What do you dislike about it?
+
+2. Type: You dislike math
+   Expected: I don't dislike math! Why do you think I do?
+
+3. Type: I have too much homework
+   Expected: I hear you about homework! It can be challenging. What subject is it for?
+
+4. Type: I go to Best High School
+   Expected: That's a great school! Are you in [random class]?
+
+5. Type: Tell me something
+   Expected: One of 6 random responses from array
+
+6. Type: I want a cookie
+   Expected: I would like a cookie, too!
+
+════════════════════════════════════════════════════════════════════
+ALL YOUR FILES ARE READY
+════════════════════════════════════════════════════════════════════
+
+✅ Magpie_Worksheet.txt - Complete with all code snippets
+✅ Magpie.java - Updated with Activities 4 & 5
+✅ Magpie_Program_Code.txt - Text version of Magpie.java
+✅ Magpie_PMR.txt - Complete reflective PMR
+✅ MagpieRunner.java - Runner file (for testing, not submitted)
+
+════════════════════════════════════════════════════════════════════
+HOW TO TEST BEFORE SUBMITTING
+════════════════════════════════════════════════════════════════════
+
+1. Open MagpieRunner.java (NOT Magpie.java)
+2. Click Run button
+3. Try all the test conversations above
+4. Type "Bye" to exit
+5. Verify all responses work correctly
+
+════════════════════════════════════════════════════════════════════
+BEFORE YOU SUBMIT
+════════════════════════════════════════════════════════════════════
+
+1. ☑ Author name is correct in Magpie.java
+2. ☑ Date is correct in all files
+3. ☑ Test program with MagpieRunner.java
+4. ☑ All 4 files ready in folder
+5. ☑ Program compiles and runs
+
+════════════════════════════════════════════════════════════════════
+EXPECTED GRADE: 100/100 Points ✓
+════════════════════════════════════════════════════════════════════

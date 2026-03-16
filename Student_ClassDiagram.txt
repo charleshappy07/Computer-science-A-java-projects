@@ -1,0 +1,63 @@
+    04.04 - Class Diagram
+====================================================
+Name: Charles Goncharov-Pitts
+Date: December 4, 2025
+
+================================================================================
+                              CLASS DIAGRAMS
+================================================================================
+
++------------------------------------------+
+|                 Student                  |
++------------------------------------------+
+| - myName: String                         |
+| - myGrade1: int                          |
+| - myGrade2: int                          |
++------------------------------------------+
+| + Student()                              |
+| + Student(String name)                   |
+| + Student(String name, int grade1,       |
+|           int grade2)                    |
++------------------------------------------+
+| + getName(): String                      |
+| + getGrade1(): int                       |
+| + getGrade2(): int                       |
+| + setName(String name): void             |
+| + setGrade1(int grade1): void            |
+| + setGrade2(int grade2): void            |
+| + calcAverage(): double                  |
+| + calcAverage(int grade1, int grade2):   |
+|                              double      |
++------------------------------------------+
+
+Key:
+- (minus) = private
++ (plus) = public
+
+
++------------------------------------------+
+|             StudentTester                |
++------------------------------------------+
+| + student1: Student                      |
+| + student2: Student                      |
+| + student3: Student                      |
+| + name1, name2, name3: String            |
+| + grade1_1, grade1_2: int                |
+| + grade2_1, grade2_2: int                |
+| + grade3_1, grade3_2: int                |
+| + avg1, avg2, avg3: double               |
++------------------------------------------+
+| + main(String[] args): void              |
++------------------------------------------+
+
+================================================================================
+                           RELATIONSHIP
+================================================================================
+
+StudentTester  uses>  Student
+
+The StudentTester (client class) creates instances of the Student 
+(implementation class) and calls its methods.
+
+================================================================================
+

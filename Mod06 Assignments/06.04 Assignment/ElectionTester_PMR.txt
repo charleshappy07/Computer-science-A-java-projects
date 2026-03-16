@@ -1,0 +1,85 @@
+Program Maintenance Report (PMR)
+06.04 Replacements - ElectionTester
+
+Student Name: Charles Goncharov-Pitts
+Date: February 4, 2026
+
+===================================================================
+
+1. DESCRIPTION OF PROGRAM
+===================================================================
+This program demonstrates traversal algorithms using an ArrayList to
+evaluate the results of a mock election. The program creates an
+ArrayList of Candidate objects, displays raw election data, calculates
+vote percentages, and presents the results in a formatted table.
+
+===================================================================
+
+2. WHAT WORKED WELL
+===================================================================
+- The ArrayList traversal methods worked efficiently to process
+  all candidate data
+- The printResults() method successfully used an enhanced for loop
+  to display each Candidate object using its toString() method
+- The totalVotes() method correctly accumulated votes by traversing
+  the ArrayList and summing each candidate's votes
+- The printTable() method effectively formatted output using printf()
+  with proper column alignment and percentage calculations
+- All calculations were accurate, with percentages correctly computed
+  to two decimal places
+
+===================================================================
+
+3. CHALLENGES AND SOLUTIONS
+===================================================================
+Challenge: Formatting the table with proper column alignment
+Solution: Used System.out.printf() with format specifiers:
+  - "%-20s" for left-aligned candidate names (20 characters wide)
+  - "%15d" for right-aligned vote counts (15 characters wide)
+  - "%15.2f" for right-aligned percentages (15 characters, 2 decimals)
+
+Challenge: Calculating accurate percentages
+Solution: Used (votes * 100.0) / total instead of (votes / total) * 100
+to ensure floating-point division for precise percentage calculations.
+
+===================================================================
+
+4. WHAT I LEARNED
+===================================================================
+- How to traverse an ArrayList using enhanced for loops to access
+  and process object data
+- The importance of using proper data types (double) for percentage
+  calculations to avoid integer division errors
+- How to format output using printf() for professional-looking tables
+- That traversal algorithms for ArrayLists are similar to arrays but
+  use different methods (.size() vs .length, .get() vs brackets)
+- How multiple methods can work together: printTable() calls
+  totalVotes() to get data needed for percentage calculations
+
+===================================================================
+
+5. PROGRAM OUTPUT
+===================================================================
+Raw Election Data:
+
+Casey Rivera received 6000 votes.
+Taylor Davis received 2400 votes.
+James Nguyen received 1800 votes.
+Sophia Lopez received 2500 votes.
+Liam Johnson received 1800 votes.
+
+
+Election Results:
+
+Candidate                     Votes     % of Total
+                           Received          Votes
+-----------------------------------------------------
+Casey Rivera                   6000          41.38
+Taylor Davis                   2400          16.55
+James Nguyen                   1800          12.41
+Sophia Lopez                   2500          17.24
+Liam Johnson                   1800          12.41
+
+Total number of votes in election: 14500
+
+===================================================================

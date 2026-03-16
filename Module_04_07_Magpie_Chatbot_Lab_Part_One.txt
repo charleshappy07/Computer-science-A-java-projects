@@ -1,0 +1,235 @@
+Module 04.07: Magpie Chatbot Lab—Part One
+==========================================
+AP Computer Science A - Object-Oriented Programming
+AP CS A Lab (20 hours hands-on experience required)
+
+PURPOSE OF LAB
+--------------
+- Practice with String processing
+- Program design
+- Natural Language Processing (NLP) basics
+
+
+CHATBOT OVERVIEW
+----------------
+Definition: A computer program that simulates human conversation.
+
+Two Main Types:
+1. TASK-ORIENTED (Declarative):
+   - Single-purpose programs
+   - Uses rules, NLP, little ML
+   - Handles common questions (FAQs)
+   - Most commonly used today
+
+2. DATA-DRIVEN (Conversational):
+   - Virtual assistants (Siri, Alexa)
+   - More sophisticated and personalized
+   - Learns from user behavior
+   - Uses NLU, NLP, and ML
+
+
+KEY STRING METHODS FOR THIS LAB
+-------------------------------
+From AP CSA Quick Reference:
+
+| Method | Description |
+|--------|-------------|
+| indexOf(String str) | Returns index of first occurrence, -1 if not found |
+| indexOf(String str, int from) | Starts search at index "from" |
+| substring(int from) | Returns string from index to end |
+| substring(int from, int to) | Returns string from index to (to-1) |
+| length() | Returns number of characters |
+| toLowerCase() | Returns lowercase version |
+| toUpperCase() | Returns uppercase version |
+| equals(String other) | Compares content of strings |
+| compareTo(String other) | Lexicographic comparison |
+| trim() | Removes leading/trailing whitespace |
+
+
+STRING METHOD EXAMPLES
+----------------------
+String sample = "The quick brown fox jumped over the lazy dog.";
+
+indexOf():
+    sample.indexOf("quick")     → 4
+    sample.indexOf("slow")      → -1 (not found)
+    sample.indexOf("o")         → 12 (first 'o')
+    sample.indexOf("o", 13)     → 17 (next 'o' after index 13)
+
+toLowerCase():
+    sample.toLowerCase()  → "the quick brown fox jumped over the lazy dog."
+    // Original unchanged! Strings are immutable.
+
+substring():
+    "hamburger".substring(4, 8)  → "urge"
+    "smiles".substring(1, 5)     → "mile"
+    "unhappy".substring(2)       → "happy"
+
+compareTo():
+    "a".compareTo("b")  → negative (a comes before b)
+    "b".compareTo("a")  → positive (b comes after a)
+    "a".compareTo("a")  → 0 (equal)
+
+
+SELF CHECK ANSWERS
+------------------
+String msg = "please excuse my dear aunt sally";
+msg.toUpperCase()  → "PLEASE EXCUSE MY DEAR AUNT SALLY"
+
+String msg = "PLEASE EXCUSE MY DEAR AUNT SALLY";
+msg.toLowerCase()  → "please excuse my dear aunt sally"
+
+String msg = "Please Excuse My Dear Aunt Sally";
+msg.indexOf("e")      → 2  (first 'e' in "Please")
+msg.indexOf("dear")   → -1 (case sensitive! "Dear" ≠ "dear")
+msg.length()          → 32
+msg.substring(17)     → "Dear Aunt Sally"
+msg.substring(17, 21) → "Dear"
+
+
+MATH.RANDOM() REVIEW
+--------------------
+Math.random() returns double from 0.0 (inclusive) to 1.0 (exclusive)
+
+Formula for range:
+    (int)(Math.random() * (max - min + 1)) + min
+
+Examples:
+    Math.random() * 7           → 0.0 to 6.999... (never 7.0!)
+    Math.random() * 3           → 0.0 to 2.999...
+    (int)(Math.random() * 7) + 1  → 1 to 7 (inclusive)
+    (int)(Math.random() * 4)      → 0 to 3 (inclusive)
+
+
+MAGPIE CLASS STRUCTURE
+----------------------
+
+MagpieRunner.java (Client Class):
+- Contains main() method
+- Creates Magpie object
+- Handles user input/output loop
+- Uses Scanner for keyboard input
+
+Magpie.java (Implementation Class):
+- getGreeting() - Returns welcome message
+- getResponse(String statement) - Main response logic
+- getRandomResponse() - Returns random default response
+- findPhrase() - Searches for keywords
+- transformIWantStatement() - Transforms "I want" statements
+- transformWouldYouLikeStatement() - Transforms "Would you like" statements
+
+
+ACTIVITY 1: RUNNING THE PROGRAM
+-------------------------------
+Initial Observations:
+- Chatbot always responds "Interesting." (whichResponse = 0)
+- "Bye" ends the program (case-sensitive)
+- "bye" does NOT end the program (different from "Bye")
+
+
+ACTIVITY 2: ADDING RANDOM RESPONSES
+-----------------------------------
+
+Step 1: Fix getRandomResponse() to use random numbers
+    int whichResponse = (int)(Math.random() * NUMBER_OF_RESPONSES);
+
+Step 2: Add more responses (change NUMBER_OF_RESPONSES to 6)
+    final int NUMBER_OF_RESPONSES = 6;
+    // Add responses for whichResponse == 4 and == 5
+
+Step 3: Add keyword detection in getResponse()
+    - Check for "math" or "science" → "Is that your favorite class?"
+    - Check for school name → "School Name is the best school!"
+    - Add custom keyword response
+
+
+ACTIVITY 3: findPhrase() METHOD
+-------------------------------
+Purpose: Find WHOLE words, not substrings within words.
+
+Problem: "science" is found in "conscience" using indexOf()
+Solution: Check characters BEFORE and AFTER the match
+
+findPhrase() Trace Examples:
+    findPhrase("Listen to your conscience.", "science", 0)  → -1
+    // "science" is part of "conscience", not a separate word
+
+    findPhrase("Yesterday is today's day before.", "day", 0) → 22
+    // Finds "day" in "day before" (not in "Yesterday" or "today's")
+
+    findPhrase("This will be his first history class.", "is", 10) → -1
+    // "is" in "his" and "history" are parts of words
+
+    findPhrase("I love computer science class.", "computer", 4) → 7
+    // Finds "computer" as a whole word
+
+
+HOW findPhrase() WORKS
+----------------------
+1. Convert statement and goal to lowercase
+2. Find position of goal using indexOf()
+3. Check character BEFORE the match (should not be a letter)
+4. Check character AFTER the match (should not be a letter)
+5. If both checks pass, it's a whole word → return position
+6. If not, search for next occurrence
+7. Return -1 if no whole word match found
+
+
+TRANSFORM METHODS
+-----------------
+
+transformIWantStatement():
+Input:  "I want some apple pie."
+Output: "I would like some apple pie, too!"
+
+Logic:
+1. Find position of "I want"
+2. Extract everything AFTER "I want"
+3. Build response: "I would like" + extracted + ", too!"
+
+transformWouldYouLikeStatement():
+Input:  "Would you like to go hiking with me?"
+Output: "When would you like me to go hiking with you?"
+
+Logic:
+1. Find "Would you like to" and "with me"
+2. Extract the activity between them
+3. Build response with restructured sentence
+
+
+WORKSHEET ANSWERS SUMMARY
+-------------------------
+
+Activity 1:
+Q1: Chatbots are used for customer service, FAQs, ordering, banking, etc.
+Q2: All responses are "Interesting." because whichResponse = 0
+Q3: Change whichResponse to use Math.random()
+Q4: "Bye" ends program, "bye" does not (case-sensitive equals())
+
+Activity 3 - findPhrase() values:
+pos1 = -1 (science is inside conscience)
+pos2 = 22 (day is found as whole word)
+pos3 = -1 (is is inside his/history)
+pos4 = 7 (computer is found as whole word)
+
+
+KEY VOCABULARY
+--------------
+- Chatbot: Program that simulates human conversation
+- NLP: Natural Language Processing
+- NLU: Natural Language Understanding
+- ML: Machine Learning
+- Keyword: A word the program searches for
+- Transform: Restructure a statement into a response
+
+
+AP CSA QUICK REFERENCE STRING METHODS
+-------------------------------------
+int length()
+String substring(int from, int to)
+String substring(int from)
+int indexOf(String str)
+boolean equals(String other)
+int compareTo(String other)
+
+

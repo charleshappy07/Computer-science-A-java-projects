@@ -1,0 +1,338 @@
+════════════════════════════════════════════════════════════════════
+     MODULE 5.04: WRAPPER CLASSES - QUICK REFERENCE CARD
+════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────┐
+│ PRIMITIVES vs WRAPPERS                                          │
+└─────────────────────────────────────────────────────────────────┘
+
+PRIMITIVE TYPE    →    WRAPPER CLASS
+────────────────────────────────────
+byte              →    Byte
+short             →    Short
+int               →    Integer      ← AP EXAM
+long              →    Long
+float             →    Float
+double            →    Double       ← AP EXAM
+char              →    Character
+boolean           →    Boolean
+
+FOR AP EXAM: Only Integer and Double matter!
+
+┌─────────────────────────────────────────────────────────────────┐
+│ WHY USE WRAPPERS?                                               │
+└─────────────────────────────────────────────────────────────────┘
+
+1. Collections require objects
+   ArrayList<int> ✗           ArrayList<Integer> ✓
+
+2. Can be null (primitives cannot)
+   int x = null; ✗            Integer x = null; ✓
+
+3. Have useful methods
+   int has no methods         Integer has parseInt(), toString(), etc.
+
+4. Part of java.lang package (auto-imported)
+
+5. Immutable (like String)
+
+┌─────────────────────────────────────────────────────────────────┐
+│ CREATING WRAPPER OBJECTS                                        │
+└─────────────────────────────────────────────────────────────────┘
+
+OLD WAY (Java 7):
+    Integer a = new Integer(25);
+    Double b = new Double(3.14);
+
+NEW WAY (Java 9+) - PREFERRED:
+    Integer a = 25;
+    Double b = 3.14;
+
+┌─────────────────────────────────────────────────────────────────┐
+│ AUTOBOXING (Primitive → Wrapper)                               │
+└─────────────────────────────────────────────────────────────────┘
+
+DEFINITION: Automatic conversion from primitive to wrapper
+
+EXAMPLE 1: Assignment
+    int x = 10;
+    Integer y = x;  // Autoboxing! x wrapped automatically
+
+EXAMPLE 2: Method parameter
+    public void display(Integer num) { ... }
+    
+    int value = 5;
+    display(value);  // Autoboxing! value wrapped automatically
+
+EXAMPLE 3: ArrayList
+    ArrayList<Integer> numbers = new ArrayList<>();
+    numbers.add(42);  // Autoboxing! 42 is wrapped
+
+KEY: Java does it automatically - you don't write any code!
+
+┌─────────────────────────────────────────────────────────────────┐
+│ UNBOXING (Wrapper → Primitive)                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+DEFINITION: Automatic conversion from wrapper to primitive
+
+EXAMPLE 1: Assignment
+    Integer x = 10;
+    int y = x;  // Unboxing! x unwrapped automatically
+
+EXAMPLE 2: Method parameter
+    public void calculate(int num) { ... }
+    
+    Integer value = 5;
+    calculate(value);  // Unboxing! value unwrapped automatically
+
+EXAMPLE 3: Math operations
+    Integer a = 5;
+    Integer b = 10;
+    int sum = a + b;  // Unboxing both, then adding!
+
+KEY: Java does it automatically - you don't write any code!
+
+┌─────────────────────────────────────────────────────────────────┐
+│ COMPLETE AUTOBOXING/UNBOXING EXAMPLE                           │
+└─────────────────────────────────────────────────────────────────┘
+
+int primitive = 5;                    // Primitive int
+Integer wrapper = primitive;          // Autoboxing
+int backToPrimitive = wrapper;        // Unboxing
+Integer result = backToPrimitive + 1; // Unbox, add, autobox
+
+┌─────────────────────────────────────────────────────────────────┐
+│ IMPORTANT METHODS (AP EXAM)                                    │
+└─────────────────────────────────────────────────────────────────┘
+
+1. INTEGER.PARSEINT(STRING)
+   Converts String to int primitive
+   
+   String str = "123";
+   int num = Integer.parseInt(str);  // num = 123
+   
+   ⚠️  Returns int, NOT Integer object!
+
+2. DOUBLE.PARSEDOUBLE(STRING)
+   Converts String to double primitive
+   
+   String str = "3.14";
+   double num = Double.parseDouble(str);  // num = 3.14
+   
+   ⚠️  Returns double, NOT Double object!
+
+3. TOSTRING()
+   Converts wrapper to String
+   
+   Integer num = 42;
+   String str = num.toString();  // str = "42"
+
+4. COMPARETO()
+   Compares two wrapper objects
+   
+   Integer a = 10;
+   Integer b = 20;
+   int result = a.compareTo(b);  // result < 0 (a is less)
+   
+   Returns:
+   • Negative if this < other
+   • Zero if this == other
+   • Positive if this > other
+
+┌─────────────────────────────────────────────────────────────────┐
+│ USEFUL CONSTANTS                                                │
+└─────────────────────────────────────────────────────────────────┘
+
+Integer.MAX_VALUE    // 2,147,483,647 (largest int)
+Integer.MIN_VALUE    // -2,147,483,648 (smallest int)
+
+Double.MAX_VALUE     // 1.7976931348623157E308 (largest double)
+Double.MIN_VALUE     // 4.9E-324 (smallest positive double)
+
+EXAMPLE:
+    int max = Integer.MAX_VALUE;
+    System.out.println(max);  // 2147483647
+
+┌─────────────────────────────────────────────────────────────────┐
+│ COMMON PATTERNS                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+PATTERN 1: Parse user input
+    Scanner in = new Scanner(System.in);
+    String input = in.next();
+    int number = Integer.parseInt(input);
+
+PATTERN 2: Use in ArrayList
+    ArrayList<Integer> scores = new ArrayList<>();
+    scores.add(95);              // Autoboxing
+    int first = scores.get(0);   // Unboxing
+
+PATTERN 3: Handle null
+    Integer score = getScore();  // Might be null
+    if(score != null)
+        System.out.println("Score: " + score);
+    else
+        System.out.println("No score");
+
+PATTERN 4: Math with wrappers
+    Integer x = 10;
+    Integer y = 20;
+    int sum = x + y;  // Automatic unboxing
+
+PATTERN 5: Find max in array
+    Integer[] nums = {5, 2, 8, 1};
+    Integer max = nums[0];
+    for(Integer n : nums)
+        if(n > max)  // Automatic unboxing
+            max = n;
+
+┌─────────────────────────────────────────────────────────────────┐
+│ COMMON ERRORS & FIXES                                          │
+└─────────────────────────────────────────────────────────────────┘
+
+ERROR 1: NullPointerException
+WRONG:
+    Integer x = null;
+    int y = x;  // NullPointerException!
+
+RIGHT:
+    Integer x = null;
+    if(x != null)
+        int y = x;
+
+ERROR 2: Using primitive in collection
+WRONG:
+    ArrayList<int> numbers;  // ✗ Won't compile!
+
+RIGHT:
+    ArrayList<Integer> numbers;  // ✓ Correct
+
+ERROR 3: Comparing with ==
+WRONG:
+    Integer a = 1000;
+    Integer b = 1000;
+    if(a == b)  // May be false! Compares references
+
+RIGHT:
+    if(a.equals(b))  // ✓ Compares values
+    if(a.compareTo(b) == 0)  // ✓ Also correct
+
+ERROR 4: Parsing invalid String
+WRONG:
+    int num = Integer.parseInt("abc");  // Throws exception!
+
+RIGHT:
+    try {
+        int num = Integer.parseInt(input);
+    } catch(NumberFormatException e) {
+        System.out.println("Invalid number");
+    }
+
+┌─────────────────────────────────────────────────────────────────┐
+│ PRIMITIVES vs WRAPPERS COMPARISON                              │
+└─────────────────────────────────────────────────────────────────┘
+
+Feature              PRIMITIVE     WRAPPER
+──────────────────────────────────────────────
+Can be null?         ✗ No          ✓ Yes
+Has methods?         ✗ No          ✓ Yes
+Use in ArrayList?    ✗ No          ✓ Yes
+Performance          ✓ Faster      Slower
+Memory               ✓ Less        More
+Immutable?           N/A           ✓ Yes
+Default value        0, 0.0, false null
+Package              Built-in      java.lang
+
+WHEN TO USE EACH:
+
+Use PRIMITIVES for:
+• Loop counters
+• Simple calculations
+• Performance-critical code
+• Local variables
+
+Use WRAPPERS for:
+• Collections (ArrayList, etc.)
+• When you need null
+• Object methods needed
+• Generics
+
+┌─────────────────────────────────────────────────────────────────┐
+│ AP EXAM KEY POINTS                                             │
+└─────────────────────────────────────────────────────────────────┘
+
+✓ Integer and Double are in java.lang (auto-imported)
+✓ Wrappers are IMMUTABLE (like String)
+✓ Autoboxing = primitive → wrapper (automatic)
+✓ Unboxing = wrapper → primitive (automatic)
+✓ parseInt() converts String → int primitive
+✓ parseDouble() converts String → double primitive
+✓ Wrappers can be null, primitives cannot
+✓ Collections require wrappers, not primitives
+✓ Wrappers have useful methods (toString, compareTo)
+
+┌─────────────────────────────────────────────────────────────────┐
+│ MEMORIZATION AIDS                                              │
+└─────────────────────────────────────────────────────────────────┘
+
+AUTOBOXING: Think "AUTO-matically BOX the primitive"
+    int → Integer (boxed up!)
+
+UNBOXING: Think "UN-wrap the BOX to get primitive"
+    Integer → int (unwrapped!)
+
+PARSE METHODS: "PARSE the String"
+    Integer.parseInt("123") → 123
+    Double.parseDouble("3.14") → 3.14
+    ⚠️  Return primitives, NOT wrappers!
+
+NULL CHECK: "WRAP it up to allow NULL"
+    int can't be null
+    Integer CAN be null
+
+COLLECTIONS: "Objects ONLY in collections"
+    ArrayList<Integer> ✓
+    ArrayList<int> ✗
+
+┌─────────────────────────────────────────────────────────────────┐
+│ QUICK SYNTAX REFERENCE                                         │
+└─────────────────────────────────────────────────────────────────┘
+
+// Create wrapper
+Integer num = 10;
+Double price = 9.99;
+
+// Autobox
+int x = 5;
+Integer wrapped = x;
+
+// Unbox
+Integer wrapped = 10;
+int unwrapped = wrapped;
+
+// Parse String
+int num = Integer.parseInt("123");
+double val = Double.parseDouble("3.14");
+
+// Null handling
+Integer score = null;  // Valid
+if(score != null) { ... }
+
+// ArrayList with wrapper
+ArrayList<Integer> list = new ArrayList<>();
+list.add(5);           // Autobox
+int first = list.get(0);  // Unbox
+
+// Compare
+Integer a = 10, b = 20;
+a.compareTo(b)         // < 0
+a.equals(b)            // false
+
+// Constants
+Integer.MAX_VALUE
+Integer.MIN_VALUE
+
+════════════════════════════════════════════════════════════════════
+Print and keep handy for assignments, quizzes, and the AP Exam!
+════════════════════════════════════════════════════════════════════

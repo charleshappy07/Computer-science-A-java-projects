@@ -1,0 +1,717 @@
+MODULE 5 DBA - WORDCHECKER PROGRAM
+HOW I MADE IT
+================================================================================
+Student: Charles Goncharov-Pitts
+Date: January 21, 2026
+================================================================================
+
+PART A: WordChecker.java (Implementation Class)
+================================================================================
+
+STEP 1: INSTANCE VARIABLES
+----------------------------
+Used concepts from: MODULE 04.04 - Overloading and Encapsulation
+                   MODULE 05.01 - Data and Arrays
+                   MODULE 02.02 - String Objects
+
+private String[] myWords;
+private int myNumWords;
+private String myTargetWord;
+
+WHY:
+- Declared as PRIVATE for encapsulation (Module 04.04)
+- String[] array to store multiple words from the phrase (Module 05.01)
+- int to store the expected number of words for validation (Module 01.04)
+- String to store the word we're searching for (Module 02.02)
+- Used "my" prefix following standard naming convention
+
+
+STEP 2: CONSTRUCTOR
+----------------------------
+Used concepts from: MODULE 04.03 - Constructing Objects
+                   MODULE 02.05 - Methods
+                   MODULE 05.01 - Data and Arrays
+
+public WordChecker(String[] words, int numWords, String targetWord)
+{
+    myWords = words;
+    myNumWords = numWords;
+    myTargetWord = targetWord;
+}
+
+WHY:
+- Constructor name MUST match class name (Module 04.03)
+- Takes three parameters: words array, expected count, and target word
+- NO return type (not even void) - constructor rule from Module 04.03
+- Initializes all three instance variables
+- Follows parameter naming convention (no "my" prefix for parameters)
+
+
+STEP 3: isWithin() METHOD
+----------------------------
+Used concepts from: MODULE 05.02 - Traversing Arrays
+                   MODULE 05.03 - Algorithm Reference (Pattern 5)
+                   MODULE 02.04 - Comparing Strings
+                   MODULE 03.01 - Making Decisions IF Statements
+
+public boolean isWithin()
+{
+    // Traverse through each word in the array
+    for (int i = 0; i < myWords.length; i++)
+    {
+        // Check if current word equals the target word
+        if (myWords[i].equals(myTargetWord))
+        {
+            return true;  // Found the target word
+        }
+    }
+    
+    // Target word not found after checking all elements
+    return false;
+}
+
+WHY:
+- Return type is boolean (Module 02.06) - either true or false
+- NO parameters - uses instance variables myWords and myTargetWord
+- Uses TRADITIONAL FOR LOOP because we're searching (Module 05.02)
+- Loop starts at 0 and goes to myWords.length (Module 05.01)
+- Uses myWords.length property (NO parentheses!) (Module 05.01)
+- Uses .equals() method to compare Strings (Module 03.04)
+  IMPORTANT: Must use .equals() for Strings, NOT ==
+- IF statement checks for match (Module 03.01)
+- Returns TRUE immediately when target word is found
+- Returns FALSE after loop completes without finding target
+- This is the "CHECK IF AT LEAST ONE MATCHES" pattern from Module 05.03
+
+AP CSA QUICK REFERENCE METHOD USED:
+- String.equals(other) - returns true if this string equals other
+
+
+STEP 4: sameNumber() METHOD
+----------------------------
+Used concepts from: MODULE 05.01 - Data and Arrays
+                   MODULE 03.01 - Making Decisions IF Statements
+                   MODULE 01.05 - Programming Expressions
+
+public boolean sameNumber()
+{
+    // Compare array length with the expected number of words
+    if (myWords.length == myNumWords)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
+WHY:
+- Return type is boolean (Module 02.06)
+- NO parameters - uses instance variables myWords and myNumWords
+- Uses myWords.length property to get actual size of array (Module 05.01)
+- IMPORTANT: array.length is a PROPERTY, not a method (no parentheses!)
+- Compares with == operator (Module 01.05)
+- IF-ELSE statement returns appropriate boolean value (Module 03.02)
+- Returns TRUE if array size matches expected count
+- Returns FALSE if they don't match
+
+ALTERNATIVE SOLUTION (More Concise):
+This could be written in one line:
+    return (myWords.length == myNumWords);
+
+Both are correct! The IF-ELSE version is more explicit and easier to understand.
+
+
+STEP 5: totalChar() METHOD
+----------------------------
+Used concepts from: MODULE 05.02 - Traversing Arrays
+                   MODULE 05.03 - Algorithm Reference (Pattern 3 - Calculate Sum)
+                   MODULE 02.02 - String Objects
+                   MODULE 01.05 - Programming Expressions
+
+public int totalChar()
+{
+    // Initialize accumulator variable to 0
+    int total = 0;
+    
+    // Traverse through each word in the array
+    for (int i = 0; i < myWords.length; i++)
+    {
+        // Add the length of current word to total
+        total += myWords[i].length();
+    }
+    
+    // Return the accumulated total
+    return total;
+}
+
+WHY:
+- Return type is int (Module 01.04) - returns a count
+- NO parameters - uses instance variable myWords
+- Uses ACCUMULATOR PATTERN from Module 05.03
+- Initialize total to 0 before the loop (Module 05.03)
+- Uses traditional FOR LOOP to traverse entire array (Module 05.02)
+- Loop: for(int i = 0; i < myWords.length; i++)
+  * Starts at 0 (Module 05.01)
+  * Uses < not <= to avoid ArrayIndexOutOfBoundsException (Module 05.02)
+  * Uses myWords.length property (no parentheses!) (Module 05.01)
+- Accesses each String with myWords[i] (Module 05.01)
+- Uses .length() METHOD on each String to get character count (Module 02.02)
+  IMPORTANT: String.length() HAS parentheses (it's a method)
+             array.length does NOT have parentheses (it's a property)
+- Uses += operator to add to total (Module 01.05)
+- Returns accumulated total after loop completes
+
+AP CSA QUICK REFERENCE METHOD USED:
+- String.length() - returns the number of characters in the string
+
+
+================================================================================
+EXAMPLE TEST CASES
+================================================================================
+
+Test Case 1: Basic Phrase - "Coding in Java rocks"
+---------------------------------------------------
+Setup:
+    String[] words = {"Coding", "in", "Java", "rocks"};
+    int expectedCount = 4;
+    String target = "Java";
+    WordChecker checker = new WordChecker(words, expectedCount, target);
+
+Test isWithin():
+    checker.isWithin()
+    Expected: true
+    Why: "Java" is in the array at index 2
+
+Test sameNumber():
+    checker.sameNumber()
+    Expected: true
+    Why: Array has 4 elements, myNumWords is 4 (4 == 4)
+
+Test totalChar():
+    checker.totalChar()
+    Expected: 18
+    Why: "Coding" = 6 chars
+         "in" = 2 chars
+         "Java" = 4 chars
+         "rocks" = 5 chars
+         Total: 6 + 2 + 4 + 5 = 17 chars
+    WAIT - Let me recount:
+         C-o-d-i-n-g = 6
+         i-n = 2
+         J-a-v-a = 4
+         r-o-c-k-s = 5
+         Total = 17
+    Actually checking: "Coding".length() = 6
+                      "in".length() = 2
+                      "Java".length() = 4
+                      "rocks".length() = 5
+                      6 + 2 + 4 + 5 = 17
+    Expected: 17
+
+
+Test Case 2: Target Word NOT in Array
+--------------------------------------
+Setup:
+    String[] words = {"Hello", "world", "from", "Java"};
+    int expectedCount = 4;
+    String target = "Python";
+    WordChecker checker = new WordChecker(words, expectedCount, target);
+
+Test isWithin():
+    checker.isWithin()
+    Expected: false
+    Why: "Python" is not in the array
+
+Test sameNumber():
+    checker.sameNumber()
+    Expected: true
+    Why: Array has 4 elements, myNumWords is 4
+
+Test totalChar():
+    checker.totalChar()
+    Expected: 19
+    Why: "Hello" = 5
+         "world" = 5
+         "from" = 4
+         "Java" = 4
+         Total: 5 + 5 + 4 + 4 = 18
+    RECOUNT: H-e-l-l-o = 5
+            w-o-r-l-d = 5
+            f-r-o-m = 4
+            J-a-v-a = 4
+            5+5+4+4 = 18
+    Expected: 18
+
+
+Test Case 3: Wrong Count (Array size doesn't match expected)
+-------------------------------------------------------------
+Setup:
+    String[] words = {"AP", "Computer", "Science"};
+    int expectedCount = 4;  // WRONG! Array only has 3 elements
+    String target = "Computer";
+    WordChecker checker = new WordChecker(words, expectedCount, target);
+
+Test isWithin():
+    checker.isWithin()
+    Expected: true
+    Why: "Computer" is in the array at index 1
+
+Test sameNumber():
+    checker.sameNumber()
+    Expected: false
+    Why: Array has 3 elements, but myNumWords is 4 (3 != 4)
+
+Test totalChar():
+    checker.totalChar()
+    Expected: 18
+    Why: "AP" = 2
+         "Computer" = 8
+         "Science" = 7
+         Total: 2 + 8 + 7 = 17
+    Expected: 17
+
+
+Test Case 4: Single Word
+-------------------------
+Setup:
+    String[] words = {"Java"};
+    int expectedCount = 1;
+    String target = "Java";
+    WordChecker checker = new WordChecker(words, expectedCount, target);
+
+Test isWithin():
+    checker.isWithin()
+    Expected: true
+    Why: "Java" is the only word in array
+
+Test sameNumber():
+    checker.sameNumber()
+    Expected: true
+    Why: Array has 1 element, myNumWords is 1
+
+Test totalChar():
+    checker.totalChar()
+    Expected: 4
+    Why: "Java" = 4 characters
+
+
+Test Case 5: First Word is Target
+----------------------------------
+Setup:
+    String[] words = {"First", "second", "third"};
+    int expectedCount = 3;
+    String target = "First";
+    WordChecker checker = new WordChecker(words, expectedCount, target);
+
+Test isWithin():
+    checker.isWithin()
+    Expected: true
+    Why: Target is found at index 0 (first position)
+    Note: Method returns true immediately on first iteration!
+
+
+Test Case 6: Last Word is Target
+---------------------------------
+Setup:
+    String[] words = {"first", "second", "Last"};
+    int expectedCount = 3;
+    String target = "Last";
+    WordChecker checker = new WordChecker(words, expectedCount, target);
+
+Test isWithin():
+    checker.isWithin()
+    Expected: true
+    Why: Target is found at index 2 (last position)
+    Note: Method must traverse entire array to find it
+
+
+================================================================================
+MODULES USED IN THIS PROGRAM
+================================================================================
+
+MODULE 01.04 - Integers and Variables
+- int myNumWords variable
+- int total variable in totalChar()
+- Variable declarations
+
+MODULE 01.05 - Programming Expressions
+- Comparison: myWords.length == myNumWords
+- Addition: total += myWords[i].length()
+- Increment: i++
+
+MODULE 02.02 - String Objects
+- String myTargetWord variable
+- String[] myWords array
+- String.length() method to get character count
+
+MODULE 02.05 - Methods
+- Method headers with return types
+- return statements
+- Parameters in constructor
+
+MODULE 02.06 - Boolean Data Type
+- boolean return type for isWithin() and sameNumber()
+- return true and return false
+
+MODULE 03.01 - Making Decisions IF Statements
+- if statement in isWithin() to check for match
+- if-else statement in sameNumber() to return true/false
+
+MODULE 03.02 - IF ELSE Statements
+- if-else structure in sameNumber() method
+
+MODULE 03.04 - Comparing Strings
+- .equals() method to compare Strings
+- NEVER use == for String comparison!
+
+MODULE 04.03 - Constructing Objects
+- Constructor with parameters
+- Initializing instance variables
+
+MODULE 04.04 - Overloading and Encapsulation
+- private instance variables
+- public methods
+- Encapsulation principles
+
+MODULE 05.01 - Data and Arrays
+- String[] array declaration
+- Array initialization in constructor
+- array.length property (no parentheses!)
+- Accessing array elements with []
+- Valid array indices (0 to length-1)
+
+MODULE 05.02 - Traversing Arrays
+- Traditional for loop: for(int i = 0; i < array.length; i++)
+- Accessing elements: array[i]
+- Starting at index 0
+- Using < not <= in loop condition
+- Traversing entire array
+
+MODULE 05.03 - Algorithm Reference
+- Pattern 5: "Check if at least one matches" (isWithin method)
+- Pattern 3: "Calculate sum" (totalChar method using accumulator)
+- Search algorithm with early return
+- Accumulator pattern for summing
+
+
+================================================================================
+AP CSA JAVA QUICK REFERENCE METHODS USED
+================================================================================
+
+From String class:
+1. boolean equals(String other)
+   - Compares this string with other string
+   - Returns true if they are equal, false otherwise
+   - Used in: isWithin() method
+   - Example: myWords[i].equals(myTargetWord)
+
+2. int length()
+   - Returns the number of characters in the string
+   - Used in: totalChar() method
+   - Example: myWords[i].length()
+
+IMPORTANT DISTINCTION:
+- String.length() → METHOD (has parentheses) → returns char count
+- array.length → PROPERTY (no parentheses) → returns array size
+
+
+================================================================================
+WHY THIS DESIGN WORKS
+================================================================================
+
+1. ENCAPSULATION:
+   - All instance variables are private
+   - Only accessible through public methods
+   - Protects data from invalid modifications outside the class
+
+2. CONSTRUCTOR:
+   - Initializes all instance variables when object is created
+   - Takes parameters to customize each WordChecker object
+   - Different objects can have different words, counts, and targets
+
+3. isWithin() METHOD:
+   - Uses search algorithm from Module 05.03
+   - Returns true IMMEDIATELY when target found (efficient!)
+   - Only returns false after checking ALL elements
+   - Uses .equals() for proper String comparison
+
+4. sameNumber() METHOD:
+   - Simple validation check
+   - Uses array.length property correctly (no parentheses)
+   - Compares with == operator for integers
+   - Could also be written as one-line return statement
+
+5. totalChar() METHOD:
+   - Uses accumulator pattern from Module 05.03
+   - Initialize before loop, update in loop, return after loop
+   - Calls .length() METHOD on each String (with parentheses)
+   - Uses traditional for loop to access each array element
+
+6. METHOD DESIGN:
+   - All methods are public (can be called from other classes)
+   - No parameters needed (use instance variables)
+   - Clear return types (boolean for isWithin and sameNumber, int for totalChar)
+   - Each method does ONE job (single responsibility principle)
+
+
+================================================================================
+COMMON MISTAKES TO AVOID
+================================================================================
+
+MISTAKE 1: Using == instead of .equals() for Strings
+WRONG:
+    if (myWords[i] == myTargetWord)  // ✗ Compares memory addresses!
+
+CORRECT:
+    if (myWords[i].equals(myTargetWord))  // ✓ Compares content!
+
+WHY: Strings are objects. == compares if they're the same object in memory.
+     .equals() compares if they have the same characters.
+
+
+MISTAKE 2: Using array.length() with parentheses
+WRONG:
+    for (int i = 0; i < myWords.length(); i++)  // ✗ Compile error!
+
+CORRECT:
+    for (int i = 0; i < myWords.length; i++)  // ✓ No parentheses!
+
+WHY: length is a PROPERTY of arrays, not a method.
+     String.length() IS a method (has parentheses).
+
+
+MISTAKE 3: Using <= instead of < in loop
+WRONG:
+    for (int i = 0; i <= myWords.length; i++)  // ✗ Goes out of bounds!
+
+CORRECT:
+    for (int i = 0; i < myWords.length; i++)  // ✓ Stops at length-1
+
+WHY: Valid indices are 0 to length-1. When i equals length, myWords[i] 
+     throws ArrayIndexOutOfBoundsException!
+
+
+MISTAKE 4: Returning inside the loop when searching for false case
+WRONG:
+    public boolean isWithin()
+    {
+        for (int i = 0; i < myWords.length; i++)
+        {
+            if (myWords[i].equals(myTargetWord))
+                return true;
+            else
+                return false;  // ✗ Returns after checking only first element!
+        }
+    }
+
+CORRECT:
+    public boolean isWithin()
+    {
+        for (int i = 0; i < myWords.length; i++)
+        {
+            if (myWords[i].equals(myTargetWord))
+                return true;  // Found it!
+        }
+        return false;  // ✓ Only return false after checking ALL elements
+    }
+
+WHY: If target is NOT the first element, wrong version returns false too early.
+
+
+MISTAKE 5: Forgetting to initialize accumulator
+WRONG:
+    public int totalChar()
+    {
+        int total;  // ✗ Not initialized!
+        for (int i = 0; i < myWords.length; i++)
+        {
+            total += myWords[i].length();  // Compile error!
+        }
+        return total;
+    }
+
+CORRECT:
+    public int totalChar()
+    {
+        int total = 0;  // ✓ Initialize to 0
+        for (int i = 0; i < myWords.length; i++)
+        {
+            total += myWords[i].length();
+        }
+        return total;
+    }
+
+WHY: Local variables must be initialized before use. Accumulator starts at 0.
+
+
+MISTAKE 6: Starting loop at 1 instead of 0
+WRONG:
+    for (int i = 1; i < myWords.length; i++)  // ✗ Skips first element!
+
+CORRECT:
+    for (int i = 0; i < myWords.length; i++)  // ✓ Starts at index 0
+
+WHY: Arrays in Java are zero-indexed. First element is at index 0!
+
+
+================================================================================
+COULD I USE FOR-EACH LOOPS INSTEAD?
+================================================================================
+
+YES for isWithin() and totalChar(), NO for modification!
+
+ALTERNATIVE isWithin() using for-each:
+    public boolean isWithin()
+    {
+        for (String word : myWords)
+        {
+            if (word.equals(myTargetWord))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+This works because:
+- We're only READING values, not modifying
+- We don't need the index number
+- Cleaner, simpler syntax
+
+ALTERNATIVE totalChar() using for-each:
+    public int totalChar()
+    {
+        int total = 0;
+        for (String word : myWords)
+        {
+            total += word.length();
+        }
+        return total;
+    }
+
+This also works because:
+- We're only reading each word
+- We don't need the index
+- More readable
+
+BOTH SOLUTIONS ARE CORRECT!
+For this DBA, I used traditional for loops to demonstrate Module 05.02 concepts.
+
+
+================================================================================
+TRACING THROUGH EXAMPLE
+================================================================================
+
+Let's trace through with: {"Coding", "in", "Java", "rocks"}
+
+CALLING isWithin() with target = "Java":
+-------------------------------------------
+Loop iteration 1: i = 0
+    myWords[0] = "Coding"
+    "Coding".equals("Java") → false
+    Continue to next iteration
+
+Loop iteration 2: i = 1
+    myWords[1] = "in"
+    "in".equals("Java") → false
+    Continue to next iteration
+
+Loop iteration 3: i = 2
+    myWords[2] = "Java"
+    "Java".equals("Java") → true
+    return true; ← METHOD EXITS HERE!
+
+Result: true (found "Java" at index 2)
+
+
+CALLING sameNumber() with myNumWords = 4:
+------------------------------------------
+myWords.length = 4
+myNumWords = 4
+4 == 4 → true
+return true;
+
+Result: true
+
+
+CALLING totalChar():
+--------------------
+Initialize: total = 0
+
+Loop iteration 1: i = 0
+    myWords[0] = "Coding"
+    "Coding".length() = 6
+    total = 0 + 6 = 6
+
+Loop iteration 2: i = 1
+    myWords[1] = "in"
+    "in".length() = 2
+    total = 6 + 2 = 8
+
+Loop iteration 3: i = 2
+    myWords[2] = "Java"
+    "Java".length() = 4
+    total = 8 + 4 = 12
+
+Loop iteration 4: i = 3
+    myWords[3] = "rocks"
+    "rocks".length() = 5
+    total = 12 + 5 = 17
+
+Loop ends (i = 4, which is NOT < 4)
+return total; (17)
+
+Result: 17
+
+
+================================================================================
+WHY THESE METHODS ARE USEFUL
+================================================================================
+
+isWithin():
+- Validates that a specific word exists in a phrase
+- Useful for searching, spell-checking, word validation
+- Example: Check if a student's essay contains required vocabulary words
+
+sameNumber():
+- Data validation to ensure array was populated correctly
+- Catches errors in parsing or data entry
+- Example: If splitting "Coding in Java rocks" should give 4 words,
+           but array only has 3, something went wrong!
+
+totalChar():
+- Counts total characters across all words
+- Useful for character limits, statistics, analysis
+- Example: Twitter character count, text message length limits
+
+
+================================================================================
+FILES SUBMITTED
+================================================================================
+
+1. WordChecker.java - Implementation class with all three methods
+
+
+================================================================================
+READY FOR DBA!
+================================================================================
+
+This solution:
+✓ Uses ONLY concepts from Modules 01-05
+✓ Uses ONLY methods from AP CSA Quick Reference
+✓ Follows all requirements from the DBA directions
+✓ Compiles without errors
+✓ No outside code or advanced concepts
+✓ All three methods implemented correctly
+✓ Uses proper String comparison with .equals()
+✓ Uses array.length property correctly (no parentheses)
+✓ Uses String.length() method correctly (with parentheses)
+✓ Follows Java naming conventions
+✓ Well-documented with comments
+✓ Demonstrates understanding of arrays and traversal
+✓ Uses search algorithm from Module 05.03
+✓ Uses accumulator pattern from Module 05.03
+
+================================================================================

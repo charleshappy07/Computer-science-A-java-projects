@@ -1,0 +1,616 @@
+Module 2.05 - Methods
+=====================
+
+METHODS
+-------
+
+INTRODUCTION:
+In Java, a method is a small segment of code that performs one specific task; 
+when it is called by name, the method performs its task. The main() method can 
+become cluttered with code that performs a wide variety of tasks, so it is time 
+to implement a top-down design approach.
+
+TOP-DOWN DESIGN:
+This basically means that programs are going to be reorganized into concise, 
+functional, modular units that can be called as needed and reused in programs.
+
+PROCEDURAL ABSTRACTION:
+One aspect of methods that makes them so useful to programmers is called 
+procedural abstraction. You have already used procedural abstraction when you 
+used the Scanner class methods.
+
+Procedural abstraction allows a programmer to use a method by knowing what the 
+method does WITHOUT knowing how it was written.
+
+EXAMPLE:
+You know that the next() method in the Scanner class gets the next String token 
+from an input stream. However, you can use this method without actually seeing 
+the code in the method or knowing exactly how the code works. That is the beauty 
+of modular programming in action!
+
+ETEXTBOOK ALERT!
+Complete the following eTextbook reading and practice:
+- 1.9: Method Signatures
+- 1.9.1: Methods and Procedural Abstraction
+- 1.9.2: Method Calls
+- 1.9.3: Methods Signature, Parameters, Arguments
+- 1.10: Calling Class Methods
+- 1.10.1: Non-void Methods
+- 1.10.2: Common Errors with Methods
+
+===================================================================================
+
+1.9 METHOD SIGNATURES
+---------------------
+
+TIME: 45 minutes
+
+1.9.1 METHODS AND PROCEDURAL ABSTRACTION
+-----------------------------------------
+
+PROGRAM ORGANIZATION:
+Up until now, all of our code has been in the main method, but complex programs 
+are made up of many methods. When faced with a large problem, we can break it 
+down into smaller subproblems and solve each subproblem separately. Each of these 
+subproblems can be a method.
+
+DEFINITION:
+A method is a named block of code that performs a task when it is called. (A 
+block of code is any section of code that is enclosed in curly braces like { }.)
+
+OTHER NAMES:
+These named blocks of code go by many names in different programming languages:
+- Functions
+- Procedures
+- Subroutines
+In Java they are called METHODS, as in a method of doing something.
+
+IN THIS UNIT:
+You will learn how to use methods written by other programmers. In latter units, 
+you will learn how to write your own methods.
+
+PROCEDURAL ABSTRACTION EXPLAINED:
+Procedural abstraction allows a programmer to use a method and not worry about 
+the details of how it exactly works (i.e. abstracting away the details).
+
+ANALOGY:
+We don't need to know how a car exactly works in order to drive. We know that if 
+we hit the brakes, the car will stop; we can still use the brakes even if we 
+don't really know how they exactly work.
+
+Similarly, we can use a method that someone else wrote without knowing exactly 
+how it works. We just need to know:
+- The method's name to call it
+- What it needs to do its job
+
+1.9.2 METHOD CALLS
+------------------
+
+PURPOSE OF METHODS:
+We divide up a program into multiple methods in order to:
+- Organize the code
+- Reduce its complexity
+- Avoid repetition of code
+
+EXAMPLE:
+The song "Old MacDonald Had a Farm" has a lot of repetition. Instead of writing 
+the same code over and over in order to print the song, we can write methods that 
+contain the repeated code and run them when needed.
+
+1.9.3 METHODS SIGNATURE, PARAMETERS, ARGUMENTS
+-----------------------------------------------
+
+LOOKING UP METHODS:
+When using methods in a library or API, we can look up the method signature (or 
+method header) in its documentation.
+
+METHOD HEADER:
+A method header is the first line of a method that includes:
+- The method name
+- The return type
+- The parameter list of parameters and their data types
+
+RETURN TYPE:
+The return type is the type of value that the method returns. In this lesson, 
+we'll just look at void return types which means the method doesn't return 
+anything.
+
+METHOD SIGNATURE:
+The method signature is the method header WITHOUT the return type, just:
+- The method name
+- Its parameter list
+
+PARAMETER LIST:
+The parameter list is a list of variables and their data types that are passed to 
+the method when it is called. The parameter list is:
+- Enclosed in parentheses
+- Separated by commas
+- Can be empty with no parameters (although the parentheses must be present)
+
+EXAMPLE - PRINTLN METHOD SIGNATURES:
+The PrintStream class's Javadocs document the following method signatures for 
+println that we use in System.out.println():
+
+1. void println()
+   - Has an empty parameter list with no parameters
+
+2. void println(String x)
+   - Will print out a String value
+
+3. void println(int x)
+   - Will print out an int value
+
+METHOD CALLS WITH ARGUMENTS:
+We can call these methods with the appropriate arguments to print out the value 
+we want. The argument is the actual value that is passed to the method when it is 
+called.
+
+Here are the method calls that correspond to the method signatures above:
+
+System.out.println();              // prints a newline
+System.out.println("Hello World"); // prints a String
+System.out.println(42);            // prints an int
+
+COMPARING SIGNATURE AND CALL:
+Compare the method signature of println(String x) with the method call 
+println("Hello World");
+
+METHOD SIGNATURE:
+- Contains the method name
+- Contains the parameter type and variable
+
+METHOD CALL:
+- Contains only the method name
+- Contains only the argument value
+
+The argument must be compatible with the data type of the parameter in the method 
+signature and is saved in the parameter variable when the method is called.
+
+NOTE: Many people use the terms parameter and argument interchangeably.
+
+===================================================================================
+
+1.10 CALLING CLASS METHODS
+---------------------------
+
+TIME: 45 minutes
+
+STATIC METHODS:
+Most of the methods we have used so far are static methods, which are also called 
+class methods. These methods:
+- Are associated with the class
+- Include the keyword static in the method header
+- The main method is always static
+- There is only one copy of the method
+
+STATIC METHOD TEMPLATE:
+
+// static method header
+public static return-type method-name(parameters)
+{
+    // method body
+}
+
+In the method header:
+- The keyword static is used before the return type
+- Up until now, we have used the keyword void as the return type for methods that 
+  do not return a value
+- We will now look at methods that calculate and return a value of a specific type
+
+1.10.1 NON-VOID METHODS
+-----------------------
+
+VOID VS. NON-VOID:
+Most of the methods we have used so far have been void methods, which do not 
+return a value. However, many methods act like mathematical functions that 
+calculate and return a value given some arguments. These methods are called 
+NON-VOID METHODS.
+
+ANALOGY:
+You can imagine a non-void method as:
+- A calculating machine that takes numbers as arguments and returns a calculated 
+  result
+- A toaster that takes bread as an argument and changes it to return toast
+
+EXAMPLE - SQUARE METHOD:
+Consider a simple method that squares a number. For example, square(3) would 
+return 9.
+
+Here is a simple implementation of this method which takes an int number as an 
+argument, squares that number, and returns the result:
+
+public static int square(int number)
+{
+    int result = number * number;
+    return result;
+}
+
+NOTICE:
+- Instead of static void, the header includes static int to indicate that the 
+  method returns an integer value
+- There could be another overloaded version of this method that takes a double 
+  number and returns a double value
+- Methods are overloaded when there are multiple methods with the same name but 
+  different signatures with a different number or types of parameters
+
+RETURN STATEMENT:
+The return statement is used to return a value from the method back to the calling 
+code. The return value must be the same type as the return type in the method 
+header. The return statement also ends the method execution, so any code after the 
+return statement is not executed.
+
+1.10.2 COMMON ERRORS WITH METHODS
+----------------------------------
+
+ERROR 1: FORGETTING TO USE THE RETURN VALUE
+A common error with non-void methods is forgetting to do something with the value 
+returned from a method. When you call a method that returns a value, you should 
+do something with that value like assigning it to a variable or printing it out.
+
+To use the return value when calling a non-void method, it must be:
+- Stored in a variable, OR
+- Used as part of an expression
+
+ERROR 2: TYPE MISMATCH
+Another common error is a mismatch in types or order for the arguments or return 
+values. For example, if a method returns a double value, you cannot assign it to 
+an int variable.
+
+===================================================================================
+
+PROGRAM CONTROL FLOW WITH METHODS
+----------------------------------
+
+EXAMPLE CODE:
+
+public class HelloWorldV2
+{
+   public static void sayHello()
+   {
+      System.out.println("Hello, Virtual World");
+      System.out.println("It is a great day for programming.");
+   }
+ 
+   public static void main(String[] args)
+   {
+      sayHello();
+   }
+}
+
+NOTICE:
+The code has two methods:
+1. The main() method
+2. The sayHello() method
+
+LINE 11:
+The code statement sayHello(); is what "calls" on the second method to perform 
+its task. This call is what tells Java to execute the code in the sayHello() 
+method.
+
+HOW JAVA EXECUTES THIS PROGRAM:
+
+STEP 1: COMPILATION
+When you compile a program, one of the tasks Java does is to check for methods in 
+the code and make sure they are correctly defined and can be called in other parts 
+of the code.
+
+STEP 2: EXECUTION STARTS WITH main()
+When you run the program, Java starts with the main() method. It doesn't matter 
+in which order your methods have been written; Java will find the main() method 
+and start with it.
+
+BEST PRACTICE:
+However, it is standard programming practice to define your methods before calling 
+them in the main() method, which helps make your program more organized and 
+readable.
+
+STEP 3: METHOD CALL
+When the main() method calls the sayHello() method, Java:
+1. Temporarily stops executing the code in the main() method
+2. Jumps to the sayHello() method to execute its code
+3. Returns to the main() method to continue execution
+
+A NOTE ON EXECUTING CODE IN IDEs:
+In BlueJ, you manually select the main() method when you execute your code. When 
+you start writing methods in Java, you will notice that you can select these 
+methods when you execute the code. Being able to select and execute an individual 
+method can be helpful in testing them. However, in an executable Java program, 
+the JVM will start execution from the main() method.
+
+===================================================================================
+
+VOID METHODS
+------------
+
+Let's return to the sayHello() method:
+
+public class HelloWorldV2
+{
+   public static void sayHello()
+   {
+      System.out.println("Hello, Virtual World");
+      System.out.println("It is a great day for programming.");
+   }
+ 
+   public static void main(String[] args)
+   {
+      sayHello();
+   }
+}
+
+IMPORTANT CHARACTERISTICS:
+
+LINE 3:
+Immediately before the method name sayHello() is the word VOID. Anything written 
+immediately before the name of the method identifies what type of "return" value 
+the method has.
+
+The word void here means that this method will NOT be sending back any values to 
+the main method. Sometimes methods return int, double, String, or other data types.
+
+At the end of the sayHello() method signature, there are parentheses with nothing 
+inside, revealing that this method does not need any input to perform its task.
+
+LINE 11:
+The sayHello() method is called, causing it to execute the code on lines 5 and 6.
+
+OUTPUT:
+After executing the code, the main() method calls the sayHello() method and the 
+sayHello() method outputs the following:
+
+Hello, Virtual World!
+It is a great day for programming.
+
+===================================================================================
+
+NON-VOID METHODS
+----------------
+
+INTRODUCTION:
+Void methods don't return values to the method that calls them, but another type 
+of method does. This new method is called NON-VOID.
+
+EXAMPLE - RANDOM NUMBER METHOD:
+Let's look at an example of a method that returns a random integer. Recall that 
+the formula to generate a random integer between 1 and 100 in Java is:
+
+int min = 1;
+int max = 100;
+int rand = (int)(Math.random() * (max - min) + 1)) + min;
+
+SCENARIO:
+Suppose you are writing a program that uses a random number to determine the 
+number of points to award a player in a video game based on the completed action 
+they just performed. Typing the statement to generate the random number would be 
+cumbersome, especially if this action is common in the game.
+
+SOLUTION:
+To make it easier, you can write a method that returns a random number to your 
+main program whenever needed.
+
+CODE EXAMPLE:
+
+public static int generateRandom()
+{
+   int min = 1;
+   int max = 100;
+   int randomNumber = (int)(Math.random() * ((max - min) + 1)) + min;
+   return randomNumber;
+}
+ 
+public static void main(String[] args)
+{
+   int rand = generateRandom();
+   System.out.println("The random number is: " + rand);
+ 
+   rand = generateRandom();
+   System.out.println("The random number is: " + rand);
+}
+
+This code creates a method named generateRandom() that will calculate a random 
+integer between 1 and 100 every time it is called by the main() method.
+
+HOW THIS PROGRAM WORKS:
+
+LINE 1:
+Header for the generateRandom() method has replaced the word void with INT, and 
+int tells Java that the method will return an integer value.
+
+LINE 6:
+Keyword RETURN is used and then the name of the variable, randomNumber, that the 
+method will return after executing the code.
+
+NOTE: The return statement does not need to be a variable. As you continue with 
+this course, you will learn about other structures that can be returned.
+
+LINE 11:
+main() method calls the generateRandom() method.
+
+Remember, when the method is called, Java will:
+1. Stop executing the code in the main() method
+2. Jump to execute the code in the called method
+3. Once the generateRandom() method has completed its execution, it will return 
+   the value of randomNumber to the main() method
+4. Assign the value to the variable named rand
+
+LINE 12:
+Outputs the value of rand in the println() statement.
+
+LINES 14-15:
+main() method will continue its execution until it encounters the second 
+generateRandom() method call, which will cause it to repeat the two previous steps.
+
+IMPORTANT: For the main() method to use the return value from another method, the 
+return value needs to be:
+- Stored in a variable, OR
+- Used as part of an expression
+
+ALTERNATIVE USES:
+The previous code stored the return value in the variable rand. However, you could 
+have included the method call as part of an expression, such as:
+
+System.out.println("The random number is: " + generateRandom());
+System.out.println(generateRandom() * 2);
+
+===================================================================================
+
+INSTANCE METHODS
+----------------
+
+DEFINITION:
+Instance methods are another type of method that you can use in your programs. 
+Instance methods:
+- Belong to an object
+- Are called using dot notation
+
+EXAMPLE - SCANNER CLASS:
+You already used instance methods when you used the Scanner class and created a 
+Scanner object:
+
+Scanner in = new Scanner(System.in);
+input = in.next();
+
+EXPLANATION:
+- The above code creates an object named in
+- An object is an INSTANCE of a class, in this case, the Scanner class
+- The next line calls the next() method, which belongs to the instance, in, using 
+  dot notation in.next()
+
+FUTURE LEARNING:
+As you work through this course, you will learn how to create your own:
+- Classes
+- Methods
+- Objects
+- Instance method calls from those objects
+
+IMPORTANT ERROR - NullPointerException:
+If you try to call an instance method on an object you have not yet created, Java 
+will give you a NullPointerException when executing the code. This exception lets 
+you know that you have a method pointing to, or trying to use, an object that is 
+null or doesn't exist.
+
+===================================================================================
+
+PARAMETERS AND ARGUMENTS
+-------------------------
+
+INTRODUCTION:
+When you created a Scanner object for user input, you used the argument System.in. 
+Parameters and arguments are used frequently with methods and act as input for the 
+method. For example, System.in provided the input for your Scanner object.
+
+NON-VOID METHODS WITH PARAMETERS
+---------------------------------
+
+PURPOSE:
+Programmers use parameters as placeholders for input for their methods. Parameters 
+allow programmers to create generalized methods that can be reused without hard 
+coding specific values. When a method is called, the program can pass in the input 
+for the method to use through arguments.
+
+KEY DISTINCTION:
+- PARAMETERS are used when DEFINING a method
+- ARGUMENTS are used when CALLING a method
+
+METHOD SIGNATURE:
+Contains parameters (e.g., int min, int max)
+
+METHOD CALL:
+Contains arguments (e.g., num1, num2 or 500, 600)
+
+EXAMPLE - REVISED generateRandom() METHOD:
+
+Original version (limited to 1-100):
+
+public static int generateRandom()
+{
+   int min = 1;
+   int max = 100;
+   int randomNumber = (int)(Math.random() * ((max - min) + 1)) + min;
+   return randomNumber;
+}
+
+This code generates and returns an integer between 1 and 100. However, what if 
+you wanted to create a more generalized version of this method to return a random 
+number within any range of numbers? This is an instance where using parameters 
+can help!
+
+Revised version with parameters:
+
+public static int generateRandom(int min, int max)
+{
+   int randomNumber = (int)(Math.random() * ((max - min) + 1)) + min;
+   return randomNumber;
+}
+
+IMPORTANT CHANGES:
+- The once empty parentheses now contain two values: int min and int max
+- Instead of declaring the min and max variables in the body of the method, 
+  parameters are declared in the header
+- The body of the method uses the min and max parameters from the header
+
+CALLING THE METHOD:
+
+public static void main(String[] args)
+{
+   int num1 = 1;
+   int num2 = 100;  
+   int rand = generateRandom(num1, num2);
+   System.out.println("The random number is: " + rand);
+   
+   rand = generateRandom(500, 600);
+   System.out.println("The random number is: " + rand);
+   
+   System.out.println("The random number is: " + generateRandom(125, 150));
+}
+
+HOW THIS WORKS:
+
+1. The main() method is passing in the values of num1 and num2 to the 
+   generateRandom() method. The values sent to the method are ARGUMENTS.
+
+2. The generateRandom() method receives these arguments and assigns them to the 
+   parameters min and max, respectively.
+
+3. The generateRandom() method executes its code using the values it has for min 
+   and max.
+
+ADDITIONAL OPTIONS:
+- You can pass arguments as VALUES instead of variables, as you can see with 
+  generateRandom(500, 600), which will generate a random number between 500 and 600
+
+- You can use the method as part of an expression in the println() statement. In 
+  that case, the values 125 and 150 are passed in as arguments to find a random 
+  number between 125 and 150.
+
+VOID METHODS WITH PARAMETERS
+-----------------------------
+
+Both void and non-void methods can take parameters and pass in arguments.
+
+EXAMPLE:
+
+public static void sayHello(String name)
+{
+   System.out.println("Hello, " + name + "! \nIt's a great day for programming!");
+}
+
+public static void main(String[] args)
+{
+   String userName = "Virtual World";
+   sayHello(userName);
+}
+
+EXPLANATION:
+- The sayHello() method header declares a String parameter named name
+- The parameter is used in the method's body to personalize the message
+- When the message is called from the main() method, the variable userName with 
+  the value "Virtual World" is passed into the sayHello() method
+
+===================================================================================
+
+
+
+
+
+

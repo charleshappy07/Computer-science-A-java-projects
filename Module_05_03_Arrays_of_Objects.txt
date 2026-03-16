@@ -1,0 +1,694 @@
+COMPUTER SCIENCE A - MODULE 5.03: ARRAYS OF OBJECTS
+Comprehensive Study Notes
+
+========================================
+OVERVIEW
+========================================
+
+This is a MAJOR lesson covering:
+- Creating arrays that hold objects (not just primitives)
+- Method types: accessors, mutators, getters, setters
+- toString() method
+- Updating array elements
+- Standard array algorithms (12+ algorithms!)
+
+Time Investment: 90 minutes
+Points: 20 Points
+
+========================================
+PART 1: ARRAYS OF OBJECTS CONCEPT
+========================================
+
+PREVIOUSLY: Arrays of primitives
+    int[] numbers = {1, 2, 3, 4, 5};
+    String[] names = {"Alice", "Bob", "Charlie"};
+
+NOW: Arrays of custom objects!
+    Student[] students = new Student[3];
+    Planet[] planets = new Planet[5];
+
+KEY DIFFERENCE:
+- Primitive arrays: each index holds ONE value
+- Object arrays: each index holds a REFERENCE to an object
+  (and each object can have multiple instance variables!)
+
+VISUALIZATION:
+
+planets[0] → Object: name="Jupiter", diameter=142984, radius=71492
+planets[1] → Object: name="Mars", diameter=6794, radius=3397
+planets[2] → Object: name="Saturn", diameter=120536, radius=60268
+
+Each array element points to an object with multiple attributes!
+
+========================================
+PART 2: CREATING ARRAYS OF OBJECTS
+========================================
+
+METHOD 1: Declare, Create, Then Initialize
+
+// Step 1: Declare array
+Planet[] planets;
+
+// Step 2: Create array of specific size
+planets = new Planet[3];
+
+// Step 3: Create objects and assign to indices
+planets[0] = new Planet("Jupiter", 142984);
+planets[1] = new Planet("Mars", 6794);
+planets[2] = new Planet("Saturn", 120536);
+
+
+METHOD 2: Declare and Initialize in One Statement
+
+Planet[] planets = {
+    new Planet("Jupiter", 142984),
+    new Planet("Mars", 6794),
+    new Planet("Saturn", 120536)
+};
+
+This is more concise and commonly used!
+
+
+METHOD 3: Using Variables
+
+String name1 = "Jupiter";
+int diam1 = 142984;
+
+String name2 = "Mars";
+int diam2 = 6794;
+
+Planet[] planets = {
+    new Planet(name1, diam1),
+    new Planet(name2, diam2)
+};
+
+========================================
+PART 3: ACCESSING OBJECT METHODS THROUGH ARRAYS
+========================================
+
+When objects are stored in an array, you access their methods
+using: arrayName[index].methodName()
+
+EXAMPLES:
+
+// Get diameter of planet at index 0
+double diam = planets[0].getDiam();
+
+// Set name of planet at index 1
+planets[1].setName("Red Planet");
+
+// Calculate radius of planet at index 2
+double radius = planets[2].calcRadius();
+
+// Call toString() on planet at index 0
+System.out.println(planets[0]);
+
+
+COMPLEX EXAMPLES WITH VARIABLES:
+
+int i = 1;
+double diam1 = planets[i-1].getDiam();  // Gets Jupiter's diameter
+planets[i].setDiam(diam1);              // Sets Mars's diameter to Jupiter's
+planets[i].calcRadius();                // Calculates Mars's radius
+
+========================================
+PART 4: METHOD TYPES
+========================================
+
+There are 4 main types of methods you'll use:
+
+1. ACCESSOR METHODS
+   - Perform a task and RETURN a value
+   - Do NOT modify object's state
+   - Have a return type (int, double, String, etc.)
+   
+   Example:
+   public double calcRadius(double d)
+   {
+       return d / 2.0;
+   }
+   
+   Usage:
+   double rad = planet.calcRadius(diameter);
+
+
+2. MUTATOR METHODS
+   - MODIFY the object's state
+   - Often have void return type
+   - Change instance variables
+   
+   Example:
+   public void calcRadius()
+   {
+       this.radius = this.diameter / 2.0;
+   }
+   
+   Usage:
+   planet.calcRadius();  // Modifies planet's radius
+
+
+3. GETTER METHODS
+   - Simply RETURN the value of an instance variable
+   - Very simple - just one return statement
+   
+   Example:
+   public double getDiam()
+   {
+       return d;
+   }
+   
+   Usage:
+   double diameter = planet.getDiam();
+
+
+4. SETTER METHODS
+   - Simply SET the value of an instance variable
+   - Have void return type
+   - Take one parameter
+   
+   Example:
+   public void setDiam(double diam)
+   {
+       d = diam;
+   }
+   
+   Usage:
+   planet.setDiam(15000);
+
+========================================
+PART 5: THE toString() METHOD
+========================================
+
+DEFINITION:
+The toString() method returns a String representation of an object.
+
+PURPOSE:
+- Makes objects printable
+- Useful for debugging
+- Automatically called when printing an object
+
+SYNTAX:
+public String toString()
+{
+    return String.format("%-10s %10.2f", name, diameter);
+}
+
+USAGE:
+
+Without toString():
+    System.out.println(planet);
+    Output: Planet@15db9742  (memory address - not helpful!)
+
+With toString():
+    System.out.println(planet);
+    Output: Jupiter    142984.0  (actual data - helpful!)
+
+COMPLETE EXAMPLE:
+
+class ComputerLanguage
+{
+    private String language;
+    private double version;
+    
+    ComputerLanguage(String language, double version)
+    {
+        this.language = language;
+        this.version = version;
+    }
+    
+    public String toString()
+    {
+        return String.format("%-12s %5.2f", this.language, this.version);
+    }
+}
+
+// Usage:
+ComputerLanguage java = new ComputerLanguage("Java", 24);
+System.out.println(java);  // Automatically calls toString()
+Output: Java         24.00
+
+========================================
+PART 6: TRAVERSING ARRAYS OF OBJECTS
+========================================
+
+You can use ANY loop type to traverse object arrays!
+
+FOR-EACH LOOP (Simplest for reading):
+
+Planet[] planets = {...};
+
+for(Planet p : planets)
+{
+    System.out.println(p.getName());
+    System.out.println(p.getDiam());
+    double radius = p.calcRadius();
+    System.out.println(radius);
+}
+
+TRADITIONAL FOR LOOP (When you need index):
+
+for(int i = 0; i < planets.length; i++)
+{
+    System.out.println("Planet " + i + ": " + planets[i].getName());
+    planets[i].setDiam(planets[i].getDiam() * 2);  // Modify
+}
+
+WHILE LOOP:
+
+int i = 0;
+while(i < planets.length)
+{
+    System.out.println(planets[i]);
+    i++;
+}
+
+========================================
+PART 7: UPDATING ARRAY ELEMENTS
+========================================
+
+IMPORTANT: Array SIZE is immutable, but VALUES are mutable!
+
+UPDATING PRIMITIVE ARRAYS:
+
+String[] sports = {"Soccer", "Swim", "Basketball", "Football"};
+sports[1] = "Swimming";  // Changes "Swim" to "Swimming"
+
+Result: {"Soccer", "Swimming", "Basketball", "Football"}
+
+
+UPDATING ALL ELEMENTS IN LOOP:
+
+int[] numbers = {0, 2, 4, 6};
+
+for(int i = 0; i < numbers.length; i++)
+{
+    numbers[i] = numbers[i] * 2;  // Must use traditional for loop!
+}
+
+Result: {0, 4, 8, 12}
+
+
+UPDATING OBJECT ARRAYS:
+
+Method 1: Replace entire object
+    planets[0] = new Planet("Neptune", 49528);
+
+Method 2: Modify object's attributes
+    planets[0].setName("Neptune");
+    planets[0].setDiam(49528);
+
+Method 3: Call mutator methods
+    planets[0].calcRadius();  // Updates internal radius
+
+========================================
+PART 8: STANDARD ARRAY ALGORITHMS
+========================================
+
+ALGORITHM 1: FIND MINIMUM VALUE
+
+int[] grades = {90, 100, 84, 92};
+int min = Integer.MAX_VALUE;  // Start with largest possible int
+
+for(int grade : grades)
+{
+    if(grade < min)
+        min = grade;
+}
+
+System.out.println(min);  // Output: 84
+
+KEY: Initialize to Integer.MAX_VALUE, then find smaller
+
+
+ALGORITHM 2: FIND MAXIMUM VALUE
+
+int[] grades = {90, 100, 84, 92};
+int max = Integer.MIN_VALUE;  // Start with smallest possible int
+
+for(int grade : grades)
+{
+    if(grade > max)
+        max = grade;
+}
+
+System.out.println(max);  // Output: 100
+
+KEY: Initialize to Integer.MIN_VALUE, then find larger
+
+
+ALGORITHM 3: CALCULATE SUM
+
+double[] sales = {1200.25, 1123.25, 1532.75, 2353.00};
+double total = 0.0;
+
+for(double sale : sales)
+{
+    total += sale;
+}
+
+System.out.println(total);  // Output: 6209.25
+
+
+ALGORITHM 4: CALCULATE AVERAGE
+
+double[] sales = {1200.25, 1123.25, 1532.75, 2353.00};
+double sum = 0.0;
+
+for(double sale : sales)
+{
+    sum += sale;
+}
+
+double average = sum / sales.length;
+System.out.println(average);  // Output: 1552.3125
+
+KEY: Sum all elements, then divide by length
+
+
+ALGORITHM 5: CHECK IF AT LEAST ONE ELEMENT MATCHES
+
+public static boolean checkOne(String[] strArray, String check)
+{
+    for(String str : strArray)
+    {
+        if(str.equals(check))
+            return true;  // Found one!
+    }
+    return false;  // Checked all, found none
+}
+
+Usage:
+String[] colors = {"red", "yellow", "blue", "purple"};
+boolean result = checkOne(colors, "blue");  // true
+
+
+ALGORITHM 6: COUNT MATCHING ELEMENTS
+
+public static int countMatches(String[] strArray, String check)
+{
+    int count = 0;
+    for(String str : strArray)
+    {
+        if(str.equals(check))
+            count++;
+    }
+    return count;
+}
+
+Usage:
+String[] colors = {"red", "yellow", "blue", "purple", "red"};
+int matchCount = countMatches(colors, "red");  // 2
+
+
+ALGORITHM 7: CHECK IF ALL ELEMENTS MATCH
+
+public static boolean matchAll(String[] strArray, String check)
+{
+    int count = 0;
+    for(String str : strArray)
+    {
+        if(str.equals(check))
+            count++;
+    }
+    return (count == strArray.length);
+}
+
+Alternative (more efficient):
+public static boolean matchAll(String[] strArray, String check)
+{
+    for(String str : strArray)
+    {
+        if(!str.equals(check))
+            return false;  // Found one that doesn't match
+    }
+    return true;  // All matched
+}
+
+
+ALGORITHM 8: FIND CONSECUTIVE PAIRS
+
+String[] letters = {"a", "a", "b", "c", "b", "d", "d", "c"};
+
+for(int i = 0; i < letters.length - 1; i++)  // Note: length - 1
+{
+    if(letters[i].equals(letters[i + 1]))
+    {
+        System.out.print(letters[i] + " " + letters[i + 1] + " ");
+    }
+}
+
+Output: a a d d
+
+KEY POINTS:
+- Must use traditional for loop (need index)
+- Loop to length - 1 (avoid going out of bounds)
+
+
+ALGORITHM 9: CHECK FOR DUPLICATES ANYWHERE
+
+public static boolean hasDuplicates(int[] numbers)
+{
+    for(int i = 0; i < numbers.length; i++)
+    {
+        for(int j = i + 1; j < numbers.length; j++)  // Nested loop!
+        {
+            if(numbers[i] == numbers[j])
+                return true;
+        }
+    }
+    return false;
+}
+
+Usage:
+int[] nums = {23, 12, 53, 65, 23, 31};
+boolean result = hasDuplicates(nums);  // true (23 appears twice)
+
+KEY: Uses nested loops to compare every pair
+
+
+ALGORITHM 10: SHIFT ELEMENTS RIGHT
+
+int[] nums = {1, 2, 3, 4, 5, 6, 7};
+int first = nums[0];  // Save first element
+
+for(int i = 0; i < nums.length - 1; i++)
+{
+    nums[i] = nums[i + 1];  // Shift left
+}
+
+nums[nums.length - 1] = first;  // Put first at end
+
+Result: {2, 3, 4, 5, 6, 7, 1}
+
+
+ALGORITHM 11: SHIFT ELEMENTS LEFT
+
+int[] nums = {1, 2, 3, 4, 5, 6, 7};
+int last = nums[nums.length - 1];  // Save last element
+
+for(int i = nums.length - 1; i > 0; i--)  // Start from back
+{
+    nums[i] = nums[i - 1];  // Shift right
+}
+
+nums[0] = last;  // Put last at beginning
+
+Result: {7, 1, 2, 3, 4, 5, 6}
+
+
+ALGORITHM 12: REVERSE ARRAY
+
+int[] array = {1, 2, 3, 4, 5, 6, 7};
+int left = 0;
+int right = array.length - 1;
+
+while(left < right)
+{
+    // Swap elements at left and right
+    int temp = array[left];
+    array[left] = array[right];
+    array[right] = temp;
+    
+    left++;
+    right--;
+}
+
+Result: {7, 6, 5, 4, 3, 2, 1}
+
+KEY: Use TWO pointers (left and right) and swap, moving toward center
+
+========================================
+PART 9: THE SWAP ALGORITHM
+========================================
+
+PROBLEM: How to swap two values?
+
+WRONG:
+    a = b;
+    b = a;
+    // Both end up with value of b!
+
+CORRECT: Use a temporary variable
+    int temp = a;
+    a = b;
+    b = temp;
+
+ANALOGY: Two glasses problem
+- You have a glass of milk and a glass of juice
+- To swap them, you need a THIRD glass
+- Pour milk into third glass (temp)
+- Pour juice into milk glass
+- Pour temp into juice glass
+
+ARRAY SWAPPING:
+    int temp = array[i];
+    array[i] = array[j];
+    array[j] = temp;
+
+========================================
+PART 10: IMPORTANT AP EXAM CONCEPTS
+========================================
+
+(AP 4.4.A.1) Traversal = using loops to access array elements
+
+(AP 4.4.A.2) Indexed loops require using indices to access elements
+
+(AP 4.4.A.3) Enhanced for loop variable is a COPY
+
+(AP 4.4.A.4) Changing for-each variable does NOT change array
+
+(AP 4.4.A.5) For OBJECT arrays: you CAN modify object attributes
+             using enhanced for loop (because it's a reference!)
+
+Example:
+    Student[] students = {...};
+    
+    // This WORKS for objects!
+    for(Student s : students)
+    {
+        s.setGrade(s.getGrade() + 5);  // Modifies actual objects
+    }
+    
+    // This DOESN'T work for primitives!
+    int[] numbers = {1, 2, 3};
+    for(int n : numbers)
+    {
+        n = n * 2;  // Only changes n, not array
+    }
+
+(AP 4.4.A.6) Any for-each loop can be rewritten as indexed for loop
+
+========================================
+PART 11: COMMON PATTERNS SUMMARY
+========================================
+
+ACCUMULATOR PATTERN (Sum/Average):
+1. Initialize accumulator before loop
+2. Loop through values
+3. Update accumulator in loop
+4. Use accumulated value after loop
+
+MIN/MAX PATTERN:
+1. Initialize to extreme value (MAX_VALUE or MIN_VALUE)
+2. Loop through array
+3. Compare and update if condition met
+
+SEARCH PATTERN:
+1. Loop through array
+2. If found, return true/index
+3. If not found after loop, return false/-1
+
+PROPERTY CHECK PATTERNS:
+- At least one: Return true if found, false after loop
+- All: Return false if one doesn't match, true after loop
+- Count: Increment counter, return count after loop
+
+NESTED LOOP PATTERN (Duplicates):
+1. Outer loop: i from 0 to length
+2. Inner loop: j from i+1 to length
+3. Compare array[i] with array[j]
+
+SHIFTING PATTERN:
+1. Save element that will be lost
+2. Loop and shift elements
+3. Restore saved element to new position
+
+REVERSING PATTERN:
+1. Two pointers: left=0, right=length-1
+2. While left < right:
+   - Swap elements
+   - Move pointers toward center
+
+========================================
+PART 12: KEY DIFFERENCES TO REMEMBER
+========================================
+
+PRIMITIVES vs OBJECTS IN ARRAYS:
+
+For-Each Loop Modification:
+✗ Primitives: Cannot modify through for-each
+✓ Objects: CAN modify attributes through for-each
+
+Why?
+- Primitive for-each variable is a COPY of the value
+- Object for-each variable is a COPY of the REFERENCE
+  (still points to same object!)
+
+Example:
+    // Primitives - DOESN'T WORK
+    int[] nums = {1, 2, 3};
+    for(int n : nums)
+        n = n * 2;  // nums unchanged
+    
+    // Objects - WORKS!
+    Student[] students = {...};
+    for(Student s : students)
+        s.setGrade(100);  // students array modified!
+
+========================================
+PART 13: TESTING CHECKLIST
+========================================
+
+Before running array algorithms:
+☑ Loop bounds correct? (0 to length-1)
+☑ Using < not <=?
+☑ For consecutive pairs, loop to length-1?
+☑ For nested loops, inner loop starts at i+1?
+☑ Initialized min/max correctly?
+☑ Using temp variable for swaps?
+☑ For-each only for reading, not modifying primitives?
+☑ Array.length has no parentheses?
+
+========================================
+PART 14: PRACTICE PROBLEMS
+========================================
+
+Try these on your own:
+
+1. Create array of 5 Student objects
+2. Find student with highest GPA
+3. Calculate average GPA of all students
+4. Count how many students have GPA > 3.5
+5. Check if any student has perfect 4.0
+6. Check if all students passed (GPA >= 2.0)
+7. Find two students with same GPA
+8. Reverse the order of students
+9. Shift students one position right
+10. Print all students using toString()
+
+========================================
+SUMMARY
+========================================
+
+✓ Arrays can hold object references (not just primitives)
+✓ Access object methods: array[i].method()
+✓ Four method types: accessor, mutator, getter, setter
+✓ toString() makes objects printable
+✓ For-each can modify object attributes (not primitives)
+✓ 12+ standard algorithms: min, max, sum, average, search,
+  count, consecutive pairs, duplicates, shift, reverse
+✓ Use temp variable for swapping
+✓ Nested loops for comparing all pairs
+✓ Always check loop bounds to avoid errors
+
+========================================

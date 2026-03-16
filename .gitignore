@@ -1,0 +1,12 @@
+# Compiled Java
+*.class
+
+# Sensitive files
+passwords.txt
+
+# macOS
+.DS_Store
+
+# PDF and binary files
+*.pdf
+*.numbers

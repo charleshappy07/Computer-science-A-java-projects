@@ -1,0 +1,978 @@
+Module 3.05 - Logical Operators
+================================
+
+INTRODUCTION TO LOGICAL OPERATORS
+----------------------------------
+
+SIMPLE DECISION STATEMENTS:
+Simple decision statements only require evaluation of one Boolean expression like 
+in the following example:
+
+if(age >= 16)
+{
+   canDrive = true;
+}
+else
+{
+   canDrive = false;
+}
+
+In this case, there is one Boolean expression to evaluate, age >= 16, before 
+continuing with the code.
+
+NESTED IF STATEMENTS:
+Nested if statements can handle two or more Boolean expressions when all the 
+expressions must be true to execute a block of code. The example below evaluates 
+if a person is 16 or older and has a license. Only if both conditions are true is 
+the variable canDrive set to true.
+
+if(age >= 16)
+{
+   if(hasLicense == true)
+   {
+      canDrive = true;
+   }
+   else
+   {
+      canDrive = false;
+   }
+}
+else
+{
+   canDrive = false;
+}
+
+THE BETTER WAY:
+However, Java has another way you can handle evaluating multiple Boolean 
+expressions when they all must be true by using a logical operator named AND. 
+
+LOGICAL OPERATORS:
+Logical operators allow you to create compound Boolean expressions to create more 
+complex evaluation criteria. The three logical operators that you will learn in 
+this course are:
+1. AND (&&)
+2. OR (||)
+3. NOT (!)
+
+Let's see how these work.
+
+===================================================================================
+
+THE AND OPERATOR (&&)
+---------------------
+
+CONCEPT:
+The logical operator AND corresponds to intersection in Boolean algebra because 
+both parts of the condition must be true for the whole statement to be true.
+
+SYMBOL:
+Java uses the && symbol for the logical operator that represents AND.
+
+REWRITING NESTED IF WITH &&:
+Review the code below to see how the nested if statements from above can be 
+rewritten using the && operator.
+
+if((age >= 16) && (hasLicense == true))
+{
+   canDrive = true;
+}
+else
+{
+   canDrive = false;
+}
+
+HOW IT WORKS:
+In this code segment, Java will evaluate that BOTH Boolean expressions are true 
+before it executes the code within the if block. Java will skip down to the else 
+block if either one of the expressions is false or both are false. This code 
+illustrates an alternative way to write a nested if statement.
+
+WHEN TO USE && VS. NESTED IF:
+You may wonder if there is a best practice on when to use the && operator or a 
+nested if statement.
+
+ADVANTAGE OF &&:
+Using logical operators generally makes it faster to code.
+
+ADVANTAGE OF NESTED IF:
+However, a nested if statement would work better if you have a situation where 
+different tasks must happen after the Boolean expressions have been evaluated.
+
+EXAMPLE WITH DIFFERENT OUTPUTS:
+
+if(age >= 16)
+{    
+   if(hasLicense == true)
+   {                              
+      canDrive = true;
+      System.out.println("This person is old enough to drive and has a license.");
+   }            
+   else            
+   {                
+      canDrive = false;
+      System.out.println("This person is old enough to drive but does not have a license");
+   }        
+}        
+else        
+{            
+   canDrive = false;
+   System.out.println("This person is not old enough to drive.");
+}
+
+KEY INSIGHT:
+This code has different outputs depending on the outcome of the second Boolean 
+expression. You would not be able to do that with a compound Boolean expression.
+
+===================================================================================
+
+THE OR LOGICAL OPERATOR (||)
+----------------------------
+
+CONCEPT:
+There are also circumstances where only one part of a condition needs to be true 
+for an entire condition to be true. For example, the canDrive variable could also 
+be true if a person has either a driver's license or a learner's permit.
+
+SYMBOL:
+This condition would use the OR operator and is represented as a pair of vertical 
+bars (||) in Java.
+
+HOW IT WORKS:
+When the logical operator OR is used, the statement is true if one or both 
+conditions are true.
+
+EXAMPLE CODE:
+
+if((hasLicense == true) || (hasPermit == true))
+{
+   canDrive = true;
+}
+else
+{
+   canDrive = false;
+}
+
+EXPLANATION:
+This compound Boolean expression evaluates if either hasLicense OR hasPermit is 
+true before setting canDrive equal to true. Either one of the expressions can be 
+true, or both can be true for the code to execute the body of the if statement. 
+However, if both expressions are false, the code executes the else statement and 
+sets canDrive equal to false.
+
+===================================================================================
+
+THE NOT LOGICAL OPERATOR (!)
+----------------------------
+
+CONCEPT:
+The NOT logical operator negates, or inverts, the outcome of a Boolean expression 
+and is represented by a ! symbol before the expression(s).
+
+IMPORTANT:
+The NOT operator can be a bit awkward to interpret, so take some time to make sure 
+you understand the concept before moving on with this lesson.
+
+EXAMPLE CODE:
+
+if (!((hasLicense == true) || (hasPermit == true)))
+{
+   canDrive = false;
+}
+else
+{
+   canDrive = true;
+}
+
+STEP-BY-STEP EVALUATION:
+The if statement has a lot going on, so let's take it step by step.
+
+1. Java first evaluates what is inside parentheses—it evaluates 
+   hasLicense == true first
+
+2. Next, it evaluates the || operator
+   - If first expression is true, Java doesn't evaluate second expression when 
+     using || because no matter what the second expression turns out to be, the 
+     first expression has already been evaluated to be true, making the compound 
+     expression true
+   - If the first expression evaluates to false, Java will evaluate second 
+     expression, hasPermit == true
+
+3. The ! operator tells Java to take the opposite of compound expression
+   - If compound expression evaluates to true, Java flips it to false
+   - If it evaluates to false, Java flips it to true
+
+4. Rest of if-else statement is executed as normal
+
+PRACTICE QUESTION:
+Let's say hasLicense = false and hasPermit = true. What do you predict canDrive 
+will be assigned?
+
+ANSWER:
+If you thought canDrive = true, you'd be correct! Because Java flipped the 
+evaluation of the if statement to false, the else statement was executed.
+
+===================================================================================
+
+ETEXTBOOK READING
+-----------------
+
+Complete the following eTextbook reading and practice:
+
+• 2.5: Compound Boolean Expressions
+• 2.5.1: And, Or, and Not
+
+For other practice options, contact your instructor.
+
+---
+
+2.5 COMPOUND BOOLEAN EXPRESSIONS (90 minutes)
+----------------------------------------------
+
+2.5.1 And (&&), Or (||), and Not (!)
+-------------------------------------
+
+What if you want two things to be true before the body of the conditional is 
+executed? Use && as a logical and to join two Boolean expressions and the body of 
+the condition will only be executed only if both are true.
+
+===================================================================================
+
+COMBINING LOGICAL OPERATORS
+----------------------------
+
+THE POWER OF LOGICAL OPERATORS:
+The logical operators AND, OR, and NOT are useful in helping programmers determine 
+if expressions are true or false. The operators can be used individually, or they 
+can be combined to make compound expressions.
+
+ORDER OF OPERATIONS:
+Just like in math, the relational and logical operators have an order of 
+operations to evaluate complex expressions correctly.
+
+Order | Operation
+------|------------------
+  1   | Parentheses
+  2   | Relational operators
+  3   | Logical operator NOT (!)
+  4   | Logical operator AND (&&)
+  5   | Logical operator OR (||)
+
+Let's look at an example to walk through how to evaluate complex Boolean 
+expressions using the order of operations.
+
+EXAMPLE SCENARIO:
+AND and OR Operators
+
+To be eligible for a driver's license, you need to be at least 16 years old and 
+have held a driver's permit for one year or be at least 18 years old. How would 
+this look written as a Boolean expression?
+
+(age >= 16) AND (permit == true) OR (age >= 18)
+
+EVALUATION PROCESS:
+To evaluate this expression, the computer will first evaluate the parentheses and 
+the relational operators, followed by the AND operator, and lastly, the OR 
+operator.
+
+Let's test this out with the values: age = 19 and permit = false.
+
+STEP 1: Evaluate the parentheses and the relational operators
+
+(19 >= 16)  AND  (false == true)  OR  (19 >= 18)
+   true     AND      false        OR     true
+
+After the evaluation you are left with:
+
+true  AND  false  OR  true
+
+STEP 2: Evaluate the AND expression
+
+true  AND  false  OR  true
+      false       OR  true
+
+After the evaluation you are left with:
+
+false  OR  true
+
+STEP 3: Evaluate the OR expression
+
+false  OR  true
+     true
+
+RESULT:
+False OR true evaluates to true. Therefore, with the values age = 19 and 
+permit = false, you are eligible for a driver's license.
+
+===================================================================================
+
+TRUTH TABLES
+------------
+
+THE CHALLENGE:
+It can start to get a bit overwhelming to evaluate all the possible outcomes with 
+compound Boolean expressions.
+
+THE SOLUTION:
+To help clarify these outcomes you can use a truth table. Truth tables list all 
+the possible outcomes based on their inputs for compound Boolean expressions.
+
+---
+
+AND TRUTH TABLE (&&)
+--------------------
+
+A     | B     | A && B
+------|-------|--------
+true  | true  | true
+true  | false | false
+false | true  | false
+false | false | false
+
+KEY INSIGHT: Both must be true for result to be true.
+
+---
+
+OR TRUTH TABLE (||)
+-------------------
+
+A     | B     | A || B
+------|-------|--------
+true  | true  | true
+true  | false | true
+false | true  | true
+false | false | false
+
+KEY INSIGHT: At least one must be true for result to be true.
+
+---
+
+NOT AND TRUTH TABLE (!(A && B))
+-------------------------------
+
+A     | B     | !(A && B)
+------|-------|----------
+true  | true  | false
+true  | false | true
+false | true  | true
+false | false | true
+
+KEY INSIGHT: Opposite of AND - result is false only when both are true.
+
+---
+
+NOT OR TRUTH TABLE (!(A || B))
+------------------------------
+
+A     | B     | !(A || B)
+------|-------|----------
+true  | true  | false
+true  | false | false
+false | true  | false
+false | false | true
+
+KEY INSIGHT: Opposite of OR - result is true only when both are false.
+
+---
+
+IMPORTANT NOTE:
+You don't need to memorize the truth tables since you can logic them out. Just be 
+sure to understand how the operators AND, OR, and NOT work.
+
+---
+
+ETEXTBOOK READING:
+Complete the following eTextbook reading and practice:
+
+• 2.5.2: Truth Tables
+
+For other practice options, contact your instructor.
+
+---
+
+2.5.2 TRUTH TABLES
+------------------
+
+The following table (also called a truth table) shows the result for P && Q when 
+P and Q are both expressions that can be true or false. An expression involving 
+logical operators like P && Q evaluates to a boolean value, true or false. As you 
+can see below the result of P && Q is only true if both P and Q are true.
+
+Table 2.5.3:
+
+P     | Q     | P && Q
+------|-------|--------
+true  | true  | true
+false | true  | false
+true  | false | ?
+false | false | false
+
+===================================================================================
+
+LOGICAL OPERATOR CONSIDERATIONS
+--------------------------------
+
+SHORT-CIRCUIT EVALUATION:
+When Java evaluates a compound Boolean expression, it often only needs to evaluate 
+part of the expression to make a decision on whether the entire expression is true 
+or false. This partial evaluation is called short-circuit evaluation.
+
+Let's look at some examples.
+
+---
+
+SHORT-CIRCUITING WITH AND (&&)
+-------------------------------
+
+EXAMPLE CODE:
+
+int x = 7;
+int y = 10;
+int z = 7;
+System.out.println(x == y && x == z);
+
+EXPLANATION:
+With this example, when the compound Boolean expression is evaluated, you only 
+need to evaluate the first expression, x == y, because it evaluates to false. From 
+the AND truth table, you know that:
+- false && true = false
+- false && false = false
+
+Because the compound expression will be false no matter what the second expression 
+evaluates to, the evaluation is stopped or short-circuited before it evaluates the 
+second expression.
+
+---
+
+SHORT-CIRCUITING WITH OR (||)
+------------------------------
+
+EXAMPLE CODE:
+
+int x = 7;
+int y = 7;
+int z = 7;
+System.out.println(x == y || x == z);
+
+EXPLANATION:
+This example is similar to the AND example but uses the OR operator. In this case, 
+you only need to evaluate the first Boolean expression because it evaluates to 
+true. You know from the OR truth table that:
+- true || true = true
+- true || false = true
+
+Because the compound expression will be true no matter what the second expression 
+evaluates to, the evaluation is stopped or short-circuited before it evaluates the 
+second expression.
+
+===================================================================================
+
+DE MORGAN'S LAW
+---------------
+
+BACKGROUND:
+De Morgan's law comes from Augustus De Morgan (1806–1871). De Morgan was a British 
+mathematician and logician who codified the fundamental rules of logic and Boolean 
+algebra by defining the relationships between AND, OR, and NOT operations.
+
+---
+
+FIRST LAW
+---------
+
+STATEMENT:
+The first law of De Morgan's laws states that the negation of A AND B is 
+equivalent to the negation of A OR the negation of B.
+
+FORMULA:
+!(A && B) == !A || !B
+
+MEMORY AID:
+Move the NOT inside, AND becomes OR
+
+TRUTH TABLE PROOF:
+
+A     | B     | !(A && B)
+------|-------|----------
+true  | true  | false
+true  | false | true
+false | true  | true
+false | false | true
+
+A     | B     | !A || !B
+------|-------|----------
+true  | true  | false
+true  | false | true
+false | true  | true
+false | false | true
+
+Both tables are identical, proving equivalence!
+
+---
+
+SECOND LAW
+----------
+
+STATEMENT:
+The second law of De Morgan's laws states that the negation of A OR B is 
+equivalent to the negation of A AND the negation of B.
+
+FORMULA:
+!(A || B) == !A && !B
+
+MEMORY AID:
+Move the NOT inside, OR becomes AND
+
+TRUTH TABLE PROOF:
+
+A     | B     | !(A || B)
+------|-------|----------
+true  | true  | false
+true  | false | false
+false | true  | false
+false | false | true
+
+A     | B     | !A && !B
+------|-------|----------
+true  | true  | false
+true  | false | false
+false | true  | false
+false | false | true
+
+Both tables are identical, proving equivalence!
+
+---
+
+ETEXTBOOK READING:
+Complete the following eTextbook reading and practice:
+
+• 2.5.3: Short Circuit Evaluation
+• 2.5.5: Summary
+• 2.6: Comparing Boolean Expressions (De Morgan's Laws)
+• 2.6.1: De Morgan's Laws
+• 2.6.9: Summary
+
+For other practice options, contact your instructor.
+
+===================================================================================
+
+2.5.3 SHORT CIRCUIT EVALUATION
+-------------------------------
+
+Both && and || use short circuit evaluation. That means that the second expression 
+(on the right of the operator) isn't necessarily checked, if the result from the 
+first expression is enough to tell if the compound boolean expression is true or 
+false:
+
+FOR OR (||):
+If two boolean values/expressions are combined with a logical or (||) and the 
+first expression is true, then the second expression won't be executed, since only 
+one needs to be true for the result to be true.
+
+FOR AND (&&):
+If two boolean values/expressions are combined with a logical and (&&) and the 
+first expression is false, then the second expression won't be executed. If the 
+first expression is false, the result will be false, since both sides of the && 
+need to be true for the result to be true.
+
+===================================================================================
+
+2.5.5 SUMMARY
+-------------
+
+(AP 2.5.A.1) Logical operators ! (not), && (and), and || (or) are used with 
+Boolean values.
+
+• A && B is true if both A and B are true.
+
+• A || B is true if either A or B (or both) are true.
+
+• !A is true if A is false.
+
+(AP 2.5.A.1) ! has precedence (is executed before) && which has precedence over 
+||. (Parentheses can be used to force the order of execution in a different way.)
+
+(AP 2.5.A.1) An expression involving logical operators evaluates to a Boolean 
+value.
+
+(AP 2.5.A.2) Short-circuit evaluation occurs when the result of a logical 
+operation using && or || can be determined by evaluating only the first Boolean 
+expression. In this case, the second Boolean expression is not evaluated. (If the 
+first expression is true in an || operation, the second expression is not 
+evaluated since the result is true. If the first expression is false in an && 
+operation, the second expression is not evaluated since the result is false.)
+
+===================================================================================
+
+2.6 COMPARING BOOLEAN EXPRESSIONS (DE MORGAN'S LAWS)
+----------------------------------------------------
+
+TIME: 90 minutes
+
+THE RUMOR EXAMPLE:
+What if you heard a rumor about a senior at your high school? And then you heard 
+that the rumor wasn't true - it wasn't a senior at your high school. Which part of 
+"a senior at your high school" wasn't true? Maybe they weren't a senior? Or maybe 
+they didn't go to your high school?
+
+You could write this as a logic statement like below using negation (!) and the 
+and (&&) operator since both parts have to be true for the whole statement to be 
+true. (Thank you to Kevin Saxton from Kent School, CT for this example.)
+
+!(a && b)
+
+a = "senior"
+b = "at our high school"
+
+// This means it is not true that (a) it is a senior
+// and (b) someone at our high school.
+
+In this lesson, you will learn about De Morgan's Laws which simplify statements 
+like this. We know that !(a senior at our high school) could mean !(a senior) or 
+!(at our high school). Let's learn more about De Morgan's Laws.
+
+===================================================================================
+
+2.6.1 DE MORGAN'S LAWS
+----------------------
+
+BACKGROUND:
+De Morgan's Laws were developed by Augustus De Morgan in the 1800s. They show how 
+to simplify the negation of a complex boolean expression, which is when there are 
+multiple expressions joined by an and (&&) or or (||), such as (x < 3) && (y > 2). 
+When you negate one of these complex expressions, you can simplify it by flipping 
+the operators and end up with an equivalent expression.
+
+DE MORGAN'S LAWS STATE THE FOLLOWING EQUIVALENCIES:
+
+MEMORY AID:
+Here's an easy way to remember De Morgan's Laws:
+• Move the NOT inside, AND becomes OR
+• Move the NOT inside, OR becomes AND
+
+IN JAVA:
+De Morgan's Laws are written with the following operators:
+
+!(a && b) is equivalent to !a || !b
+
+!(a || b) is equivalent to !a && !b
+
+BACK TO THE RUMOR EXAMPLE:
+Going back to our example above, !(a senior && at our high school) is equivalent 
+to !(a senior) or !(at our high school) using De Morgan's Laws:
+
+!(a && b) is equivalent to !a || !b
+
+a = "senior"
+b = "at our high school"
+
+---
+
+SIMPLIFYING RELATIONAL OPERATORS
+---------------------------------
+
+You can also simplify negated boolean expressions that have relational operators 
+like <, >, ==. You can move the negation inside the parentheses by flipping the 
+relational operator to its opposite sign.
+
+EXAMPLE:
+Not (c equals d) is the same as saying c does not equal d.
+
+MEMORY AID:
+An easy way to remember this is: To move the NOT, flip the sign.
+
+Notice that == becomes !=, but < becomes >=, > becomes <=, <= becomes >, and >= 
+becomes < where the sign is flipped and an equal sign may also be added or 
+removed.
+
+EQUIVALENCIES:
+
+!(c == d) is equivalent to c != d
+
+!(c != d) is equivalent to c == d
+
+!(c < d) is equivalent to c >= d
+
+!(c > d) is equivalent to c <= d
+
+!(c <= d) is equivalent to c > d
+
+!(c >= d) is equivalent to c < d
+
+===================================================================================
+
+2.6.9 SUMMARY
+-------------
+
+(AP 2.6.A.1) Two Boolean expressions are equivalent if they evaluate to the same 
+value in all cases. Truth tables can be used to prove Boolean expressions are 
+equivalent.
+
+(AP 2.6.A.2) De Morgan's Laws can be applied to Boolean expressions to create 
+equivalent ones:
+
+!(a && b) is equivalent to !a || !b
+
+!(a || b) is equivalent to !a && !b
+
+A negated expression with a relational operator can be simplified by flipping the 
+relational operator to its opposite sign.
+
+!(c == d) is equivalent to c != d
+!(c != d) is equivalent to c == d
+!(c < d) is equivalent to c >= d
+!(c > d) is equivalent to c <= d
+!(c <= d) is equivalent to c > d
+!(c >= d) is equivalent to c < d
+
+(AP 2.6.B.1) Two different variables can hold references to the same object. 
+Object references can be compared using == and !=. (Two object references are 
+considered aliases when they both reference the same object.)
+
+(AP 2.6.B.2) An object reference can be compared with null, using == or !=, to 
+determine if the reference actually references an object.
+
+(AP 2.6.B.3) Classes often define their own equals method, which can be used to 
+specify the criteria for equivalency for two objects of the class. The 
+equivalency of two objects is most often determined using attributes from the two 
+objects.
+
+===================================================================================
+
+LOGICAL OPERATORS PRACTICE
+---------------------------
+
+Now it's your turn to practice some logic!
+
+YOUR TURN:
+
+Follow the instructions below to practice using logical operators.
+
+1. Create a new project called "03.05 Logical Operators" in the Mod03 Lesson 
+   folder
+
+2. Download the GPAV2.java file and save to the newly created project
+
+3. Open the file and study the source code. Specifically notice the use of the AND 
+   logical operator
+
+4. What changes would you make to the program? What other circumstances might 
+   determine eligibility?
+
+PROGRAMMING TIP:
+It is always better to type more code and be clear rather than to try and save 
+time and run the risk that someone reading your program will not understand what 
+you want to accomplish.
+
+---
+
+GPAV2 PROGRAM
+-------------
+
+/**
+ * This program illustrates the use of the
+ * AND logical operator to determine eligibility.
+ *
+ * @author APCS Team
+ * @version 2025
+ */
+import java.util.Scanner;
+
+public class GPAV2
+{
+    public static void main(String[] args)
+    {
+        String letterGrade = "";
+        boolean isEligible;
+        Scanner in = new Scanner(System.in);
+        
+        //Gather input
+        System.out.println("GPA Calculator");
+        System.out.println();
+        System.out.println("Enter 5 grades separated by a space (e.g. 4 3 2 1 4)): ");
+        int grade1 = in.nextInt();
+        int grade2 = in.nextInt();
+        int grade3 = in.nextInt();
+        int grade4 = in.nextInt();
+        int grade5 = in.nextInt();
+        System.out.println();
+        
+        System.out.println("Enter the number of days absent: ");
+        int daysAbsent = in.nextInt();
+        
+        //Calculate grade point average
+        double average = (double)(grade1 + grade2 + grade3 + grade4 + grade5)/5;
+        
+        //Determine eligibility
+        if(average >= 3.5)
+            isEligible = true;
+        else if((average >= 2.5) && (daysAbsent < 4))
+            isEligible = true;
+        else if((average >= 1.5) && (daysAbsent < 2 ))
+            isEligible = true;
+        else
+            isEligible = false;
+        
+        //Output
+        System.out.println();
+        System.out.println("Grade point average: " + average);
+        System.out.println("Student eligibility status: " + isEligible);
+    }
+}
+
+PROGRAM NOTES:
+This program demonstrates the use of compound Boolean expressions using the AND 
+operator (&&). Notice how eligibility is determined by both GPA and attendance:
+- GPA >= 3.5: Always eligible (no attendance check needed)
+- GPA >= 2.5: Eligible only if daysAbsent < 4
+- GPA >= 1.5: Eligible only if daysAbsent < 2
+- Otherwise: Not eligible
+
+===================================================================================
+
+THE POWER OF IF STATEMENTS
+---------------------------
+
+Computers operate at phenomenal speeds, store massive amounts of data, and perform 
+complex calculations, but it is their decision-making ability that makes them such 
+powerful tools. And all that power is based on a single word: if.
+
+You have processed a lot of information about conditional statements so far in 
+this module, so it is a good time to pause and evaluate your understanding.
+
+---
+
+ETEXTBOOK PRACTICE:
+Complete the following eTextbook reading and practice:
+
+• 2.5.6: AP Practice
+• 2.6.10: AP Practice
+
+For other practice options, contact your instructor.
+
+===================================================================================
+
+2.5.6 AP PRACTICE
+-----------------
+
+Activity 2.5.13:
+
+Consider the following code segment. What is printed as a result of executing the 
+code segment?
+
+int x = 10;
+int y = 5;
+if (x % 2 == 0 && y % 2 == 0 || x > y)
+{
+    System.out.print("First ");
+    if (y * 2 == x || y > 5 && x <= 10)
+    {
+       System.out.print("Second ");
+    }
+    else
+    {
+       System.out.print("Third ");
+    }
+}
+
+ANSWER CHOICES:
+
+A. Nothing is printed out.
+B. First
+C. Third
+D. First Second
+E. First Third
+
+[Multiple Choice Question]
+
+===================================================================================
+
+2.6.10 AP PRACTICE
+------------------
+
+Activity 2.6.16:
+
+Which of the following best describes the value of the Boolean expression: 
+a && !(b || a)
+
+ANSWER CHOICES:
+
+A. The value is always true.
+
+B. The value is always false.
+
+C. The value is true when a has the value false, and is false otherwise.
+
+D. The value is true when b has the value false, and is false otherwise.
+
+E. The value is true when either a or b has the value true, and is false 
+   otherwise.
+
+[Multiple Choice Question]
+
+===================================================================================
+
+KEY CONCEPTS SUMMARY
+--------------------
+
+1. LOGICAL OPERATORS
+   - && (AND): Both conditions must be true
+   - || (OR): At least one condition must be true
+   - ! (NOT): Inverts the boolean value
+
+2. ORDER OF OPERATIONS FOR BOOLEAN EXPRESSIONS
+   1. Parentheses
+   2. Relational operators (<, >, <=, >=, ==, !=)
+   3. NOT (!)
+   4. AND (&&)
+   5. OR (||)
+
+3. TRUTH TABLES
+   - AND: true only when both are true
+   - OR: true when at least one is true
+   - NOT: inverts the value
+
+4. SHORT-CIRCUIT EVALUATION
+   - AND (&&): If first is false, second is not evaluated
+   - OR (||): If first is true, second is not evaluated
+   - Improves efficiency
+
+5. DE MORGAN'S LAWS
+   - !(a && b) == !a || !b (Move NOT inside, AND becomes OR)
+   - !(a || b) == !a && !b (Move NOT inside, OR becomes AND)
+
+6. SIMPLIFYING NEGATED RELATIONAL OPERATORS
+   - !(c == d) becomes c != d
+   - !(c < d) becomes c >= d
+   - !(c > d) becomes c <= d
+   - !(c <= d) becomes c > d
+   - !(c >= d) becomes c < d
+
+7. WHEN TO USE && VS. NESTED IF
+   - Use &&: When you need to check multiple conditions quickly
+   - Use nested if: When you need different actions for each condition
+
+8. BEST PRACTICES
+   - Use parentheses to make expressions clear
+   - Type clear code rather than overly compact code
+   - Test with different input values
+   - Consider short-circuit evaluation for efficiency
+
+9. COMMON PITFALLS
+   - Forgetting order of operations
+   - Mixing up && and ||
+   - Not understanding NOT (!) operator
+   - Forgetting parentheses in complex expressions
+
+10. PRACTICAL APPLICATIONS
+    - Eligibility checking (GPA and attendance)
+    - Validation (multiple criteria)
+    - Permission systems (age and license)
+    - Menu systems with complex conditions
+
+===================================================================================
+
+
+
+
+
+
